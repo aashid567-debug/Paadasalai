@@ -1,0 +1,26 @@
+/* Forms
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+form { max-width: 500px; display: grid; gap: 10px; }
+input, select, textarea, button { padding: 10px; font: inherit; }
+label { margin-top: 8px; }
+button { background: #294e70; color: white; border: 0; cursor: pointer; }
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}

@@ -1,0 +1,28 @@
+/* CSS Selectors
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+p { color: #333; }
+.note { background: #fff3bd; padding: 10px; }
+#important { color: darkgreen; font-weight: bold; }
+.panel p { border-left: 3px solid steelblue; padding-left: 10px; }
+a:hover { color: crimson; }
+a:focus-visible { outline: 3px solid orange; }
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}

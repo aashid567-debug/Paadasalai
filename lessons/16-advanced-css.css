@@ -1,0 +1,27 @@
+/* Advanced CSS Practice
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+:root { --theme-color: #315d7d; --space: 1rem; }
+.fluid { font-size: clamp(1.5rem, 4vw, 3rem); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space); }
+.gallery div { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #e0e8ef; }
+.variable-demo { padding: var(--space); border-left: 5px solid var(--theme-color); }
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}

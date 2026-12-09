@@ -1,0 +1,25 @@
+/* Typography and Colors
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+body { font-family: Arial, sans-serif; color: #222; }
+.reading { max-width: 65ch; font-size: 1.1rem; line-height: 1.8; }
+.sample { color: #17324d; background: #dceaf5; padding: 20px; }
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}

@@ -1,0 +1,24 @@
+/* Transitions and Animations
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+.motion { display: inline-block; padding: 30px; color: white; background: #356b8c; transition: transform .3s ease, background .3s ease; }
+.motion:hover { transform: translateY(-8px) rotate(2deg); background: #203d53; }
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}

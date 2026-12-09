@@ -1,0 +1,25 @@
+/* Semantic HTML
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+header, footer { padding: 20px; background: #e8edf2; }
+main { max-width: 850px; margin: auto; padding: 20px; }
+article { border-left: 4px solid #537c9e; padding-left: 15px; }
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}

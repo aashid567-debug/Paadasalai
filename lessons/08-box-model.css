@@ -1,0 +1,30 @@
+/* CSS Box Model
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+* { box-sizing: border-box; }
+.box {
+  width: 260px;
+  padding: 25px;
+  border: 8px solid steelblue;
+  margin: 30px;
+  background: lightblue;
+}
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}

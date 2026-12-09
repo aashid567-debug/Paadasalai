@@ -1,0 +1,27 @@
+/* Pseudo-classes and Pseudo-elements
+   Change values and selectors to experiment with this topic. */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f6;
+    line-height: 1.6;
+}
+.lesson {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+}
+
+button { padding: 12px 18px; background: #315d7d; color: white; border: 0; }
+button:hover { background: #203d53; }
+button:focus-visible { outline: 3px solid orange; outline-offset: 3px; }
+.intro::first-line { font-weight: bold; }
+.tip::before { content: "Tip: "; font-weight: bold; color: #8a5310; }
+
+@media (max-width: 650px) {
+    body { padding: 10px; }
+    .lesson { padding: 16px; }
+}
