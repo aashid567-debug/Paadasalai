@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML & CSS — Beginner to Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">PRACTICAL LEARNING GUIDE</p>
+    <h1>HTML &amp; CSS<br><span>Beginner to Advanced</span></h1>
+    <p>One editable project to learn page structure, styling, layouts, responsive design and modern CSS techniques.</p>
+    <nav><a href="#html">HTML</a><a href="#css">CSS</a><a href="#layouts">Layouts</a><a href="#advanced">Advanced</a><a href="#tasks">Practice</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<section id="html" class="lesson">
+<span class="tag">01 · HTML</span><h2>Document structure and text</h2>
+<p>HTML gives content meaning and structure. Elements are usually written with an opening tag, content and closing tag.</p>
+<div class="demo">
+<h1 class="sample-heading">Heading level 1</h1><h2>Heading level 2</h2><h3>Heading level 3</h3>
+<p>This is a paragraph with <strong>important text</strong>, <em>emphasis</em>, <mark>highlighting</mark> and <small>small text</small>.</p>
+<p>First line<br>Second line after a line break.</p><hr><blockquote>Blockquote: use this for a quotation from another source.</blockquote>
+<pre><code>&lt;h1&gt;Page heading&lt;/h1&gt;
+&lt;p&gt;A paragraph of content.&lt;/p&gt;</code></pre>
+</div>
+<p class="challenge">Try it: add two paragraphs and change the heading levels. Keep heading order logical.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">02 · HTML</span><h2>Links, images and lists</h2>
+<div class="demo">
+<p><a href="#tasks">Internal link to practice tasks</a> · <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">External learning resource</a></p>
+<figure><img src="https://placehold.co/760x260?text=Replace+with+your+image" alt="Placeholder image to replace with a project image"><figcaption>A figure can include an image and caption.</figcaption></figure>
+<div class="columns"><div><h3>Unordered list</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div><div><h3>Ordered list</h3><ol><li>Plan</li><li>Build</li><li>Test</li></ol></div></div>
+<dl><dt>HTML</dt><dd>Defines structure and meaning.</dd><dt>CSS</dt><dd>Controls presentation and layout.</dd></dl>
+</div>
+</section>
+
+<section class="lesson">
+<span class="tag">03 · HTML</span><h2>Tables and semantic elements</h2>
+<p>Use tables for tabular data, not for page layout. Semantic tags help browsers, assistive technologies and developers understand page regions.</p>
+<div class="demo table-scroll"><table><caption>Sample student marks</caption><thead><tr><th scope="col">Student</th><th scope="col">HTML</th><th scope="col">CSS</th></tr></thead><tbody><tr><th scope="row">Arun</th><td>82</td><td>90</td></tr><tr><th scope="row">Meena</th><td>91</td><td>87</td></tr></tbody></table></div>
+<div class="semantic"><header><strong>Article header</strong></header><article><h3>Article title</h3><p>An article is suitable for independently meaningful content.</p><footer>Article footer</footer></article><aside>Aside: related information.</aside></div>
+<p>Common semantic elements: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code> and <code>footer</code>.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">04 · HTML</span><h2>Forms and controls</h2>
+<p>Connect labels to inputs with matching <code>for</code> and <code>id</code> values. Built-in input types can provide useful browser validation.</p>
+<form class="demo form-grid" action="#">
+<div><label for="student">Student name</label><input id="student" name="student" type="text" placeholder="Enter name" required></div>
+<div><label for="mail">Email address</label><input id="mail" name="mail" type="email" placeholder="name@example.com" required></div>
+<div><label for="pwd">Password (8+ characters)</label><input id="pwd" name="pwd" type="password" minlength="8"></div>
+<div><label for="date">Date</label><input id="date" name="date" type="date"></div>
+<div><label for="course">Course</label><select id="course" name="course"><option>HTML & CSS</option><option>JavaScript</option><option>React</option></select></div>
+<div><span class="field-label">Level</span><label class="inline"><input type="radio" name="level" value="beginner"> Beginner</label><label class="inline"><input type="radio" name="level" value="advanced"> Advanced</label></div>
+<div class="full"><label for="msg">Your message</label><textarea id="msg" name="message" rows="4"></textarea></div>
+<div class="full"><label class="inline"><input type="checkbox" name="updates"> I want course updates</label></div>
+<div class="full"><button type="submit">Submit</button> <button type="reset" class="secondary">Reset</button></div>
+</form>
+</section>
+
+<section id="css" class="lesson">
+<span class="tag">05 · CSS</span><h2>CSS syntax, selectors and cascade</h2>
+<p>A CSS rule is made of a selector and declarations: <code>selector { property: value; }</code></p>
+<div class="demo selector-demo"><p class="class-example">Class selector: .class-example</p><p id="id-example">ID selector: #id-example</p><a href="#tasks" title="Helpful link">Attribute selector: a[title]</a><ul><li>Child selector demo</li><li>Another item</li></ul></div>
+<p>Understand cascade, inheritance, specificity and source order. Prefer reusable class selectors for most styling.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">06 · CSS</span><h2>Colors, typography and units</h2>
+<div class="demo"><p class="color-demo">Color examples: hex, rgb(), hsl() and named colors.</p><p class="large-type">Relative typography with rem</p><p class="muted">Smaller supporting text.</p><p class="readable">Line height and measure matter. This paragraph is intentionally constrained so it is easier to read. Experiment with line-height and max-width in the CSS file.</p></div>
+<p>Useful units include <code>px</code>, <code>%</code>, <code>rem</code>, <code>em</code>, <code>vw</code> and <code>vh</code>. Relative units can support zoom and responsive behavior.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">07 · CSS</span><h2>Box model</h2>
+<p>Elements have content, padding, border and margin. The global <code>border-box</code> rule makes declared widths include padding and borders.</p>
+<div class="box-model">Content<br>Padding inside<br>Border around<br>Margin outside</div>
+</section>
+
+<section id="layouts" class="lesson">
+<span class="tag">08 · CSS LAYOUT</span><h2>Flexbox</h2>
+<p>Flexbox is ideal for arranging items in one main direction and distributing space.</p>
+<div class="flex-demo"><div>Flex item A</div><div>Flex item B</div><div>Flex item C</div></div>
+<p>Experiment with <code>display:flex</code>, <code>gap</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code> and <code>flex-direction</code>.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">09 · CSS LAYOUT</span><h2>CSS Grid</h2>
+<p>Grid is a two-dimensional layout system for rows and columns.</p>
+<div class="grid-demo"><div>Grid 1</div><div>Grid 2</div><div>Grid 3</div><div>Grid 4</div><div>Grid 5</div><div>Grid 6</div></div>
+<p>Try <code>repeat()</code>, <code>minmax()</code>, <code>fr</code> units and <code>gap</code>.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">10 · CSS</span><h2>Positioning and stacking</h2>
+<div class="position-demo"><div>Normal flow element</div><div class="relative">Relative element (offset from original position)</div><div>Normal flow continues</div></div>
+<p>Learn <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code> and <code>z-index</code>. Positioned elements and stacking contexts affect how things overlap.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">11 · CSS</span><h2>Pseudo-classes and pseudo-elements</h2>
+<div class="demo pseudo"><a href="#tasks">Hover or keyboard-focus this link</a><ul><li>First child</li><li>Second child</li><li>Third child</li></ul><p class="dropcap">The first letter of this paragraph is styled with a pseudo-element. Pseudo-elements can also add decorative content.</p></div>
+<p>Explore <code>:hover</code>, <code>:focus-visible</code>, <code>:first-child</code>, <code>::before</code>, <code>::after</code> and <code>::first-letter</code>.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">12 · CSS MOTION</span><h2>Transitions, transforms and animation</h2>
+<p>Hover the example. Motion can communicate feedback, but avoid distracting or excessive animation.</p><div class="motion">Hover me</div>
+<p>Try <code>transition</code>, <code>transform</code>, <code>@keyframes</code> and the reduced-motion preference.</p>
+</section>
+
+<section class="lesson">
+<span class="tag">13 · RESPONSIVE CSS</span><h2>Responsive design</h2>
+<p>Resize your browser window. Flexible layout and media queries help a page adapt to available space.</p>
+<div class="responsive"><div>Flexible panel</div><div>Flexible panel</div><div>Flexible panel</div></div>
+<ul><li>Include the viewport meta tag.</li><li>Use flexible widths and max-width.</li><li>Add breakpoints when the content layout needs them.</li><li>Test touch, keyboard, zoom and smaller screens.</li></ul>
+</section>
+
+<section id="advanced" class="lesson">
+<span class="tag">14 · ADVANCED CSS</span><h2>Variables, gradients, shadows and functions</h2>
+<div class="advanced"><div class="gradient">Gradient</div><div class="shadow">Shadow and radius</div><div class="variable">CSS custom property</div></div>
+<p>Explore custom properties (<code>--accent</code>), <code>var()</code>, <code>calc()</code>, <code>clamp()</code>, <code>min()</code>, <code>max()</code>, feature queries and container queries.</p>
+<details><summary>Container query idea</summary><p>Set <code>container-type: inline-size</code> on a parent, then use <code>@container (min-width: 500px)</code> to adapt a component to its container instead of only the viewport.</p></details>
+</section>
+
+<section class="lesson">
+<span class="tag">15 · ACCESSIBILITY</span><h2>Accessible, maintainable pages</h2>
+<ul class="checklist"><li>Use semantic elements and logical heading order.</li><li>Write useful alt text for meaningful images.</li><li>Keep focus indicators visible and controls keyboard-accessible.</li><li>Provide readable color contrast.</li><li>Label form controls and explain errors.</li><li>Respect reduced-motion preferences.</li><li>Organize CSS and avoid unnecessary <code>!important</code>.</li></ul>
+</section>
+
+<section id="tasks" class="lesson final">
+<span class="tag">16 · PRACTICE</span><h2>Challenges: beginner to advanced</h2>
+<ol><li><strong>Beginner:</strong> Change the page title, colors, headings and font sizes.</li><li><strong>Beginner:</strong> Add a profile image, hobbies list and a data table.</li><li><strong>Intermediate:</strong> Make a three-card section with Flexbox and wrapping.</li><li><strong>Intermediate:</strong> Create a dashboard grid using CSS Grid.</li><li><strong>Intermediate:</strong> Add form fields and meaningful labels.</li><li><strong>Advanced:</strong> Build a responsive navigation and test mobile widths.</li><li><strong>Advanced:</strong> Create a small design system using variables and clamp().</li><li><strong>Final project:</strong> Make a responsive portfolio using only HTML and CSS.</li></ol>
+</section>
+</main>
+<footer class="footer"><div class="wrap">HTML structures the page. CSS presents it. Edit both files, save, and refresh your browser.</div></footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* HTML & CSS COMPLETE COURSE — edit, save and refresh */
+
+/* 1. Variables and basic reset */
+:root {
+  --ink: #202b33;
+  --muted: #5f6d76;
+  --paper: #ffffff;
+  --page: #f1f5f4;
+  --accent: #176b55;
+  --accent-soft: #e0f1e9;
+  --border: #d6e0e2;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(20, 45, 50, .08);
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0; color: var(--ink); background: var(--page);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+img, video { display: block; max-width: 100%; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: #0b4939; }
+:focus-visible { outline: 3px solid #e6a72d; outline-offset: 3px; }
+code { padding: .1rem .35rem; border-radius: 4px; background: #edf1f3; font-family: ui-monospace, Consolas, monospace; }
+
+/* 2. Page width and header */
+.wrap { width: min(1080px, calc(100% - 2rem)); margin-inline: auto; }
+.hero { padding: 3.5rem 0 2.5rem; background: #163d35; color: white; }
+.eyebrow { color: #b9e4d4; font-size: .78rem; letter-spacing: .15em; font-weight: 800; }
+.hero h1 { margin: .2rem 0; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; }
+.hero h1 span { color: #b9e4d4; }
+.hero p:not(.eyebrow) { max-width: 700px; color: #e1eee8; }
+nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+nav a { color: white; text-decoration: none; border: 1px solid #64877c; padding: .4rem .85rem; border-radius: 999px; }
+nav a:hover { color: white; background: #28574b; }
+
+/* 3. Lesson cards and general examples */
+.lesson { margin: 1.5rem 0; padding: clamp(1.1rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lesson h2 { margin: .35rem 0 .7rem; font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.tag { display: inline-block; padding: .15rem .55rem; border-radius: 5px; color: var(--accent); background: var(--accent-soft); font-size: .78rem; font-weight: 800; }
+.demo { margin: 1rem 0; padding: 1.2rem; border: 1px dashed #b9c8cb; border-radius: 9px; background: #fbfcfc; }
+.challenge { padding: .8rem 1rem; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.sample-heading { font-size: 2rem; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+figure { margin: 1rem 0; }
+figcaption, .muted { color: var(--muted); font-size: .9rem; }
+pre { padding: 1rem; overflow-x: auto; border-radius: 8px; background: #edf1f3; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { padding: .5rem; font-weight: 700; }
+th, td { padding: .7rem; border: 1px solid var(--border); }
+thead { background: #eaf1ef; }
+
+/* 4. Semantic sample */
+.semantic { display: grid; grid-template-columns: 2fr 1fr; gap: .8rem; }
+.semantic article, .semantic aside { padding: 1rem; border: 1px solid var(--border); border-radius: 8px; }
+.semantic header, .semantic footer { color: var(--muted); }
+
+/* 5. Form controls */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.form-grid > div { min-width: 0; }
+.form-grid .full { grid-column: 1 / -1; }
+label, .field-label { display: block; margin-bottom: .35rem; font-weight: 650; }
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  width: 100%; padding: .7rem; border: 1px solid #aebdc3; border-radius: 7px; font: inherit; background: white; color: inherit;
+}
+.inline { display: inline-flex; align-items: center; gap: .4rem; margin-right: 1rem; font-weight: 400; }
+button { padding: .7rem 1.1rem; border: 0; border-radius: 7px; background: var(--accent); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { background: #0b4939; }
+button.secondary { margin-left: .5rem; background: #e4e9ec; color: var(--ink); }
+
+/* 6. Selector examples */
+.class-example { padding: .5rem; background: #fff3bf; }
+#id-example { color: #9b3b2c; font-weight: 700; }
+.selector-demo a[title] { text-decoration-thickness: 2px; }
+.selector-demo ul > li { padding: .2rem; }
+
+/* 7. Colors, fonts and readable line lengths */
+.color-demo { padding: .8rem; color: hsl(160 65% 25%); background: rgb(224 241 233); }
+.large-type { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 750; }
+.readable { max-width: 65ch; line-height: 1.9; }
+
+/* 8. Box model */
+.box-model { width: min(100%, 420px); margin: 2rem auto; padding: 2rem; border: 8px solid #2e8269; background: #dff3e9; text-align: center; outline: 2px dashed #a15a22; outline-offset: 6px; }
+
+/* 9. Flexbox */
+.flex-demo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; min-height: 130px; border: 2px solid #c7d7d0; border-radius: 8px; }
+.flex-demo div { flex: 1 1 140px; padding: 1.2rem; border-radius: 7px; background: #dff3e9; text-align: center; font-weight: 700; }
+
+/* 10. Grid */
+.grid-demo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.grid-demo div { padding: 1.4rem .5rem; border-radius: 8px; background: #e5edf9; text-align: center; font-weight: 700; }
+
+/* 11. Positioning */
+.position-demo { position: relative; padding: 1rem; border: 1px dashed #b9c8cb; }
+.position-demo div { margin: .6rem 0; padding: .8rem; border-radius: 7px; background: #edf1f3; }
+.position-demo .relative { position: relative; left: 1rem; background: #dff3e9; }
+
+/* 12. Pseudo-classes and pseudo-elements */
+.pseudo a:hover { text-decoration: none; background: #fff3bf; }
+.pseudo li:first-child { color: var(--accent); font-weight: 700; }
+.dropcap::first-letter { float: left; margin-right: .15em; color: var(--accent); font-size: 2.5em; font-weight: 800; }
+.dropcap::after { content: " ✦"; color: #b77a13; }
+
+/* 13. Transition and transform */
+.motion { display: grid; place-items: center; width: 180px; min-height: 100px; margin: 1rem auto; border-radius: 10px; background: #dff3e9; font-weight: 800; transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease; }
+.motion:hover { transform: translateY(-6px) rotate(-1deg); background: #c4e8d8; box-shadow: 0 12px 24px #142d3226; }
+
+/* 14. Responsive layout */
+.responsive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.responsive div { padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; background: #f6faf8; text-align: center; }
+
+/* 15. Advanced techniques */
+.advanced { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.advanced div { min-height: 130px; display: grid; place-items: center; padding: 1rem; text-align: center; border-radius: var(--radius); }
+.gradient { color: white; background: linear-gradient(135deg, #176b55, #6aa88e); }
+.shadow { background: white; box-shadow: 0 14px 30px #142d3226; }
+.variable { color: var(--accent); background: var(--accent-soft); border: 2px solid var(--accent); }
+details { margin-top: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; }
+summary { cursor: pointer; font-weight: 700; }
+.checklist li { margin: .45rem 0; }
+.final { border-top: 5px solid var(--accent); }
+.footer { margin-top: 2rem; padding: 1.5rem 0; color: #e1eee8; background: #163d35; }
+
+/* Tablet breakpoint: adapt columns when content gets crowded */
+@media (max-width: 760px) {
+  .columns, .semantic, .advanced { grid-template-columns: 1fr; }
+  .grid-demo, .responsive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding: 2.5rem 0; }
+}
+/* Phone breakpoint */
+@media (max-width: 520px) {
+  .form-grid, .grid-demo, .responsive { grid-template-columns: 1fr; }
+  .lesson { padding: 1rem; }
+  nav a { font-size: .9rem; }
+}
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+/* Advanced extension: add container-type: inline-size to a parent,
+   then explore @container (min-width: 500px) for component-based responsiveness. */
