@@ -1,62 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paadasalai - Flexbox Layout</title>
-    <link rel="stylesheet" href="10-flexbox.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 · Flexbox Layout — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="10-flexbox.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Paadasalai - Flexbox Demonstration -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 2: CORE CSS &amp; FLEXBOX · MODULE 10 OF 16</p>
+      <h1>Flexbox Layout<br><span>Flexible One-Dimensional Alignment &amp; Spacing</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Arrange learning sections and course cards into flexible rows or columns that adapt smoothly to any screen size.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="09-typography-colors.html">← Prev: Typography &amp; Colors</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Flexbox Demo</a>
+        <a href="#learn">Learn More</a>
+        <a href="#practice">Practice</a>
+        <a href="11-css-grid.html">Next: CSS Grid →</a>
+      </nav>
+    </div>
+  </header>
 
-        <h1>Explore Paadasalai</h1>
+  <main class="wrap">
+    <!-- Overview & Flexbox Properties Reference -->
+    <section id="overview" class="lesson">
+      <span class="tag">10 · FLEXBOX LAYOUT</span>
+      <h2>1. Explore Paadasalai</h2>
 
-        <p>
-            Flexbox helps arrange learning sections and course
-            categories in a flexible and responsive layout.
-            It makes the Paadasalai website organized and user-friendly.
-        </p>
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 2 · Core CSS &amp; Flexbox</span>
+        <span class="meta-pill">Module 10</span>
+        <span class="meta-pill">Flexible Alignment</span>
+      </div>
 
-        <h2>Explore Our Learning Categories</h2>
+      <p>
+        Flexbox helps arrange learning sections and course
+        categories in a flexible and responsive layout.
+        It makes the Paadasalai website organized and user-friendly.
+      </p>
 
+      <div class="concepts">
+        <h3>Key Flexbox Properties Demonstrated Below</h3>
+        <ul>
+          <li><code>display: flex;</code> — Turns <code>.flex-container</code> into a flexible row container.</li>
+          <li><code>justify-content: space-between;</code> — Distributes available horizontal space evenly between cards.</li>
+          <li><code>align-items: center;</code> — Aligns flex items neatly along the cross axis.</li>
+          <li><code>gap: 15px;</code> &amp; <code>flex-wrap: wrap;</code> — Adds consistent spacing and lets items wrap cleanly when space narrows.</li>
+          <li><code>flex-direction: column;</code> — Stacks the cards vertically inside the <code>@media (max-width: 650px)</code> mobile rule.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Live Flexbox Demonstration -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE FLEXBOX DEMONSTRATION</span>
+      <h2>2. Explore Our Learning Categories</h2>
+      <p>Hover over each category card or narrow your browser window below <code>650px</code> to see the Flexbox row stack into a full-width column.</p>
+
+      <div class="demo">
         <div class="flex-container">
-            <div>
-                <h3>Programming</h3>
-                <p>Learn coding and software development.</p>
-            </div>
+          <div>
+            <h3>Programming</h3>
+            <p>Learn coding and software development.</p>
+          </div>
 
-            <div>
-                <h3>Engineering</h3>
-                <p>Explore technology and engineering concepts.</p>
-            </div>
+          <div>
+            <h3>Engineering</h3>
+            <p>Explore technology and engineering concepts.</p>
+          </div>
 
-            <div>
-                <h3>Professional Skills</h3>
-                <p>Develop communication and career skills.</p>
-            </div>
+          <div>
+            <h3>Professional Skills</h3>
+            <p>Develop communication and career skills.</p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <hr>
+    <!-- Learn Without Limits & Practice -->
+    <section id="learn" class="lesson final">
+      <span class="tag">OVERVIEW &amp; PRACTICE</span>
+      <h2>3. Learn Without Limits!</h2>
 
-        <h2>Learn Without Limits!</h2>
+      <p>
+        Discover new subjects, improve your knowledge
+        and gain practical skills through flexible,
+        self-paced learning at Paadasalai.
+      </p>
 
+      <div id="practice" class="activity">
+        <h3>Practice</h3>
         <p>
-            Discover new subjects, improve your knowledge
-            and gain practical skills through flexible,
-            self-paced learning at Paadasalai.
+          Experiment with Flexbox properties such as
+          <code>justify-content</code>, <code>align-items</code>, <code>gap</code> and <code>flex-wrap</code>.
+          Observe how the learning category cards adjust
+          to different screen sizes.
         </p>
+      </div>
 
-        <hr>
+      <div class="lesson-nav">
+        <a href="09-typography-colors.html">← Lesson 09: Typography &amp; Colors</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="11-css-grid.html">Lesson 11: CSS Grid →</a>
+      </div>
+    </section>
+  </main>
 
-        <h2>Practice</h2>
-
-        <p>
-            Experiment with Flexbox properties such as
-            justify-content, align-items, gap and flex-wrap.
-            Observe how the learning category cards adjust
-            to different screen sizes.
-        </p>
-    </main>
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>

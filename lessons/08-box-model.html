@@ -1,52 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paadasalai - Box Model</title>
-    <link rel="stylesheet" href="08-box-model.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · CSS Box Model — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="08-box-model.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Paadasalai - CSS Box Model Demonstration -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 2: CORE CSS &amp; FLEXBOX · MODULE 08 OF 16</p>
+      <h1>CSS Box Model<br><span>Content, Padding, Border &amp; Margin</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Understand how every HTML element is structured as a rectangular box and how <code>box-sizing</code> controls total dimensions.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="07-css-selectors.html">← Prev: CSS Selectors</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Box Model Demo</a>
+        <a href="#why">Why Paadasalai</a>
+        <a href="#practice">Practice</a>
+        <a href="09-typography-colors.html">Next: Typography &amp; Colors →</a>
+      </nav>
+    </div>
+  </header>
 
-        <h1>Welcome to Paadasalai</h1>
+  <main class="wrap">
+    <!-- Overview & Box Model Layers -->
+    <section id="overview" class="lesson">
+      <span class="tag">08 · CSS BOX MODEL</span>
+      <h2>1. Welcome to Paadasalai</h2>
 
-        <p>
-            Paadasalai is an online learning platform that makes
-            quality education accessible to every student.
-            Explore courses and develop new skills at your own pace.
-        </p>
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 2 · Core CSS &amp; Flexbox</span>
+        <span class="meta-pill">Module 08</span>
+        <span class="meta-pill">Box Sizing &amp; Spacing</span>
+      </div>
 
-        <h2>Explore Our Learning Platform</h2>
+      <p>
+        Paadasalai is an online learning platform that makes
+        quality education accessible to every student.
+        Explore courses and develop new skills at your own pace.
+      </p>
 
-        <div class="box">
+      <div class="concepts">
+        <h3>The Four Layers of the CSS Box Model</h3>
+        <ul>
+          <li><strong>Content</strong> — The inner text and media area (<code>width: 260px</code> in the example below).</li>
+          <li><strong>Padding</strong> — Transparent inner spacing between the content and border (<code>padding: 25px</code>).</li>
+          <li><strong>Border</strong> — The visible frame wrapping the padding and content (<code>border: 8px solid</code>).</li>
+          <li><strong>Margin</strong> — Outer spacing separating the box from surrounding elements (<code>margin: 30px</code>).</li>
+          <li><code>box-sizing: border-box;</code> — Includes padding and border inside the declared width so layouts stay predictable.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Live Box Model Demonstration -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE BOX MODEL DEMONSTRATION</span>
+      <h2>2. Explore Our Learning Platform</h2>
+      <p>The dashed stage below highlights the outer <code>30px</code> margin around the <code>.box</code> element, while the green frame shows its <code>8px</code> border and <code>25px</code> inner padding.</p>
+
+      <div class="demo">
+        <div class="box-stage">
+          <div class="box">
             <h3>Learn Without Limits!</h3>
             <p>
-                Discover programming, science, engineering and
-                professional skills through flexible online courses.
+              Discover programming, science, engineering and
+              professional skills through flexible online courses.
             </p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <hr>
+    <!-- Why Choose Paadasalai & Practice -->
+    <section id="why" class="lesson final">
+      <span class="tag">OVERVIEW &amp; PRACTICE</span>
+      <h2>3. Why Choose Paadasalai?</h2>
 
-        <h2>Why Choose Paadasalai?</h2>
+      <p>
+        Learn anytime, anywhere. Improve your knowledge,
+        gain practical skills and prepare for future
+        academic and career opportunities.
+      </p>
 
+      <div id="practice" class="activity">
+        <h3>Practice</h3>
         <p>
-            Learn anytime, anywhere. Improve your knowledge,
-            gain practical skills and prepare for future
-            academic and career opportunities.
+          Experiment with the width, padding, border and margin
+          of the learning box. Understand how the CSS Box Model
+          helps arrange and design elements on the Paadasalai website.
         </p>
+      </div>
 
-        <hr>
+      <div class="lesson-nav">
+        <a href="07-css-selectors.html">← Lesson 07: CSS Selectors</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="09-typography-colors.html">Lesson 09: Typography &amp; Colors →</a>
+      </div>
+    </section>
+  </main>
 
-        <h2>Practice</h2>
-
-        <p>
-            Experiment with the width, padding, border and margin
-            of the learning box. Understand how the CSS Box Model
-            helps arrange and design elements on the Paadasalai website.
-        </p>
-    </main>
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
-</html>>
+</html>

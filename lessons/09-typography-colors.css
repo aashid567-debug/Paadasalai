@@ -1,57 +1,107 @@
-/* Typography and Colors - Paadasalai
-   Experiment with fonts, text colors and backgrounds. */
+/* PAADASALAI — MODULE 09: TYPOGRAPHY & COLORS
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
 
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #173b70;
-    background: linear-gradient(135deg, #eaf1ff, #f8faff);
-    line-height: 1.6;
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 30px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 6px 20px rgba(23, 59, 112, 0.12);
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 
-/* Typography */
-body {
-    font-family: Arial, sans-serif;
-    color: #173b70;
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.concepts ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.concepts li {
+  margin: 0.4rem 0;
+}
+
+/* 2. Readable Measure & Line Height (.reading) */
 .reading {
-    max-width: 65ch;
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #425574;
+  max-width: 65ch;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--ink);
 }
 
-/* Highlighted Content */
+/* 3. Highlighted Color & Surface Sample (.sample) */
 .sample {
-    color: #173b70;
-    background: #eaf1ff;
-    padding: 20px;
-    border-left: 5px solid #2563eb;
-    border-radius: 10px;
+  color: #163d35;
+  background: var(--accent-soft);
+  padding: 1.2rem 1.35rem;
+  border-left: 5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  line-height: 1.7;
 }
 
-/* Responsive Design */
+.sample h3 {
+  margin: 0 0 0.45rem;
+  color: #163d35;
+  font-size: 1.15rem;
+}
+
+/* 4. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity p {
+  margin: 0;
+}
+
+/* 5. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 6. Responsive Typography */
 @media (max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-
-    .lesson {
-        padding: 16px;
-    }
-
-    .reading {
-        font-size: 1rem;
-    }
+  .reading {
+    font-size: 1rem;
+  }
 }

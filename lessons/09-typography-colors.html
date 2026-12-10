@@ -1,54 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paadasalai - Typography and Colors</title>
-    <link rel="stylesheet" href="09-typography-colors.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 · Typography &amp; Colors — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="09-typography-colors.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Paadasalai - Typography and Colors Demonstration -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 2: CORE CSS &amp; FLEXBOX · MODULE 09 OF 16</p>
+      <h1>Typography &amp; Colors<br><span>Measure, Line Height &amp; Accessible Contrast</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Experiment with font sizing, readable line lengths, line spacing, and balanced color contrast.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="08-box-model.html">← Prev: Box Model</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Color &amp; Type Demo</a>
+        <a href="#why">Why It Matters</a>
+        <a href="#practice">Practice</a>
+        <a href="10-flexbox.html">Next: Flexbox →</a>
+      </nav>
+    </div>
+  </header>
 
-        <h1>Welcome to Paadasalai</h1>
+  <main class="wrap">
+    <!-- Overview & Readable Measure Example -->
+    <section id="overview" class="lesson">
+      <span class="tag">09 · TYPOGRAPHY &amp; COLORS</span>
+      <h2>1. Welcome to Paadasalai</h2>
 
-        <p class="reading">
-            Paadasalai is an online learning platform designed to make
-            quality education accessible to every student. Explore
-            different courses, improve your knowledge and develop
-            practical skills through flexible, self-paced learning.
-        </p>
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 2 · Core CSS &amp; Flexbox</span>
+        <span class="meta-pill">Module 09</span>
+        <span class="meta-pill">Readability &amp; Contrast</span>
+      </div>
 
-        <h2>Learn, Grow and Achieve!</h2>
+      <p class="reading">
+        Paadasalai is an online learning platform designed to make
+        quality education accessible to every student. Explore
+        different courses, improve your knowledge and develop
+        practical skills through flexible, self-paced learning.
+      </p>
 
+      <div class="concepts">
+        <h3>Key Typography &amp; Color Rules Used Here</h3>
+        <ul>
+          <li><code>max-width: 65ch;</code> — Caps paragraph line width around 65 characters so eyes track lines effortlessly.</li>
+          <li><code>line-height: 1.8;</code> — Adds vertical breathing room between lines of body text.</li>
+          <li><code>font-size: 1.1rem;</code> — Uses relative <code>rem</code> units that scale cleanly on smaller screens.</li>
+          <li><code>color</code> &amp; <code>background</code> — Pairs deep forest-green ink against soft tinted surfaces for clear visual contrast.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Highlighted Color & Surface Demonstration -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE COLOR &amp; SURFACE SAMPLE</span>
+      <h2>2. Learn, Grow and Achieve!</h2>
+      <p>Inspect how the <code>.sample</code> callout box pairs foreground text color, tinted background fill, and an accent border to draw student attention.</p>
+
+      <div class="demo">
         <div class="sample">
-            <h3>Discover New Learning Opportunities</h3>
-            Explore programming, science, engineering and professional
-            skills. Learn at your own pace and prepare yourself for
-            future academic and career opportunities.
+          <h3>Discover New Learning Opportunities</h3>
+          Explore programming, science, engineering and professional
+          skills. Learn at your own pace and prepare yourself for
+          future academic and career opportunities.
         </div>
+      </div>
+    </section>
 
-        <hr>
+    <!-- Why Typography and Colors Matter & Practice -->
+    <section id="why" class="lesson final">
+      <span class="tag">WHY IT MATTERS &amp; PRACTICE</span>
+      <h2>3. Why Typography and Colors Matter?</h2>
 
-        <h2>Why Typography and Colors Matter?</h2>
+      <p class="reading">
+        Clear typography and suitable colors make the Paadasalai
+        website easy to read and visually attractive. Good font
+        sizes, line spacing and color contrast improve the
+        learning experience for students.
+      </p>
 
-        <p class="reading">
-            Clear typography and suitable colors make the Paadasalai
-            website easy to read and visually attractive. Good font
-            sizes, line spacing and color contrast improve the
-            learning experience for students.
-        </p>
-
-        <hr>
-
-        <h2>Practice</h2>
-
+      <div id="practice" class="activity">
+        <h3>Practice</h3>
         <p>
-            Experiment with font family, font size, line height,
-            text color and background color. Understand how
-            typography and colors improve the appearance of
-            the Paadasalai learning platform.
+          Experiment with font family, font size, line height,
+          text color and background color. Understand how
+          typography and colors improve the appearance of
+          the Paadasalai learning platform.
         </p>
-    </main>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="08-box-model.html">← Lesson 08: Box Model</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="10-flexbox.html">Lesson 10: Flexbox →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>

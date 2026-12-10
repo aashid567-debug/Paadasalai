@@ -1,175 +1,240 @@
+/* PAADASALAI — MODULE 06: SEMANTIC HTML
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
 
-/* Paadasalai - Online Learning Platform
-   Stylish Website Design */
-
-/* General Styling */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-body {
-    padding: 30px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #26344a;
-    background: linear-gradient(135deg, #eaf1ff, #f8faff);
-    line-height: 1.8;
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 
-/* Main Container */
-.lesson {
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 45px;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 10px 35px rgba(23, 59, 112, 0.12);
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
-/* Main Heading */
-h1 {
-    color: #173b70;
-    font-size: 45px;
-    text-align: center;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-/* Section Headings */
-h2 {
-    color: #173b70;
-    font-size: 27px;
-    margin: 30px 0 15px;
+.concepts ul {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-h3 {
-    color: #2563eb;
-    font-size: 21px;
-    margin-bottom: 10px;
+.concepts li {
+  margin: 0.4rem 0;
 }
 
-/* Paragraphs */
-p {
-    color: #64748b;
-    font-size: 16px;
-    margin-bottom: 15px;
+/* 2. Semantic HTML Live Webpage Preview */
+.semantic-preview {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(20, 45, 50, 0.06);
 }
 
-/* Images */
-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    margin: 25px 0;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
+.semantic-preview header {
+  padding: 1.35rem 1.5rem;
+  background: linear-gradient(160deg, #163d35 0%, #11302a 100%);
+  color: #ffffff;
+  text-align: center;
 }
 
-img:hover {
-    transform: scale(1.02);
+.semantic-preview header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  color: #ffffff;
 }
 
-/* Links */
-a {
-    display: inline-block;
-    color: white;
-    background: linear-gradient(135deg, #2563eb, #173b70);
-    text-decoration: none;
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-weight: 600;
-    margin: 8px 0;
-    transition: 0.3s ease;
+.semantic-preview header p {
+  margin: 0.35rem 0 0;
+  color: #e1eee8;
+  font-size: 0.95rem;
 }
 
-a:hover {
-    background: #f59e0b;
-    color: #173b70;
-    transform: translateY(-3px);
+.semantic-preview nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--accent-soft);
+  border-bottom: 1px solid #b9e4d4;
 }
 
-/* Course Cards */
-.course {
-    background: linear-gradient(135deg, #f0f5ff, #ffffff);
-    padding: 25px;
-    margin: 22px 0;
-    border-radius: 14px;
-    border: 1px solid #dce7fa;
-    box-shadow: 0 5px 15px rgba(23, 59, 112, 0.07);
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+.semantic-preview nav a {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.course:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(23, 59, 112, 0.14);
+.semantic-preview nav a:hover {
+  background: #163d35;
+  transform: translateY(-2px);
 }
 
-/* Horizontal Lines */
-hr {
-    border: none;
-    height: 2px;
-    background: linear-gradient(to right, #2563eb, #dbeafe);
-    margin: 30px 0;
+.preview-body {
+  padding: 1.35rem;
+  display: grid;
+  gap: 1.15rem;
 }
 
-/* Footer */
-footer {
-    background: #173b70;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 35px;
-    border-radius: 12px;
+.semantic-preview section {
+  padding: 1.1rem 1.2rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
-footer p {
-    color: #e0eaff;
-    margin: 5px 0;
+.semantic-preview section h4 {
+  margin: 0 0 0.65rem;
+  color: #163d35;
+  font-size: 1.12rem;
 }
 
-/* Text Selection */
-::selection {
-    background: #2563eb;
-    color: white;
+.semantic-preview section p {
+  margin: 0 0 0.5rem;
 }
 
-/* Mobile Responsive Design */
+.semantic-preview section p:last-child {
+  margin-bottom: 0;
+}
+
+/* Course Article Cards inside #courses */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.65rem;
+}
+
+.semantic-preview article {
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.semantic-preview article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(20, 45, 50, 0.08);
+}
+
+.semantic-preview article h5 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1rem;
+}
+
+.semantic-preview article p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Aside Sidebar Callout */
+.semantic-preview aside {
+  padding: 1rem 1.2rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.semantic-preview aside h4 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.05rem;
+}
+
+.semantic-preview aside p {
+  margin: 0 0 0.35rem;
+  font-size: 0.94rem;
+}
+
+.semantic-preview aside p:last-child {
+  margin-bottom: 0;
+}
+
+/* Preview Footer */
+.semantic-preview footer {
+  padding: 1rem 1.25rem;
+  background: #163d35;
+  color: #e1eee8;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.semantic-preview footer p {
+  margin: 0.2rem 0;
+}
+
+/* 3. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity p {
+  margin: 0;
+}
+
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 5. Responsive Design */
 @media (max-width: 650px) {
+  .preview-body {
+    padding: 0.95rem;
+  }
 
-    body {
-        padding: 10px;
-    }
-
-    .lesson {
-        padding: 20px;
-        border-radius: 12px;
-    }
-
-    h1 {
-        font-size: 32px;
-    }
-
-    h2 {
-        font-size: 23px;
-    }
-
-    h3 {
-        font-size: 19px;
-    }
-
-    p {
-        font-size: 14px;
-    }
-
-    .course {
-        padding: 18px;
-    }
-
-    img {
-        border-radius: 10px;
-    }
+  .semantic-preview header h3 {
+    font-size: 1.25rem;
+  }
 }
-
