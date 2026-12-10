@@ -1,25 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS Grid</title>
-    <link rel="stylesheet" href="11-css-grid.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · CSS Grid — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="11-css-grid.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>Grid Layout</h1>
-<p>Grid can arrange content in rows and columns.</p>
-<div class="grid-container">
-<div>Card 1</div><div>Card 2</div><div>Card 3</div>
-<div>Card 4</div><div>Card 5</div><div>Card 6</div>
-</div>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 3 · MODULE 11 OF 16</p>
+      <h1>CSS Grid<br><span>Two-Dimensional Page Layouts</span></h1>
+      <p>Arrange content into structured rows and columns using tracks, fractional units, and responsive grid templates.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="10-flexbox.html">← Prev: Flexbox</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#activity">Activity</a>
+        <a href="12-positioning.html">Next: Positioning →</a>
+      </nav>
+    </div>
+  </header>
 
-        <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
-    </main>
+  <main class="wrap">
+    <section id="overview" class="lesson">
+      <span class="tag">11 · CSS LAYOUT</span>
+      <h2>Lesson Overview &amp; Objectives</h2>
+      <p>While Flexbox aligns items along a single row or column, <strong>CSS Grid</strong> controls both rows and columns at the same time—making it ideal for page shells, card galleries, and dashboards.</p>
+
+      <div class="objectives">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Activate a grid formatting context with <code>display: grid</code>.</li>
+          <li>Define responsive columns using <code>grid-template-columns</code>, <code>repeat()</code>, and <code>fr</code> units.</li>
+          <li>Control uniform spacing between rows and columns with <code>gap</code>.</li>
+          <li>Prevent column overflow on narrow screens using <code>minmax(0, 1fr)</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="demo" class="lesson">
+      <span class="tag">INTERACTIVE DEMO</span>
+      <h2>CSS Grid Demonstration</h2>
+      <p>The container below divides available width into three equal tracks with a <code>14px</code> gap:</p>
+
+      <pre><code>.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}</code></pre>
+
+      <div class="demo">
+        <div class="grid-container">
+          <div>Grid Item 1</div>
+          <div>Grid Item 2</div>
+          <div>Grid Item 3</div>
+          <div>Grid Item 4</div>
+          <div>Grid Item 5</div>
+          <div>Grid Item 6</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activity" class="lesson final">
+      <span class="tag">PRACTICE &amp; TIPS</span>
+      <h2>Student Activity &amp; Learning Tip</h2>
+
+      <div class="activity">
+        <h3>Student Activity</h3>
+        <p>Edit <code>11-css-grid.css</code> to change <code>repeat(3, minmax(0, 1fr))</code> to <code>repeat(4, minmax(0, 1fr))</code>, or make the first item span two columns using <code>grid-column: span 2;</code>.</p>
+      </div>
+
+      <div class="tip">
+        <strong>Learning Tip:</strong> Use <code>minmax(0, 1fr)</code> instead of plain <code>1fr</code> when grid cards contain long code blocks or images so wide content cannot force a column past its track width.
+      </div>
+
+      <div class="lesson-nav">
+        <a href="10-flexbox.html">← Lesson 10: Flexbox</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="12-positioning.html">Lesson 12: Positioning →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Module 11: CSS Grid · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>

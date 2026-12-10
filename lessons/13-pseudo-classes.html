@@ -1,23 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pseudo-classes and Pseudo-elements</title>
-    <link rel="stylesheet" href="13-pseudo-classes.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 · Pseudo-classes &amp; Pseudo-elements — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="13-pseudo-classes.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>States and Generated Content</h1>
-<button>Hover or keyboard-focus me</button>
-<p class="intro">Pseudo-elements can style part of an element. Resize the page and observe the first line.</p>
-<p class="tip">This note gets a generated label.</p>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · CLASS 11 COMPUTER SCIENCE · MODULE 13 OF 16</p>
+      <h1>Pseudo-classes &amp; Pseudo-elements<br><span>Unit: Advanced CSS</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Learn how to style HTML elements based on user interaction and create special content using CSS selectors.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="12-positioning.html">← Prev: Positioning</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Demonstration</a>
+        <a href="#practice">Practice &amp; Quiz</a>
+        <a href="14-transitions-animations.html">Next: Transitions →</a>
+      </nav>
+    </div>
+  </header>
 
-        <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
-    </main>
+  <main class="wrap">
+    <!-- Lesson Overview, Objectives & Explanation -->
+    <section id="overview" class="lesson">
+      <span class="tag">13 · ADVANCED CSS</span>
+      <h2>1. States and Generated Content</h2>
+
+      <div class="lesson-meta">
+        <span class="meta-pill">Class 11 · Computer Science</span>
+        <span class="meta-pill">Unit: Advanced CSS</span>
+        <span class="meta-pill">Topic: Pseudo-classes &amp; Pseudo-elements</span>
+      </div>
+
+      <p>CSS pseudo-classes apply styles to elements based on their states, such as hovering or keyboard focus.</p>
+      <p>CSS pseudo-elements style specific parts of an element or insert generated content.</p>
+
+      <div class="objectives">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Understand pseudo-classes.</li>
+          <li>Learn the <code>:hover</code> selector.</li>
+          <li>Understand the <code>:focus-visible</code> selector.</li>
+          <li>Understand pseudo-elements.</li>
+          <li>Learn the <code>::first-line</code> selector.</li>
+          <li>Learn the <code>::before</code> selector.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Practical Demonstration & Important Selectors -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE DEMO &amp; SELECTORS</span>
+      <h2>2. Practical Demonstration</h2>
+
+      <div class="demo">
+        <!-- Example 1: Button Hover and Focus -->
+        <div class="demo-group">
+          <h3>Example 1: Button Interaction</h3>
+          <p>Move your mouse over the button or use the <code>Tab</code> key to focus on it.</p>
+          <button type="button">Hover or Keyboard-focus Me</button>
+        </div>
+
+        <!-- Example 2: First Line -->
+        <div class="demo-group">
+          <h3>Example 2: First Line Styling</h3>
+          <p class="intro">
+            Pseudo-elements can style part of an element.
+            Resize the page and observe how the first
+            line changes based on the available width.
+          </p>
+        </div>
+
+        <!-- Example 3: Before Content -->
+        <div class="demo-group">
+          <h3>Example 3: Generated Content</h3>
+          <p class="tip">This note gets a generated label.</p>
+        </div>
+      </div>
+
+      <div class="concepts">
+        <h3>3. Important CSS Selectors</h3>
+        <ul>
+          <li><code>:hover</code> — Changes an element's style when the mouse pointer moves over it.</li>
+          <li><code>:focus-visible</code> — Displays a visible focus indicator, commonly during keyboard navigation.</li>
+          <li><code>::first-line</code> — Styles the first formatted line of text.</li>
+          <li><code>::before</code> — Inserts generated content before an element's content.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Student Practice & Think and Answer -->
+    <section id="practice" class="lesson final">
+      <span class="tag">PRACTICE &amp; CHECKPOINT</span>
+      <h2>4. Student Practice &amp; Think and Answer</h2>
+
+      <div class="activity">
+        <h3>Student Practice</h3>
+        <p>Change the content and styles in these files. Try to explain what each rule changes:</p>
+        <ol>
+          <li>Change the button background color.</li>
+          <li>Change the hover background color.</li>
+          <li>Change the focus outline color.</li>
+          <li>Change the intro paragraph text.</li>
+          <li>Change the color of <code>::first-line</code>.</li>
+          <li>Replace the generated <code>Tip</code> label.</li>
+        </ol>
+      </div>
+
+      <div class="quiz">
+        <h3>5. Think and Answer</h3>
+        <ol>
+          <li>What is a pseudo-class?</li>
+          <li>What is a pseudo-element?</li>
+          <li>What is the purpose of <code>:hover</code>?</li>
+          <li>What does <code>::first-line</code> do?</li>
+          <li>What is the difference between <code>:hover</code> and <code>::before</code>?</li>
+        </ol>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="12-positioning.html">← Lesson 12: Positioning</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="14-transitions-animations.html">Lesson 14: Transitions &amp; Animations →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>

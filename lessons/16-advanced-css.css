@@ -1,27 +1,175 @@
-/* Advanced CSS Practice
-   Change values and selectors to experiment with this topic. */
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
-}
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
+/* PAADASALAI — MODULE 16: ADVANCED CSS
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
+
+/* 1. Lesson Demo Variables */
+:root {
+  --theme-color: #176b55;
+  --space: 1rem;
 }
 
-:root { --theme-color: #315d7d; --space: 1rem; }
-.fluid { font-size: clamp(1.5rem, 4vw, 3rem); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space); }
-.gallery div { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #e0e8ef; }
-.variable-demo { padding: var(--space); border-left: 5px solid var(--theme-color); }
+/* 2. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
+}
 
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.objectives,
+.summary {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.objectives h3,
+.summary h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.objectives ul,
+.summary ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.objectives li,
+.summary li {
+  margin: 0.4rem 0;
+}
+
+/* 3. Topic Subheadings */
+.topic-label {
+  margin: 1.15rem 0 0.5rem;
+  color: #163d35;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* 4. Topic 1: CSS Variables Demo */
+.variable-demo {
+  padding: var(--space);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--theme-color);
+  border-radius: 0 8px 8px 0;
+}
+
+.variable-demo h4 {
+  margin: 0 0 0.35rem;
+  color: #163d35;
+}
+
+.variable-demo p {
+  margin: 0;
+}
+
+/* 5. Topic 2: Fluid Typography Demo */
+.example-box {
+  padding: 1.15rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.fluid {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1.2;
+  color: var(--theme-color);
+}
+
+.example-box p {
+  margin: 0;
+}
+
+/* 6. Topic 3: Responsive Grid Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space);
+}
+
+.gallery div {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: #163d35;
+  border: 1px solid #b9e4d4;
+  border-radius: 8px;
+  font-weight: 750;
+}
+
+/* 7. Topic 4: CSS Aspect Ratio */
+.ratio-box {
+  max-width: 560px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--accent-soft);
+  color: #163d35;
+  border: 1px solid #b9e4d4;
+  border-radius: 8px;
+  font-weight: 750;
+}
+
+/* 8. Practice Exercises Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.activity li {
+  margin: 0.4rem 0;
+}
+
+/* 9. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 10. Media Query Breakpoint */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
 }
