@@ -1,26 +1,196 @@
-/* Forms
-   Change values and selectors to experiment with this topic. */
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
-}
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
+/* PAADASALAI — MODULE 05: HTML FORMS
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
+
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-form { max-width: 500px; display: grid; gap: 10px; }
-input, select, textarea, button { padding: 10px; font: inherit; }
-label { margin-top: 8px; }
-button { background: #294e70; color: white; border: 0; cursor: pointer; }
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
 
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.concepts ul,
+.element-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.concepts li,
+.element-list li {
+  margin: 0.45rem 0;
+}
+
+/* 2. Live Example Box & Form Controls */
+.example-box {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding: 1.25rem 1.35rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.example-box ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.example-box li {
+  margin: 0.45rem 0;
+}
+
+.lesson form {
+  max-width: 550px;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lesson label {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: #163d35;
+  font-size: 0.95rem;
+}
+
+.lesson form label:first-of-type {
+  margin-top: 0;
+}
+
+.lesson input,
+.lesson select,
+.lesson textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #cbd5d8;
+  border-radius: 7px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson input:focus,
+.lesson select:focus,
+.lesson textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(27, 127, 101, 0.16);
+}
+
+.lesson textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.lesson input[type="radio"],
+.lesson input[type="checkbox"] {
+  width: auto;
+  margin-right: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.radio-option,
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 450;
+  margin-top: 0.3rem;
+}
+
+.lesson button {
+  margin-top: 0.45rem;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent);
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lesson button:hover {
+  background: #163d35;
+  transform: translateY(-1px);
+}
+
+.demo-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+/* 3. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity p {
+  margin: 0 0 0.65rem;
+}
+
+.activity ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.activity li {
+  margin: 0.4rem 0;
+}
+
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 5. Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+  .example-box {
+    padding: 0.95rem 1rem;
+  }
 }

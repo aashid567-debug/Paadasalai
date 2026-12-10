@@ -1,118 +1,159 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paadasalai - Online Learning Platform</title>
-    <link rel="stylesheet" href="03-links-images.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · Links &amp; Images — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="03-links-images.css">
 </head>
-
 <body>
-    <main class="lesson">
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 1: HTML FOUNDATIONS · MODULE 03 OF 16</p>
+      <h1>Links and Images<br><span>Connecting Webpages &amp; Embedding Visual Media</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Learn how to connect webpages using hyperlinks and display images using HTML.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="02-text-formatting.html">← Prev: Text Formatting</a>
+        <a href="#overview">Overview</a>
+        <a href="#links">Creating Links</a>
+        <a href="#images">Adding Images</a>
+        <a href="#attributes">Attributes</a>
+        <a href="#practice">Practice</a>
+        <a href="04-lists-tables.html">Next: Lists &amp; Tables →</a>
+      </nav>
+    </div>
+  </header>
 
-        <!-- Paadasalai Online Learning Platform -->
+  <main class="wrap">
+    <!-- Overview -->
+    <section id="overview" class="lesson">
+      <span class="tag">03 · LINKS &amp; IMAGES</span>
+      <h2>Connecting Webpages &amp; Displaying Media</h2>
 
-        <h1>Paadasalai</h1>
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 1 · HTML Foundations</span>
+        <span class="meta-pill">Module 03</span>
+        <span class="meta-pill">Hyperlinks &amp; Media</span>
+      </div>
 
-        <p>
-            Welcome to Paadasalai – Your Gateway to Knowledge!
-        </p>
+      <p>
+        Learn how to connect webpages using hyperlinks and display
+        images using HTML. These elements make webpages more useful
+        and interactive.
+      </p>
 
-        <p>
-            <a href="https://www.coursera.org/"
-               target="_blank" rel="noopener">
-               Explore Online Courses
-            </a>
-        </p>
+      <div class="concepts">
+        <h3>Core Elements Covered in This Lesson</h3>
+        <ul>
+          <li><code>&lt;a href="..."&gt;</code> — Creates clickable hyperlinks to internal pages or external websites.</li>
+          <li><code>&lt;img src="..." alt="..."&gt;</code> — Embeds visual graphics and photographs with accessible fallback descriptions.</li>
+          <li><strong>Link Security &amp; Navigation Attributes</strong> — Controls tab behavior with <code>target="_blank"</code> and <code>rel="noopener"</code>.</li>
+        </ul>
+      </div>
+    </section>
 
-        <img src="https://placehold.co/900x350/173b70/ffffff?text=PAADASALAI+-+Learn+Without+Limits"
-             alt="Paadasalai online learning platform banner">
+    <!-- Topic 1: Creating Links -->
+    <section id="links" class="lesson">
+      <span class="tag">TOPIC 1</span>
+      <h2>1. Creating Links</h2>
 
-        <h2>Learn Without Limits</h2>
+      <p>
+        The HTML <strong>anchor tag</strong> is used to create
+        hyperlinks that connect one webpage to another.
+      </p>
 
-        <p>
-            Paadasalai is an online learning platform that makes
-            quality education accessible to students. Explore
-            different courses, develop practical skills and
-            prepare yourself for future academic and career opportunities.
-        </p>
+      <div class="demo">
+        <div class="example-box">
+          <p><strong>Example:</strong></p>
 
-        <hr>
-
-        <h2>Explore Our Learning Categories</h2>
-
-        <div class="course">
-            <h3>Programming and Technology</h3>
-            <p>
-                Learn programming languages, software development
-                and emerging technologies.
-            </p>
-            <a href="https://www.w3schools.com/"
-               target="_blank" rel="noopener">
-               Start Learning
-            </a>
+          <a href="https://developer.mozilla.org/"
+             target="_blank"
+             rel="noopener">
+            Learn from MDN →
+          </a>
         </div>
+      </div>
 
-        <div class="course">
-            <h3>Science and Engineering</h3>
-            <p>
-                Explore engineering concepts, scientific knowledge
-                and technical skills.
-            </p>
-            <a href="https://www.khanacademy.org/"
-               target="_blank" rel="noopener">
-               Explore Resources
-            </a>
+      <p>
+        The <code>href</code> attribute specifies the destination
+        of the link. The <code>target="_blank"</code> attribute
+        opens the link in a new tab.
+      </p>
+    </section>
+
+    <!-- Topic 2: Adding Images -->
+    <section id="images" class="lesson">
+      <span class="tag">TOPIC 2</span>
+      <h2>2. Adding Images</h2>
+
+      <p>
+        The HTML <strong>img tag</strong> displays images on a
+        webpage. It uses the <code>src</code> attribute to specify
+        the image location.
+      </p>
+
+      <div class="demo">
+        <div class="example-box">
+          <p><strong>Example image:</strong></p>
+
+          <img
+            src="https://placehold.co/600x250?text=Your+Image"
+            alt="Example placeholder image">
+
+          <p>
+            This is a sample image. You can replace it with
+            an image from your project folder.
+          </p>
         </div>
+      </div>
+    </section>
 
-        <div class="course">
-            <h3>Professional Skills</h3>
-            <p>
-                Improve communication, creativity, problem-solving
-                and career development skills.
-            </p>
-            <a href="https://www.coursera.org/"
-               target="_blank" rel="noopener">
-               Discover Courses
-            </a>
-        </div>
+    <!-- Topic 3: Important HTML Attributes -->
+    <section id="attributes" class="lesson">
+      <span class="tag">TOPIC 3</span>
+      <h2>3. Important HTML Attributes</h2>
 
-        <hr>
+      <ul class="attribute-list">
+        <li><strong><code>href</code>:</strong> Specifies the link destination.</li>
+        <li><strong><code>src</code>:</strong> Specifies the image location.</li>
+        <li><strong><code>alt</code>:</strong> Provides alternative text for an image.</li>
+        <li><strong><code>target</code>:</strong> Specifies where the linked page opens.</li>
+        <li><strong><code>rel</code>:</strong> Describes the relationship with the linked page.</li>
+      </ul>
+    </section>
 
-        <h2>Learn Anytime, Anywhere</h2>
+    <!-- Practice Activities -->
+    <section id="practice" class="lesson final">
+      <span class="tag">PRACTICE</span>
+      <h2>Practice Activities</h2>
 
-        <p>
-            Enjoy flexible, self-paced learning and gain knowledge
-            at your own convenience. Discover your interests,
-            improve your abilities and build a successful future
-            with Paadasalai.
-        </p>
+      <div class="activity">
+        <h3>Hands-On Tasks</h3>
+        <p>Try these activities to improve your understanding:</p>
 
-        <hr>
+        <ol>
+          <li>Create a link to your favourite educational website.</li>
+          <li>Make the link open in a new browser tab.</li>
+          <li>Add an image from your project folder.</li>
+          <li>Change the image's alternative text.</li>
+          <li>Try adding two different images to the webpage.</li>
+        </ol>
+      </div>
 
-        <h2>Start Your Learning Journey Today!</h2>
+      <div class="lesson-nav">
+        <a href="02-text-formatting.html">← Lesson 02: Text Formatting</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="04-lists-tables.html">Lesson 04: Lists &amp; Tables →</a>
+      </div>
+    </section>
+  </main>
 
-        <p>
-            Education is the key to opportunity.
-            Learn, grow and achieve your dreams with Paadasalai.
-        </p>
-
-        <p>
-            <a href="https://www.coursera.org/"
-               target="_blank" rel="noopener">
-               Begin Your Learning Journey
-            </a>
-        </p>
-
-        <hr>
-
-        <footer>
-            <p>© 2026 Paadasalai | Learn Without Limits</p>
-            <p>Empowering Students Through Quality Education</p>
-        </footer>
-
-    </main>
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Learn something new every day. · &copy; 2026 Paadasalai · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>
-

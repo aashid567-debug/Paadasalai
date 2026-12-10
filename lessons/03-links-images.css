@@ -1,89 +1,138 @@
+/* PAADASALAI — MODULE 03: LINKS & IMAGES
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
 
-/* Paadasalai - Online Learning Platform
-   Styling for courses, links and images */
-
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #263238;
-    background: #f4f7fb;
-    line-height: 1.6;
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-/* Main learning container */
-.lesson {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
-    border-radius: 10px;
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 
-/* Website heading */
-h1, h2, h3 {
-    color: #12345a;
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
-/* Course images */
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-/* Navigation links */
-a {
-    color: #1769aa;
-    text-decoration: none;
+.concepts ul,
+.attribute-list {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-a:hover {
-    color: crimson;
+.concepts li,
+.attribute-list li {
+  margin: 0.45rem 0;
 }
 
-/* Course section */
-.course {
-    margin: 20px 0;
-    padding: 18px;
-    background: #eef4fc;
-    border-radius: 8px;
+/* 2. Live Example Boxes, Links & Images */
+.example-box {
+  padding: 1.1rem 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  overflow-wrap: anywhere;
 }
 
-/* Learning buttons */
-button {
-    padding: 10px 20px;
-    color: white;
-    background: #1769aa;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+.example-box p {
+  margin: 0 0 0.65rem;
 }
 
-button:hover {
-    background: #12345a;
+.example-box p:last-child {
+  margin-bottom: 0;
 }
 
-/* Footer */
-footer {
-    margin-top: 25px;
-    padding: 15px;
-    color: white;
-    background: #12345a;
-    text-align: center;
+.example-box a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: 650;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-/* Responsive design */
+.example-box a:hover {
+  background: #163d35;
+  transform: translateY(-2px);
+}
+
+.example-box img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.65rem 0 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(20, 45, 50, 0.08);
+}
+
+/* 3. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity p {
+  margin: 0 0 0.65rem;
+}
+
+.activity ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.activity li {
+  margin: 0.4rem 0;
+}
+
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 5. Responsive Design */
 @media (max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-
-    .lesson {
-        padding: 16px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
+  .example-box {
+    padding: 0.9rem 1rem;
+  }
 }

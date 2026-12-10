@@ -1,23 +1,287 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML Basics</title>
-    <link rel="stylesheet" href="01-html-basics.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 · HTML Basics — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="01-html-basics.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>My First Webpage</h1>
-<p>This is my first paragraph. HTML gives content its structure.</p>
-<h2>About HTML</h2>
-<p>HTML stands for HyperText Markup Language.</p>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 1: HTML FOUNDATIONS · MODULE 01 OF 16</p>
+      <h1>HTML Basics<br><span>Document Structure, Headings, Links &amp; Images</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Build the core skeleton of a webpage using essential HTML tags, navigation lists, headings, paragraphs, links, and images.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Page Preview</a>
+        <a href="#practice">Practice</a>
+        <a href="02-text-formatting.html">Next: Text Formatting →</a>
+      </nav>
+    </div>
+  </header>
 
-        <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
-    </main>
+  <main class="wrap">
+    <!-- Overview & HTML Building Blocks -->
+    <section id="overview" class="lesson">
+      <span class="tag">01 · HTML BASICS</span>
+      <h2>1. Essential HTML Document Building Blocks</h2>
+
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 1 · HTML Foundations</span>
+        <span class="meta-pill">Module 01</span>
+        <span class="meta-pill">Core Tags &amp; Structure</span>
+      </div>
+
+      <p>Every webpage starts with a standard HTML boilerplate (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>) and uses structural tags to organize headings, text, navigation links, and media.</p>
+
+      <div class="concepts">
+        <h3>Core HTML Elements Demonstrated Below</h3>
+        <ul>
+          <li><strong>Document Skeleton</strong> — Declares language (<code>lang="en"</code>), character encoding (<code>UTF-8</code>), viewport settings, and page title.</li>
+          <li><strong>Navigation Lists (<code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;a&gt;</code>)</strong> — Groups site links (<code>Home</code>, <code>Categories</code>, <code>Courses</code>, <code>About Us</code>) inside a top navigation bar.</li>
+          <li><strong>Heading Hierarchy</strong> — Uses clear heading levels from primary hero headlines down to section titles and card headings.</li>
+          <li><strong>Paragraphs &amp; Inline Spans (<code>&lt;p&gt;</code>, <code>&lt;span&gt;</code>)</strong> — Displays readable descriptions, badges, and level tags.</li>
+          <li><strong>Images (<code>&lt;img src="..." alt="..."&gt;</code>)</strong> — Embeds responsive photos with descriptive <code>alt</code> attributes for accessibility.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Live Paadasalai Landing Structure Preview -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE HTML WEBPAGE PREVIEW</span>
+      <h2>2. Paadasalai — Learn Without Limits</h2>
+      <p>Inspect how headings, paragraphs, navigation lists, buttons, and images combine to form a complete Paadasalai homepage layout.</p>
+
+      <div class="demo">
+        <div class="site-preview">
+          <!-- NAVIGATION BAR -->
+          <header class="preview-navbar">
+            <div class="logo">Paadasalai<span>.</span></div>
+
+            <nav aria-label="Sample homepage navigation">
+              <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About Us</a></li>
+              </ul>
+            </nav>
+
+            <div class="nav-buttons">
+              <a href="#home" class="nav-login">Login</a>
+              <a href="#home" class="login-btn">Sign Up</a>
+            </div>
+          </header>
+
+          <!-- HERO SECTION -->
+          <section class="preview-hero" id="home">
+            <div class="hero-content">
+              <span class="hero-tag">YOUR LEARNING JOURNEY STARTS HERE</span>
+
+              <h3>
+                Learn New Skills.<br>
+                Build Your <span>Future.</span>
+              </h3>
+
+              <p>
+                Explore quality courses, learn from anywhere,
+                and develop the skills you need to succeed.
+                Your journey to knowledge starts with Paadasalai.
+              </p>
+
+              <div class="hero-buttons">
+                <a href="#courses" class="primary-btn">Explore Courses</a>
+                <a href="#about" class="secondary-btn">Learn More</a>
+              </div>
+            </div>
+
+            <div class="hero-image-container">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+                alt="Students learning together"
+                class="hero-image">
+            </div>
+          </section>
+
+          <!-- CATEGORIES -->
+          <section id="categories" class="preview-section">
+            <h3 class="section-title">Explore Categories</h3>
+
+            <p class="section-description">
+              Discover subjects that match your interests.
+            </p>
+
+            <div class="categories">
+              <div class="category-card">
+                <div class="category-icon">💻</div>
+                <h4>Programming</h4>
+                <p>Learn coding and development.</p>
+              </div>
+
+              <div class="category-card">
+                <div class="category-icon">📊</div>
+                <h4>Data Science</h4>
+                <p>Explore data and analytics.</p>
+              </div>
+
+              <div class="category-card">
+                <div class="category-icon">🎨</div>
+                <h4>Design</h4>
+                <p>Develop creative skills.</p>
+              </div>
+
+              <div class="category-card">
+                <div class="category-icon">⚡</div>
+                <h4>Electronics</h4>
+                <p>Understand modern technology.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- POPULAR COURSES -->
+          <section id="courses" class="preview-section courses-section">
+            <h3 class="section-title">Popular Courses</h3>
+
+            <p class="section-description">
+              Start learning with our featured courses.
+            </p>
+
+            <div class="course-container">
+              <article class="course-card">
+                <img
+                  src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700"
+                  alt="Programming course">
+
+                <div class="course-info">
+                  <span class="course-category">Programming</span>
+
+                  <h4>Python Programming</h4>
+
+                  <p>
+                    Learn Python from the basics and
+                    develop your programming skills.
+                  </p>
+
+                  <div class="course-bottom">
+                    <span>Beginner Level</span>
+                    <a href="#courses" class="course-btn">Explore</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="course-card">
+                <img
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                  alt="Web development course">
+
+                <div class="course-info">
+                  <span class="course-category">Web Development</span>
+
+                  <h4>Web Development</h4>
+
+                  <p>
+                    Learn HTML, CSS and JavaScript
+                    to create modern websites.
+                  </p>
+
+                  <div class="course-bottom">
+                    <span>Beginner Level</span>
+                    <a href="#courses" class="course-btn">Explore</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="course-card">
+                <img
+                  src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=700"
+                  alt="Artificial intelligence course">
+
+                <div class="course-info">
+                  <span class="course-category">Technology</span>
+
+                  <h4>Artificial Intelligence</h4>
+
+                  <p>
+                    Discover AI concepts and
+                    understand intelligent systems.
+                  </p>
+
+                  <div class="course-bottom">
+                    <span>Intermediate</span>
+                    <a href="#courses" class="course-btn">Explore</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- WHY CHOOSE US -->
+          <section id="about" class="preview-section about-section">
+            <h3 class="section-title">Why Choose Paadasalai?</h3>
+
+            <p class="section-description">
+              Making education accessible, simple and engaging.
+            </p>
+
+            <div class="features">
+              <div class="feature-card">
+                <div class="category-icon">📚</div>
+                <h4>Quality Learning</h4>
+                <p>Learn through organized educational content.</p>
+              </div>
+
+              <div class="feature-card">
+                <div class="category-icon">🌍</div>
+                <h4>Learn Anywhere</h4>
+                <p>Access learning materials from different devices.</p>
+              </div>
+
+              <div class="feature-card">
+                <div class="category-icon">🚀</div>
+                <h4>Build Your Future</h4>
+                <p>Develop useful skills for your career.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOOTER -->
+          <footer class="preview-footer">
+            <h4>Paadasalai.</h4>
+            <p>Empowering students through accessible education.</p>
+            <p class="copyright">&copy; 2026 Paadasalai. All rights reserved.</p>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="lesson final">
+      <span class="tag">PRACTICE</span>
+      <h2>3. Practice</h2>
+
+      <div class="activity">
+        <h3>Hands-On HTML Tasks</h3>
+        <ol>
+          <li>Add a fifth category card (such as <strong>Mathematics</strong>) inside <code>.categories</code> using the same heading and paragraph structure.</li>
+          <li>Update the descriptive <code>alt</code> text on each course <code>&lt;img&gt;</code> element to describe the photo in detail.</li>
+          <li>Add a new navigation link inside <code>&lt;ul class="nav-links"&gt;</code> pointing to <code>#practice</code>.</li>
+        </ol>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="02-text-formatting.html">Lesson 02: Text Formatting →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>

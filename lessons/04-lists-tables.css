@@ -1,25 +1,155 @@
-/* Lists and Tables
-   Change values and selectors to experiment with this topic. */
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
-}
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
+/* PAADASALAI — MODULE 04: LISTS & TABLES
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
+
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-table { width: 100%; border-collapse: collapse; }
-th, td { border: 1px solid #888; padding: 10px; text-align: left; }
-th { background: #e5eaf0; }
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
 
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.concepts ul,
+.tag-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.concepts li,
+.tag-list li {
+  margin: 0.45rem 0;
+}
+
+/* 2. Live Example Boxes & Lists */
+.example-box {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  overflow-x: auto;
+}
+
+.example-box p {
+  margin: 0 0 0.65rem;
+}
+
+.example-box ul,
+.example-box ol {
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.example-box li {
+  margin: 0.4rem 0;
+}
+
+/* 3. Responsive Tables */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.lesson table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  background: var(--paper);
+}
+
+.lesson th,
+.lesson td {
+  border: 1px solid var(--border);
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+}
+
+.lesson th {
+  background: var(--accent-soft);
+  color: #163d35;
+  font-weight: 700;
+}
+
+.lesson tr:nth-child(even) {
+  background: #f8fbf9;
+}
+
+/* 4. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity p {
+  margin: 0 0 0.65rem;
+}
+
+.activity ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.activity li {
+  margin: 0.4rem 0;
+}
+
+/* 5. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 6. Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+  .example-box {
+    padding: 0.9rem 1rem;
+  }
+
+  .lesson th,
+  .lesson td {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.92rem;
+  }
 }

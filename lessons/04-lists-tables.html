@@ -1,30 +1,231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lists and Tables</title>
-    <link rel="stylesheet" href="04-lists-tables.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 · Lists &amp; Tables — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="04-lists-tables.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>Lists</h1>
-<h2>Unordered list</h2>
-<ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-<h2>Ordered list</h2>
-<ol><li>Plan</li><li>Code</li><li>Test</li></ol>
-<h2>Student marks</h2>
-<table>
-<thead><tr><th>Name</th><th>Subject</th><th>Mark</th></tr></thead>
-<tbody><tr><td>Arun</td><td>HTML</td><td>85</td></tr>
-<tr><td>Meena</td><td>CSS</td><td>92</td></tr></tbody>
-</table>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 1: HTML FOUNDATIONS · MODULE 04 OF 16</p>
+      <h1>Lists and Tables<br><span>Organizing Related Items &amp; Structured Tabular Data</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Learn how to organize information using HTML lists and tables. Lists display related items, while tables arrange information into rows and columns.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="03-links-images.html">← Prev: Links &amp; Images</a>
+        <a href="#overview">Overview</a>
+        <a href="#unordered">Unordered Lists</a>
+        <a href="#ordered">Ordered Lists</a>
+        <a href="#tables">Tables</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#practice">Practice</a>
+        <a href="05-forms.html">Next: Forms →</a>
+      </nav>
+    </div>
+  </header>
 
-        <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
-    </main>
+  <main class="wrap">
+    <!-- Overview -->
+    <section id="overview" class="lesson">
+      <span class="tag">04 · LISTS &amp; TABLES</span>
+      <h2>Organizing Information with Lists &amp; Tables</h2>
+
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 1 · HTML Foundations</span>
+        <span class="meta-pill">Module 04</span>
+        <span class="meta-pill">Lists &amp; Tabular Data</span>
+      </div>
+
+      <p>
+        Learn how to organize information using HTML lists and tables.
+        Lists display related items, while tables arrange information
+        into rows and columns.
+      </p>
+
+      <div class="concepts">
+        <h3>Key Elements Covered in This Lesson</h3>
+        <ul>
+          <li><code>&lt;ul&gt;</code> &amp; <code>&lt;li&gt;</code> — Bullet-pointed unordered lists for grouped items without strict sequence.</li>
+          <li><code>&lt;ol&gt;</code> &amp; <code>&lt;li&gt;</code> — Numbered ordered lists for step-by-step procedures.</li>
+          <li><code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> &amp; <code>&lt;td&gt;</code> — Semantic table markup for structured rows and columns.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Topic 1: Unordered Lists -->
+    <section id="unordered" class="lesson">
+      <span class="tag">TOPIC 1</span>
+      <h2>1. Unordered Lists</h2>
+
+      <p>
+        An unordered list displays items using bullet points.
+        It is created using the <code>&lt;ul&gt;</code> tag,
+        with each item inside an <code>&lt;li&gt;</code> tag.
+      </p>
+
+      <div class="demo">
+        <div class="example-box">
+          <p><strong>Example: Web Development Technologies</strong></p>
+
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 2: Ordered Lists -->
+    <section id="ordered" class="lesson">
+      <span class="tag">TOPIC 2</span>
+      <h2>2. Ordered Lists</h2>
+
+      <p>
+        An ordered list displays items in a numbered sequence.
+        It is created using the <code>&lt;ol&gt;</code> tag.
+      </p>
+
+      <div class="demo">
+        <div class="example-box">
+          <p><strong>Example: Steps to Build a Website</strong></p>
+
+          <ol>
+            <li>Plan the website</li>
+            <li>Write the HTML code</li>
+            <li>Apply CSS styling</li>
+            <li>Test the website</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 3: HTML Tables -->
+    <section id="tables" class="lesson">
+      <span class="tag">TOPIC 3</span>
+      <h2>3. HTML Tables</h2>
+
+      <p>
+        HTML tables organize data into rows and columns.
+        The main tags used to create a table are:
+      </p>
+
+      <ul class="tag-list">
+        <li><code>&lt;table&gt;</code> – Creates a table.</li>
+        <li><code>&lt;tr&gt;</code> – Creates a table row.</li>
+        <li><code>&lt;th&gt;</code> – Creates a heading cell.</li>
+        <li><code>&lt;td&gt;</code> – Creates a data cell.</li>
+        <li><code>&lt;thead&gt;</code> – Groups the table headings.</li>
+        <li><code>&lt;tbody&gt;</code> – Groups the table data.</li>
+      </ul>
+
+      <div class="demo">
+        <div class="example-box">
+          <p><strong>Example: Student Marks</strong></p>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Subject</th>
+                  <th>Mark</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Arun</td>
+                  <td>HTML</td>
+                  <td>85</td>
+                </tr>
+
+                <tr>
+                  <td>Meena</td>
+                  <td>CSS</td>
+                  <td>92</td>
+                </tr>
+
+                <tr>
+                  <td>Rahul</td>
+                  <td>JavaScript</td>
+                  <td>88</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 4: Difference Between Lists and Tables -->
+    <section id="comparison" class="lesson">
+      <span class="tag">TOPIC 4</span>
+      <h2>4. Difference Between Lists and Tables</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Lists</th>
+              <th>Tables</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Display related items.</td>
+              <td>Display structured data.</td>
+            </tr>
+
+            <tr>
+              <td>Use <code>ul</code>, <code>ol</code> and <code>li</code> tags.</td>
+              <td>Use <code>table</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags.</td>
+            </tr>
+
+            <tr>
+              <td>Items appear as bullets or numbers.</td>
+              <td>Information appears in rows and columns.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Practice Activities -->
+    <section id="practice" class="lesson final">
+      <span class="tag">PRACTICE</span>
+      <h2>Practice Activities</h2>
+
+      <div class="activity">
+        <h3>Hands-On Tasks</h3>
+        <p>Complete these activities to improve your HTML skills:</p>
+
+        <ol>
+          <li>Create an unordered list of five programming languages.</li>
+          <li>Create an ordered list of your daily study activities.</li>
+          <li>Create a student table with three columns.</li>
+          <li>Add at least three student records to your table.</li>
+          <li>Change the table headings and background colors using CSS.</li>
+        </ol>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="03-links-images.html">← Lesson 03: Links &amp; Images</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="05-forms.html">Lesson 05: Forms →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Learn something new every day. · &copy; 2026 Paadasalai · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>
