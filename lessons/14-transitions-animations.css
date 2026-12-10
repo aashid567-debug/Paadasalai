@@ -1,24 +1,141 @@
-/* Transitions and Animations
-   Change values and selectors to experiment with this topic. */
+
+/* PAADASAALAI STUDENT LEARNING PLATFORM
+   Class 11 Computer Science
+   Unit: Advanced CSS
+   Topic: Transitions and Animations
+*/
+
+/* Global Styling */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 24px;
     font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
+    color: #263238;
+    background: #f1f5f9;
     line-height: 1.6;
 }
+
+/* Main Lesson Container */
 .lesson {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 28px;
     background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 
-.motion { display: inline-block; padding: 30px; color: white; background: #356b8c; transition: transform .3s ease, background .3s ease; }
-.motion:hover { transform: translateY(-8px) rotate(2deg); background: #203d53; }
+/* Paadasalai Header */
+.header {
+    background: #14532d;
+    color: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
 
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header p {
+    color: #dcfce7;
+}
+
+/* Lesson Information */
+.lesson-info {
+    padding: 18px;
+    background: #ecfdf5;
+    border-left: 5px solid #16a34a;
+    border-radius: 6px;
+    margin-bottom: 22px;
+}
+
+/* Learning Objectives */
+.objectives {
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+/* Lesson Content */
+.content {
+    margin-bottom: 24px;
+}
+
+/* Practical Demonstration */
+.demo {
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* CSS Transition */
+.motion {
+    display: inline-block;
+    padding: 30px;
+    color: white;
+    background: #356b8c;
+    border-radius: 8px;
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+}
+
+/* Hover Effect */
+.motion:hover {
+    transform: translateY(-8px) rotate(2deg);
+    background: #203d53;
+}
+
+/* Student Activity */
+.activity {
+    padding: 20px;
+    background: #fff7ed;
+    border-left: 5px solid #f97316;
+    border-radius: 8px;
+    margin-top: 24px;
+}
+
+/* Learning Tip */
+.tip {
+    padding: 18px;
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Paadasalai Footer */
+.footer {
+    margin-top: 28px;
+    padding: 16px;
+    text-align: center;
+    background: #14532d;
+    color: white;
+    border-radius: 8px;
+}
+
+/* Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 16px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
 }

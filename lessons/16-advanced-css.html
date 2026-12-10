@@ -1,23 +1,422 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced CSS Practice</title>
-    <link rel="stylesheet" href="16-advanced-css.css">
-</head>
-<body>
-    <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>Advanced CSS Values</h1>
-<p class="fluid">This heading uses clamp() for fluid sizing.</p>
-<div class="gallery"><div>Tile A</div><div>Tile B</div><div>Tile C</div><div>Tile D</div></div>
-<p class="variable-demo">This block uses a CSS custom property.</p>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced CSS | Paadasalai</title>
 
-        <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
-    </main>
+<style>
+/* PAADASALAI - ADVANCED CSS */
+
+:root {
+    --theme-color: #315d7d;
+    --space: 1rem;
+    --primary: #176b55;
+    --paper: #ffffff;
+    --page: #f1f5f4;
+    --ink: #263238;
+    --muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+    background: var(--page);
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: var(--primary);
+    color: white;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.header-info {
+    font-size: 14px;
+}
+
+/* LESSON */
+
+.lesson {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.chapter {
+    display: inline-block;
+    padding: 5px 12px;
+    color: var(--primary);
+    background: #e0f2eb;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.lesson-heading h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--primary);
+}
+
+/* OBJECTIVES */
+
+.learning-objectives {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f0f7f5;
+    border-left: 5px solid var(--primary);
+    border-radius: 6px;
+}
+
+/* TOPICS */
+
+.topic {
+    margin-top: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.topic h2 {
+    color: var(--primary);
+}
+
+/* CODE */
+
+pre {
+    overflow-x: auto;
+    padding: 18px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* VARIABLES */
+
+.variable-demo {
+    padding: var(--space);
+    border-left: 5px solid var(--theme-color);
+    background: #edf3f7;
+}
+
+/* FLUID TYPOGRAPHY */
+
+.fluid {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: var(--theme-color);
+}
+
+/* GRID */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space);
+    margin-top: 20px;
+}
+
+.gallery div {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background: #e0e8ef;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* ASPECT RATIO */
+
+.ratio-box {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin-top: 20px;
+    background: #dcebe6;
+    color: var(--primary);
+    border-radius: 8px;
+}
+
+/* PRACTICE */
+
+.practice {
+    margin-top: 30px;
+    padding: 24px;
+    background: #fff8e8;
+    border-left: 5px solid #e5a000;
+    border-radius: 8px;
+}
+
+.practice li {
+    margin-bottom: 10px;
+}
+
+/* SUMMARY */
+
+.summary {
+    margin-top: 30px;
+    padding: 22px;
+    background: #eef4fa;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+
+.lesson-footer {
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .site-header {
+        padding: 15px 18px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .lesson {
+        margin: 12px;
+        padding: 16px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="brand">Paadasalai</div>
+    <div class="header-info">11th Computer Science</div>
+</header>
+
+<main class="lesson">
+
+    <section class="lesson-heading">
+        <p class="breadcrumb">
+            Home / Computer Science / CSS
+        </p>
+
+        <span class="chapter">LESSON 16</span>
+
+        <h1>Advanced CSS</h1>
+
+        <p>
+            Learn advanced CSS techniques including CSS variables,
+            fluid typography, responsive grids, aspect ratio
+            and media queries.
+        </p>
+    </section>
+
+    <section class="learning-objectives">
+        <h2>Learning Objectives</h2>
+        <ul>
+            <li>Understand CSS custom properties.</li>
+            <li>Learn fluid typography using clamp().</li>
+            <li>Create responsive layouts using CSS Grid.</li>
+            <li>Understand the aspect-ratio property.</li>
+            <li>Apply responsive media queries.</li>
+        </ul>
+    </section>
+
+    <!-- TOPIC 1 -->
+
+    <section class="topic">
+        <h2>1. CSS Variables</h2>
+
+        <p>
+            CSS variables allow developers to store reusable
+            values such as colors, spacing and font sizes.
+        </p>
+
+        <h3>Example</h3>
+
+<pre><code>:root {
+    --theme-color: #315d7d;
+    --space: 1rem;
+}
+
+.variable-demo {
+    padding: var(--space);
+    border-left: 5px solid var(--theme-color);
+}</code></pre>
+
+        <h3>Output</h3>
+
+        <div class="variable-demo">
+            <h3>CSS Variables Demo</h3>
+            <p>This box uses CSS variables for color and spacing.</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 2 -->
+
+    <section class="topic">
+        <h2>2. Fluid Typography</h2>
+
+        <p>
+            Fluid typography automatically adjusts font size
+            according to the screen width.
+        </p>
+
+        <h3>Example</h3>
+
+<pre><code>.fluid {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}</code></pre>
+
+        <h3>Output</h3>
+
+        <div class="example-box">
+            <h3 class="fluid">Responsive Heading</h3>
+            <p>Resize your browser to see the font size change.</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 3 -->
+
+    <section class="topic">
+        <h2>3. Responsive Grid Gallery</h2>
+
+        <p>
+            CSS Grid arranges elements into rows and columns.
+            auto-fit and minmax() help create flexible layouts.
+        </p>
+
+        <h3>Example</h3>
+
+<pre><code>.gallery {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}</code></pre>
+
+        <h3>Output</h3>
+
+        <div class="gallery">
+            <div>Item 1</div>
+            <div>Item 2</div>
+            <div>Item 3</div>
+            <div>Item 4</div>
+            <div>Item 5</div>
+            <div>Item 6</div>
+        </div>
+    </section>
+
+    <!-- TOPIC 4 -->
+
+    <section class="topic">
+        <h2>4. CSS Aspect Ratio</h2>
+
+        <p>
+            The aspect-ratio property maintains the proportional
+            relationship between width and height.
+        </p>
+
+        <h3>Example</h3>
+
+<pre><code>.ratio-box {
+    aspect-ratio: 16 / 9;
+}</code></pre>
+
+        <h3>Output</h3>
+
+        <div class="ratio-box">
+            16:9 Aspect Ratio
+        </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+
+    <section class="topic">
+        <h2>5. Media Queries</h2>
+
+        <p>
+            Media queries apply different styles based on
+            screen size. They help create responsive websites.
+        </p>
+
+        <h3>Example</h3>
+
+<pre><code>@media (max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 16px;
+    }
+}</code></pre>
+    </section>
+
+    <!-- PRACTICE -->
+
+    <section class="practice">
+        <h2>Practice Exercises</h2>
+
+        <ol>
+            <li>Change the theme color to red.</li>
+            <li>Change the gallery minimum width to 250px.</li>
+            <li>Change the aspect ratio to 4 / 3.</li>
+            <li>Change the maximum font size to 4rem.</li>
+            <li>Change the media query breakpoint to 768px.</li>
+        </ol>
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="summary">
+        <h2>Lesson Summary</h2>
+
+        <ul>
+            <li>CSS Variables store reusable values.</li>
+            <li>clamp() creates fluid font sizes.</li>
+            <li>CSS Grid creates flexible layouts.</li>
+            <li>aspect-ratio maintains proportions.</li>
+            <li>Media queries create responsive designs.</li>
+        </ul>
+    </section>
+
+    <footer class="lesson-footer">
+        <p>Paadasalai | 11th Computer Science</p>
+        <p>Advanced CSS - Lesson 16</p>
+    </footer>
+
+</main>
+
 </body>
 </html>

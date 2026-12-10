@@ -1,27 +1,237 @@
-/* Advanced CSS Practice
-   Change values and selectors to experiment with this topic. */
+
+/* PAADASALAI STUDENT PLATFORM
+   11th Computer Science
+   Lesson 16 - Advanced CSS
+*/
+
+/* 1. Basic Reset */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --theme-color: #315d7d;
+    --space: 1rem;
+    --primary: #176b55;
+    --paper: #ffffff;
+    --page: #f1f5f4;
+    --ink: #263238;
+    --muted: #64748b;
+}
+
 body {
     margin: 0;
-    padding: 24px;
+    padding: 0;
     font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
+    color: var(--ink);
+    background: var(--page);
+    line-height: 1.7;
+}
+
+/* 2. Header */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: var(--primary);
+    color: white;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.header-info {
+    font-size: 14px;
+}
+
+/* 3. Lesson Container */
+
+.lesson {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--paper);
+    border-radius: 12px;
+}
+
+.lesson-heading {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.chapter {
+    display: inline-block;
+    padding: 5px 12px;
+    color: var(--primary);
+    background: #e0f2eb;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.lesson-heading h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+/* 4. Learning Objectives */
+
+.learning-objectives {
+    margin: 24px 0;
+    padding: 20px;
+    background: #f0f7f5;
+    border-left: 5px solid var(--primary);
+    border-radius: 6px;
+}
+
+/* 5. Topic Sections */
+
+.topic {
+    margin-top: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.topic h2 {
+    color: var(--primary);
+}
+
+.topic h3 {
+    margin-bottom: 8px;
+}
+
+/* 6. Code Examples */
+
+pre {
+    overflow-x: auto;
+    padding: 18px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
     line-height: 1.6;
 }
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
+
+/* 7. Example Boxes */
+
+.example-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: #edf3f7;
+    border-radius: 8px;
 }
 
-:root { --theme-color: #315d7d; --space: 1rem; }
-.fluid { font-size: clamp(1.5rem, 4vw, 3rem); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space); }
-.gallery div { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #e0e8ef; }
-.variable-demo { padding: var(--space); border-left: 5px solid var(--theme-color); }
+.variable-demo {
+    padding: var(--space);
+    border-left: 5px solid var(--theme-color);
+}
+
+/* 8. Fluid Typography */
+
+.fluid {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: var(--theme-color);
+}
+
+/* 9. Responsive Grid Gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space);
+    margin-top: 20px;
+}
+
+.gallery div {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background: #e0e8ef;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 10. Aspect Ratio */
+
+.ratio-box {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin-top: 20px;
+    background: #dcebe6;
+    color: var(--primary);
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 11. Practice Exercises */
+
+.practice {
+    margin-top: 30px;
+    padding: 24px;
+    background: #fff8e8;
+    border-left: 5px solid #e5a000;
+    border-radius: 8px;
+}
+
+.practice li {
+    margin-bottom: 10px;
+}
+
+/* 12. Lesson Summary */
+
+.summary {
+    margin-top: 30px;
+    padding: 22px;
+    background: #eef4fa;
+    border-radius: 8px;
+}
+
+/* 13. Footer */
+
+.lesson-footer {
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+
+/* 14. Responsive Design */
 
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+
+    .site-header {
+        padding: 15px 18px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .lesson {
+        margin: 12px;
+        padding: 16px;
+    }
+
+    .lesson-heading h1 {
+        font-size: 28px;
+    }
+
+    .gallery {
+        grid-template-columns:
+            repeat(auto-fit, minmax(130px, 1fr));
+    }
 }
