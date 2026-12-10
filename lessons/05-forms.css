@@ -1,263 +1,196 @@
+/* PAADASALAI — MODULE 05: HTML FORMS
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
 
-/* Forms - Paadasalai Lesson 05 */
-
-* {
-    box-sizing: border-box;
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #263445;
-    background: #f4f6fa;
-    line-height: 1.7;
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 
-.lesson {
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 32px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
-/* Navigation */
-
-.lesson-navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 35px;
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-.brand {
-    color: #2457a6;
-    font-size: 21px;
-    font-weight: bold;
-    text-decoration: none;
-    letter-spacing: 1px;
+.concepts ul,
+.element-list {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-.back-link {
-    color: #2457a6;
-    text-decoration: none;
-    font-weight: bold;
+.concepts li,
+.element-list li {
+  margin: 0.45rem 0;
 }
 
-/* Lesson heading */
-
-.lesson-label {
-    display: inline-block;
-    color: #2457a6;
-    background: #eaf1ff;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
-
-h1 {
-    color: #183b67;
-    font-size: 34px;
-    margin: 8px 0;
-}
-
-h2 {
-    color: #2457a6;
-    margin-top: 28px;
-}
-
-.intro {
-    color: #64748b;
-    font-size: 17px;
-    margin-bottom: 25px;
-}
-
-hr {
-    border: none;
-    border-top: 1px solid #e5e7eb;
-    margin: 28px 0;
-}
-
-/* Content sections */
-
-.content-section {
-    margin: 30px 0;
-}
-
+/* 2. Live Example Box & Form Controls */
 .example-box {
-    background: #f5f8ff;
-    border-left: 4px solid #3974c6;
-    padding: 22px;
-    margin: 18px 0;
-    border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding: 1.25rem 1.35rem;
+  border-radius: 0 8px 8px 0;
 }
 
-/* Forms */
-
-form {
-    max-width: 550px;
-    display: grid;
-    gap: 12px;
+.example-box ul {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-label {
-    display: block;
-    margin-top: 8px;
-    font-weight: bold;
-    color: #34445a;
+.example-box li {
+  margin: 0.45rem 0;
 }
 
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 12px;
-    font: inherit;
-    color: #263445;
-    background: white;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    outline: none;
+.lesson form {
+  max-width: 550px;
+  display: grid;
+  gap: 0.65rem;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #3974c6;
-    box-shadow: 0 0 0 3px rgba(57, 116, 198, 0.12);
+.lesson label {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: #163d35;
+  font-size: 0.95rem;
 }
 
-textarea {
-    min-height: 110px;
-    resize: vertical;
+.lesson form label:first-of-type {
+  margin-top: 0;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
-    width: auto;
-    margin-right: 8px;
+.lesson input,
+.lesson select,
+.lesson textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #cbd5d8;
+  border-radius: 7px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson input:focus,
+.lesson select:focus,
+.lesson textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(27, 127, 101, 0.16);
+}
+
+.lesson textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.lesson input[type="radio"],
+.lesson input[type="checkbox"] {
+  width: auto;
+  margin-right: 0.5rem;
+  accent-color: var(--accent);
 }
 
 .radio-option,
 .checkbox-option {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-weight: normal;
-    margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 450;
+  margin-top: 0.3rem;
 }
 
-button {
-    padding: 12px 18px;
-    font: inherit;
-    font-weight: bold;
-    color: white;
-    background: #2457a6;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background 0.2s ease;
+.lesson button {
+  margin-top: 0.45rem;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent);
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-button:hover {
-    background: #183b67;
+.lesson button:hover {
+  background: #163d35;
+  transform: translateY(-1px);
 }
 
-/* Code examples */
-
-code {
-    background: #edf0f5;
-    padding: 3px 6px;
-    border-radius: 4px;
-    color: #b54747;
+.demo-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.94rem;
+  color: var(--muted);
 }
 
-/* Practice section */
-
-.practice-section {
-    background: #f0f6ff;
-    padding: 22px;
-    border-radius: 10px;
-    margin-top: 35px;
+/* 3. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
 }
 
-.practice-section li {
-    margin-bottom: 9px;
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-/* Lesson navigation */
-
-.lesson-navigation {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 35px;
+.activity p {
+  margin: 0 0 0.65rem;
 }
 
-.previous-btn,
-.next-btn {
-    display: inline-block;
-    padding: 11px 18px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
+.activity ol {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-.previous-btn {
-    color: #2457a6;
-    background: #eaf1ff;
+.activity li {
+  margin: 0.4rem 0;
 }
 
-.next-btn {
-    color: white;
-    background: #2457a6;
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
 }
 
-/* Footer */
-
-.lesson-footer {
-    text-align: center;
-    color: #8792a2;
-    font-size: 13px;
-    margin-top: 40px;
-    border-top: 1px solid #e5e7eb;
-    padding-top: 18px;
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
 }
 
-/* Mobile responsive */
+.footer a:hover {
+  color: #ffffff;
+}
 
+/* 5. Responsive Design */
 @media (max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-
-    .lesson {
-        padding: 18px;
-    }
-
-    h1 {
-        font-size: 27px;
-    }
-
-    .lesson-navbar {
-        align-items: flex-start;
-    }
-
-    .lesson-navigation {
-        flex-direction: column;
-    }
-
-    .previous-btn,
-    .next-btn {
-        text-align: center;
-    }
-
-    .example-box {
-        padding: 15px;
-    }
+  .example-box {
+    padding: 0.95rem 1rem;
+  }
 }

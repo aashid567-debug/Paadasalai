@@ -1,238 +1,138 @@
+/* PAADASALAI — MODULE 03: LINKS & IMAGES
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
 
-/* =====================================
-   PAADASALAI - LINKS AND IMAGES LESSON
-===================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-body {
-    padding: 30px 20px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #1e293b;
-    background: #f1f5f9;
-    line-height: 1.8;
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 
-/* NAVIGATION */
-
-.lesson-navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 7%;
-    background: white;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
-.brand {
-    font-size: 25px;
-    font-weight: bold;
-    color: #2563eb;
-    text-decoration: none;
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-.brand span {
-    color: #f59e0b;
+.concepts ul,
+.attribute-list {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-.back-link {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 600;
+.concepts li,
+.attribute-list li {
+  margin: 0.45rem 0;
 }
 
-/* LESSON CONTAINER */
-
-.lesson {
-    max-width: 950px;
-    margin: 30px auto;
-    padding: 40px;
-    background: white;
-    border-radius: 14px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
-}
-
-/* HEADINGS */
-
-h1 {
-    color: #1e40af;
-    font-size: 34px;
-    margin-bottom: 15px;
-    border-bottom: 3px solid #2563eb;
-    padding-bottom: 12px;
-}
-
-h2 {
-    color: #2563eb;
-    font-size: 25px;
-    margin-top: 30px;
-    margin-bottom: 12px;
-}
-
-p {
-    font-size: 17px;
-    color: #475569;
-    margin-bottom: 18px;
-}
-
-/* LESSON LABEL */
-
-.lesson-label {
-    display: inline-block;
-    background: #dbeafe;
-    color: #1e40af;
-    padding: 7px 13px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-.intro {
-    font-size: 18px;
-    color: #64748b;
-    margin-bottom: 30px;
-}
-
-/* CONTENT SECTIONS */
-
-.content-section {
-    margin: 30px 0;
-}
-
-/* LINKS */
-
-a {
-    color: #2563eb;
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-a:hover {
-    color: #1d4ed8;
-    text-decoration: underline;
-}
-
-/* IMAGES */
-
-.lesson img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 20px auto;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-/* EXAMPLE BOX */
-
+/* 2. Live Example Boxes, Links & Images */
 .example-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #2563eb;
-    padding: 20px;
-    border-radius: 8px;
-    margin-top: 15px;
-    overflow-wrap: anywhere;
+  padding: 1.1rem 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  overflow-wrap: anywhere;
 }
 
-/* PRACTICE SECTION */
-
-.practice-section {
-    background: #eff6ff;
-    padding: 25px;
-    border-radius: 12px;
-    margin-top: 35px;
+.example-box p {
+  margin: 0 0 0.65rem;
 }
 
-.practice-section ul {
-    padding-left: 25px;
+.example-box p:last-child {
+  margin-bottom: 0;
 }
 
-.practice-section li {
-    margin-bottom: 10px;
-    color: #475569;
+.example-box a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: 650;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-/* LESSON NAVIGATION */
-
-.lesson-navigation {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-top: 35px;
+.example-box a:hover {
+  background: #163d35;
+  transform: translateY(-2px);
 }
 
-.previous-btn,
-.next-btn {
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-weight: bold;
+.example-box img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.65rem 0 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(20, 45, 50, 0.08);
 }
 
-.previous-btn {
-    background: #e2e8f0;
-    color: #334155;
+/* 3. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
 }
 
-.next-btn {
-    background: #2563eb;
-    color: white;
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-/* FOOTER */
-
-.lesson-footer {
-    text-align: center;
-    background: #0f172a;
-    color: white;
-    padding: 30px 15px;
+.activity p {
+  margin: 0 0 0.65rem;
 }
 
-.lesson-footer p {
-    color: #cbd5e1;
-    font-size: 14px;
+.activity ol {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-/* RESPONSIVE */
+.activity li {
+  margin: 0.4rem 0;
+}
 
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 5. Responsive Design */
 @media (max-width: 650px) {
-
-    body {
-        padding: 10px;
-    }
-
-    .lesson {
-        padding: 22px;
-        margin: 10px auto;
-    }
-
-    .lesson-navbar {
-        padding: 15px 5%;
-    }
-
-    h1 {
-        font-size: 27px;
-    }
-
-    h2 {
-        font-size: 21px;
-    }
-
-    p {
-        font-size: 16px;
-    }
-
-    .lesson-navigation {
-        flex-direction: column;
-    }
-
-    .lesson-navigation a {
-        text-align: center;
-    }
+  .example-box {
+    padding: 0.9rem 1rem;
+  }
 }

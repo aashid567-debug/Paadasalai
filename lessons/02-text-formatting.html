@@ -1,179 +1,181 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Text Formatting | Paadasalai</title>
-
-    <link rel="stylesheet" href="02-text-formatting.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Text Formatting — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="02-text-formatting.css">
 </head>
-
 <body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 1: HTML FOUNDATIONS · MODULE 02 OF 16</p>
+      <h1>Text Formatting<br><span>Semantic Emphasis, Highlights &amp; Inline Markup</span></h1>
+      <p>Learn &bull; Practice &bull; Grow — Learn how HTML helps you format text and communicate important information on a webpage.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="01-html-basics.html">← Prev: HTML Basics</a>
+        <a href="#overview">Overview</a>
+        <a href="#important">Important &amp; Emphasis</a>
+        <a href="#highlight">Highlight &amp; Scripts</a>
+        <a href="#edits">Deleted &amp; Inserted</a>
+        <a href="#practice">Practice</a>
+        <a href="03-links-images.html">Next: Links &amp; Images →</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- NAVIGATION -->
-    <header class="lesson-navbar">
+  <main class="wrap">
+    <!-- Overview -->
+    <section id="overview" class="lesson">
+      <span class="tag">02 · TEXT FORMATTING</span>
+      <h2>Formatting Text in HTML</h2>
 
-        <a href="../index.html" class="brand">
-            Paadasalai<span>.</span>
-        </a>
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 1 · HTML Foundations</span>
+        <span class="meta-pill">Module 02</span>
+        <span class="meta-pill">Inline Semantic Tags</span>
+      </div>
 
-        <a href="../index.html" class="back-link">
-            ← Back to Home
-        </a>
+      <p>
+        Learn how HTML helps you format text and communicate
+        important information on a webpage.
+      </p>
 
-    </header>
+      <div class="concepts">
+        <h3>HTML Formatting Elements Covered</h3>
+        <ul>
+          <li><code>&lt;strong&gt;</code> — Marks text with strong importance (rendered in bold).</li>
+          <li><code>&lt;em&gt;</code> — Adds stressed emphasis to text (rendered in italics).</li>
+          <li><code>&lt;mark&gt;</code> — Highlights relevant reference text.</li>
+          <li><code>&lt;sub&gt;</code> &amp; <code>&lt;sup&gt;</code> — Formats subscript and superscript notation for formulas and exponents.</li>
+          <li><code>&lt;del&gt;</code> &amp; <code>&lt;ins&gt;</code> — Tracks removed and newly inserted document edits.</li>
+        </ul>
+      </div>
+    </section>
 
+    <!-- Topic 1: Important Text -->
+    <section id="important" class="lesson">
+      <span class="tag">TOPIC 1</span>
+      <h2>1. Important Text</h2>
 
-    <!-- MAIN LESSON -->
-    <main class="lesson">
+      <p>
+        The <strong>strong element</strong> makes text important
+        and displays it in bold.
+      </p>
 
-        <div class="lesson-label">
-            HTML BASICS / LESSON 02
+      <div class="demo">
+        <div class="example-box">
+          <strong>This text is important.</strong>
         </div>
+      </div>
+    </section>
 
-        <h1>Text Formatting</h1>
+    <!-- Topic 2: Emphasized Text -->
+    <section id="emphasized" class="lesson">
+      <span class="tag">TOPIC 2</span>
+      <h2>2. Emphasized Text</h2>
 
-        <p class="intro">
-            Learn how HTML helps you format text and communicate
-            important information on a webpage.
+      <p>
+        The <strong>em element</strong> emphasizes text
+        and usually displays it in italics.
+      </p>
+
+      <div class="demo">
+        <div class="example-box">
+          <em>This text is emphasized.</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 3: Highlighted Text -->
+    <section id="highlight" class="lesson">
+      <span class="tag">TOPIC 3</span>
+      <h2>3. Highlighted Text</h2>
+
+      <p>
+        The <strong>mark element</strong> highlights
+        important portions of text.
+      </p>
+
+      <div class="demo">
+        <div class="example-box">
+          <mark>This text is highlighted.</mark>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 4: Subscript and Superscript -->
+    <section id="sub-sup" class="lesson">
+      <span class="tag">TOPIC 4</span>
+      <h2>4. Subscript and Superscript</h2>
+
+      <p>
+        Subscript displays text slightly below the normal line,
+        while superscript displays it slightly above.
+      </p>
+
+      <div class="demo">
+        <div class="example-box">
+          Chemical Formula: H<sub>2</sub>O
+          <br><br>
+          Mathematical Formula: x<sup>2</sup>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic 5: Deleted and Inserted Text -->
+    <section id="edits" class="lesson">
+      <span class="tag">TOPIC 5</span>
+      <h2>5. Deleted and Inserted Text</h2>
+
+      <p>
+        The <code>del</code> element represents deleted text,
+        and the <code>ins</code> element represents inserted text.
+      </p>
+
+      <div class="demo">
+        <div class="example-box">
+          <del>Old text</del>
+          <ins>New text</ins>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="lesson final">
+      <span class="tag">PRACTICE</span>
+      <h2>Practice Time!</h2>
+
+      <div class="activity">
+        <h3>Experiment with HTML Formatting Tags</h3>
+        <p>
+          Now experiment with the HTML tags you have learned.
+          Change the content and observe how the browser displays it.
         </p>
 
+        <ul>
+          <li>Use <code>strong</code> to make a sentence important.</li>
+          <li>Use <code>em</code> to emphasize a word.</li>
+          <li>Use <code>mark</code> to highlight a sentence.</li>
+          <li>Create your own chemical formula using <code>sub</code>.</li>
+          <li>Use <code>sup</code> to write a mathematical expression.</li>
+        </ul>
+      </div>
 
-        <!-- LESSON CONTENT -->
-        <section class="content-section">
+      <div class="lesson-nav">
+        <a href="01-html-basics.html">← Lesson 01: HTML Basics</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="03-links-images.html">Lesson 03: Links &amp; Images →</a>
+      </div>
+    </section>
+  </main>
 
-            <h2>1. Important Text</h2>
-
-            <p>
-                The <strong>strong element</strong> makes text important
-                and displays it in bold.
-            </p>
-
-            <div class="example-box">
-                <strong>This text is important.</strong>
-            </div>
-
-        </section>
-
-
-        <section class="content-section">
-
-            <h2>2. Emphasized Text</h2>
-
-            <p>
-                The <strong>em element</strong> emphasizes text
-                and usually displays it in italics.
-            </p>
-
-            <div class="example-box">
-                <em>This text is emphasized.</em>
-            </div>
-
-        </section>
-
-
-        <section class="content-section">
-
-            <h2>3. Highlighted Text</h2>
-
-            <p>
-                The <strong>mark element</strong> highlights
-                important portions of text.
-            </p>
-
-            <div class="example-box">
-                <mark>This text is highlighted.</mark>
-            </div>
-
-        </section>
-
-
-        <section class="content-section">
-
-            <h2>4. Subscript and Superscript</h2>
-
-            <p>
-                Subscript displays text slightly below the normal line,
-                while superscript displays it slightly above.
-            </p>
-
-            <div class="example-box">
-                Chemical Formula: H<sub>2</sub>O
-                <br><br>
-                Mathematical Formula: x<sup>2</sup>
-            </div>
-
-        </section>
-
-
-        <section class="content-section">
-
-            <h2>5. Deleted and Inserted Text</h2>
-
-            <p>
-                The del element represents deleted text,
-                and the ins element represents inserted text.
-            </p>
-
-            <div class="example-box">
-                <del>Old text</del>
-                <ins>New text</ins>
-            </div>
-
-        </section>
-
-
-        <!-- PRACTICE SECTION -->
-        <section class="practice-section">
-
-            <h2>Practice Time!</h2>
-
-            <p>
-                Now experiment with the HTML tags you have learned.
-                Change the content and observe how the browser displays it.
-            </p>
-
-            <ul>
-                <li>Use strong to make a sentence important.</li>
-                <li>Use em to emphasize a word.</li>
-                <li>Use mark to highlight a sentence.</li>
-                <li>Create your own chemical formula using sub.</li>
-                <li>Use sup to write a mathematical expression.</li>
-            </ul>
-
-        </section>
-
-
-        <!-- LESSON NAVIGATION -->
-        <div class="lesson-navigation">
-
-            <a href="../01-html-basics/01-html-basics.html"
-               class="previous-btn">
-                ← Previous Lesson
-            </a>
-
-            <a href="#" class="next-btn">
-                Next Lesson →
-            </a>
-
-        </div>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="lesson-footer">
-
-        <h3>Paadasalai.</h3>
-
-        <p>Learn. Practice. Grow.</p>
-
-        <p>© 2026 Paadasalai</p>
-
-    </footer>
-
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Learn. Practice. Grow. · &copy; 2026 Paadasalai · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>
