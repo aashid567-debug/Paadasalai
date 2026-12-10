@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paadasalai — Learn HTML &amp; CSS Online</title>
+  <title>Paadasalai — Learn Coding, Web Development &amp; Programming</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- W3Schools-Style Sticky Top Header + Dark Topic Bar -->
+  <!-- W3Schools-Style Sticky Header + Multi-Language Topic Strip -->
   <header class="w3-header">
     <div class="w3-topbar">
       <div class="wrap w3-topbar-inner">
@@ -18,11 +18,12 @@
         </a>
 
         <nav class="w3-main-links" aria-label="Primary sections">
-          <a href="#html-spotlight">HTML</a>
-          <a href="#css-spotlight">CSS</a>
-          <a href="#layout-spotlight">Layouts</a>
-          <a href="#try-it">Try It Editor</a>
-          <a href="#curriculum">All 16 Lessons</a>
+          <a href="#courses">Courses</a>
+          <a href="#html-spotlight">HTML &amp; CSS</a>
+          <a href="#js-spotlight">JavaScript</a>
+          <a href="#python-spotlight">Python</a>
+          <a href="#try-it">Code Sandbox</a>
+          <a href="#curriculum">16-Lesson Track</a>
           <a href="#exercises">Exercises</a>
         </nav>
 
@@ -32,48 +33,206 @@
       </div>
     </div>
 
-    <div class="w3-subnav" aria-label="Quick lesson jump bar">
+    <div class="w3-subnav" aria-label="Course and lesson quick jump bar">
       <div class="wrap w3-subnav-inner">
         <a href="lessons/01-html-basics.html">HTML</a>
-        <a href="lessons/02-text-formatting.html">TEXT</a>
-        <a href="lessons/03-links-images.html">LINKS &amp; IMAGES</a>
-        <a href="lessons/04-lists-tables.html">LISTS &amp; TABLES</a>
-        <a href="lessons/05-forms.html">FORMS</a>
-        <a href="lessons/06-semantic-html.html">SEMANTIC HTML</a>
-        <a href="lessons/07-css-selectors.html">CSS SELECTORS</a>
-        <a href="lessons/08-box-model.html">BOX MODEL</a>
-        <a href="lessons/09-typography-colors.html">COLORS</a>
+        <a href="lessons/07-css-selectors.html">CSS</a>
+        <button type="button" data-course="js">JAVASCRIPT</button>
+        <button type="button" data-course="python">PYTHON</button>
+        <button type="button" data-course="sql">SQL</button>
+        <button type="button" data-course="c">C &amp; EMBEDDED</button>
+        <button type="button" data-course="react">REACT</button>
+        <button type="button" data-course="git">GIT &amp; GITHUB</button>
         <a href="lessons/10-flexbox.html">FLEXBOX</a>
         <a href="lessons/11-css-grid.html">CSS GRID</a>
-        <a href="lessons/12-positioning.html">POSITIONING</a>
-        <a href="lessons/13-pseudo-classes.html">PSEUDO-CLASSES</a>
-        <a href="lessons/14-transitions-animations.html">ANIMATIONS</a>
         <a href="lessons/15-responsive-design.html">RESPONSIVE</a>
         <a href="lessons/16-advanced-css.html">ADVANCED CSS</a>
       </div>
     </div>
   </header>
 
-  <!-- Centered Search Hero -->
+  <!-- Centered Hero with Search & Quick Topic Chips -->
   <section class="w3-hero">
     <div class="wrap">
       <h1>Learn to Code</h1>
-      <p class="w3-hero-sub">With Paadasalai's practical HTML &amp; CSS developer tutorials.</p>
+      <p class="w3-hero-sub">With Paadasalai's practical developer tutorials, interactive sandbox &amp; hands-on exercises.</p>
 
       <form class="w3-search-box" id="hero-search-form">
         <input
           type="search"
           id="hero-search-input"
-          placeholder="Search our 16 tutorials, e.g. Flexbox, Forms, Grid..."
-          aria-label="Search tutorials">
+          placeholder="Search courses & lessons, e.g. Python, Flexbox, JavaScript, Grid..."
+          aria-label="Search courses and lessons">
         <button type="submit">Search</button>
       </form>
+
+      <div class="w3-quick-tags" aria-label="Popular topics">
+        <button type="button" data-quick="HTML">HTML5</button>
+        <button type="button" data-quick="CSS">CSS3</button>
+        <button type="button" data-quick="JavaScript">JavaScript</button>
+        <button type="button" data-quick="Python">Python</button>
+        <button type="button" data-quick="Flexbox">Flexbox</button>
+        <button type="button" data-quick="Grid">CSS Grid</button>
+        <button type="button" data-quick="SQL">SQL</button>
+        <button type="button" data-quick="Git">Git &amp; GitHub</button>
+      </div>
 
       <a href="lessons/01-html-basics.html" class="w3-hero-link">Not Sure Where To Begin? Start Module 01 →</a>
     </div>
   </section>
 
-  <!-- Band 1: HTML Spotlight -->
+  <!-- Platform Highlights Strip -->
+  <div class="w3-stats-bar">
+    <div class="wrap w3-stats-grid">
+      <div class="w3-stat">
+        <strong>8 Developer Tracks</strong>
+        <span>Web, Programming, Databases &amp; Tools</span>
+      </div>
+      <div class="w3-stat">
+        <strong>16 HTML/CSS Modules</strong>
+        <span>Complete Beginner-to-Advanced Curriculum</span>
+      </div>
+      <div class="w3-stat">
+        <strong>Live Code Sandbox</strong>
+        <span>Edit &amp; Run HTML, CSS &amp; JS Instantly</span>
+      </div>
+      <div class="w3-stat">
+        <strong>Interactive Quizzes</strong>
+        <span>Test Your Syntax &amp; Track Progress</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- W3Schools-Style Multi-Course Cards Catalog -->
+  <section id="courses" class="w3-catalog-section">
+    <div class="wrap">
+      <div class="w3-section-head">
+        <span class="tag">EXPLORE ALL COURSES</span>
+        <h2>Choose Your Learning Track</h2>
+        <p>Jump straight into our 16-module HTML &amp; CSS curriculum or explore interactive syllabi and live code demos across core programming languages.</p>
+      </div>
+
+      <div class="w3-course-grid" id="course-cards-grid">
+        <article class="w3-course-card card-mint" data-keywords="html html5 web pages tags forms tables">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Core Web</span>
+              <span class="w3-course-meta">6 Modules</span>
+            </div>
+            <h3>HTML5</h3>
+            <p>Build semantic webpage structures, forms, tables, links, and media from scratch.</p>
+          </div>
+          <div class="w3-course-actions">
+            <a href="lessons/01-html-basics.html" class="w3-pill-btn w3-btn-green">Learn HTML</a>
+            <button type="button" class="w3-pill-btn w3-btn-light" data-course="html">Syllabus</button>
+          </div>
+        </article>
+
+        <article class="w3-course-card card-cream" data-keywords="css css3 styling flexbox grid responsive animations">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Core Web</span>
+              <span class="w3-course-meta">10 Modules</span>
+            </div>
+            <h3>CSS3</h3>
+            <p>Style responsive layouts using the Box Model, Flexbox, CSS Grid, variables, and animations.</p>
+          </div>
+          <div class="w3-course-actions">
+            <a href="lessons/07-css-selectors.html" class="w3-pill-btn w3-btn-green">Learn CSS</a>
+            <button type="button" class="w3-pill-btn w3-btn-light" data-course="css">Syllabus</button>
+          </div>
+        </article>
+
+        <article class="w3-course-card card-sky" data-keywords="javascript js dom events functions es6 programming">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Programming</span>
+              <span class="w3-course-meta">6 Modules</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>Make webpages interactive with DOM manipulation, event listeners, arrays, and fetch APIs.</p>
+          </div>
+          <div class="w3-course-actions">
+            <button type="button" class="w3-pill-btn w3-btn-dark" data-course="js">Learn JS</button>
+            <button type="button" class="w3-pill-btn w3-btn-light" data-preset="js">Try Code »</button>
+          </div>
+        </article>
+
+        <article class="w3-course-card card-sage" data-keywords="python scripting data structures automation algorithms">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Programming</span>
+              <span class="w3-course-meta">6 Modules</span>
+            </div>
+            <h3>Python</h3>
+            <p>Master clean Python syntax, loops, functions, file handling, and problem-solving scripts.</p>
+          </div>
+          <div class="w3-course-actions">
+            <button type="button" class="w3-pill-btn w3-btn-dark" data-course="python">Learn Python</button>
+            <a href="#python-spotlight" class="w3-pill-btn w3-btn-light">Example</a>
+          </div>
+        </article>
+
+        <article class="w3-course-card card-peach" data-keywords="sql database queries select join tables data">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Databases</span>
+              <span class="w3-course-meta">5 Modules</span>
+            </div>
+            <h3>SQL</h3>
+            <p>Store, filter, join, and analyze relational database records with clean SQL queries.</p>
+          </div>
+          <div class="w3-course-actions">
+            <button type="button" class="w3-pill-btn w3-btn-dark" data-course="sql">Learn SQL</button>
+          </div>
+        </article>
+
+        <article class="w3-course-card card-lavender" data-keywords="c embedded microcontrollers pointers hardware firmware">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Systems</span>
+              <span class="w3-course-meta">6 Modules</span>
+            </div>
+            <h3>C &amp; Embedded</h3>
+            <p>Understand memory, pointers, bitwise operations, and hardware-level microcontroller programming.</p>
+          </div>
+          <div class="w3-course-actions">
+            <button type="button" class="w3-pill-btn w3-btn-dark" data-course="c">Learn C</button>
+          </div>
+        </article>
+
+        <article class="w3-course-card card-sand" data-keywords="react components hooks state frontend ui">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Frontend</span>
+              <span class="w3-course-meta">5 Modules</span>
+            </div>
+            <h3>React</h3>
+            <p>Build reusable UI components, manage state with hooks, and structure modern web apps.</p>
+          </div>
+          <div class="w3-course-actions">
+            <button type="button" class="w3-pill-btn w3-btn-dark" data-course="react">Learn React</button>
+          </div>
+        </article>
+
+        <article class="w3-course-card card-teal" data-keywords="git github branches pull requests version control">
+          <div>
+            <div class="w3-course-top">
+              <span class="w3-course-badge">Dev Tools</span>
+              <span class="w3-course-meta">5 Modules</span>
+            </div>
+            <h3>Git &amp; GitHub</h3>
+            <p>Collaborate with branches, commits, pull requests, and merge conflict resolution.</p>
+          </div>
+          <div class="w3-course-actions">
+            <button type="button" class="w3-pill-btn w3-btn-dark" data-course="git">Learn Git</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spotlight Band 1: HTML -->
   <section id="html-spotlight" class="w3-band w3-band-mint">
     <div class="wrap w3-band-grid">
       <div class="w3-lang-info">
@@ -83,7 +242,7 @@
           <a href="lessons/01-html-basics.html" class="w3-pill-btn w3-btn-green">Learn HTML</a>
           <a href="lessons/05-forms.html" class="w3-pill-btn w3-btn-gold">HTML Forms</a>
           <a href="lessons/04-lists-tables.html" class="w3-pill-btn w3-btn-dark">Lists &amp; Tables</a>
-          <a href="#curriculum" class="w3-pill-btn w3-btn-light">HTML Syllabus</a>
+          <a href="#curriculum" class="w3-pill-btn w3-btn-light">All 16 Modules</a>
         </div>
       </div>
 
@@ -101,12 +260,12 @@
 
 <span class="tok-tag">&lt;/body&gt;</span>
 <span class="tok-tag">&lt;/html&gt;</span></code></pre>
-        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="html">Try it Yourself »</button>
+        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="html" data-scroll="true">Try it Yourself »</button>
       </div>
     </div>
   </section>
 
-  <!-- Band 2: CSS Spotlight -->
+  <!-- Spotlight Band 2: CSS -->
   <section id="css-spotlight" class="w3-band w3-band-cream">
     <div class="wrap w3-band-grid">
       <div class="w3-lang-info">
@@ -114,8 +273,9 @@
         <p>The language for styling web pages</p>
         <div class="w3-btn-stack">
           <a href="lessons/07-css-selectors.html" class="w3-pill-btn w3-btn-green">Learn CSS</a>
-          <a href="lessons/08-box-model.html" class="w3-pill-btn w3-btn-dark">CSS Box Model</a>
-          <a href="lessons/09-typography-colors.html" class="w3-pill-btn w3-btn-light">Colors &amp; Fonts</a>
+          <a href="lessons/10-flexbox.html" class="w3-pill-btn w3-btn-gold">CSS Flexbox</a>
+          <a href="lessons/11-css-grid.html" class="w3-pill-btn w3-btn-dark">CSS Grid</a>
+          <a href="lessons/08-box-model.html" class="w3-pill-btn w3-btn-light">Box Model</a>
         </div>
       </div>
 
@@ -134,44 +294,65 @@
   <span class="tok-prop">font-family</span>: <span class="tok-val">system-ui, sans-serif</span>;
   <span class="tok-prop">font-size</span>: <span class="tok-val">18px</span>;
 }</code></pre>
-        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="css">Try it Yourself »</button>
+        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="css" data-scroll="true">Try it Yourself »</button>
       </div>
     </div>
   </section>
 
-  <!-- Band 3: Modern Layouts Spotlight -->
-  <section id="layout-spotlight" class="w3-band w3-band-dark">
+  <!-- Spotlight Band 3: JavaScript -->
+  <section id="js-spotlight" class="w3-band w3-band-dark">
     <div class="wrap w3-band-grid">
       <div class="w3-lang-info">
-        <h2>Layouts</h2>
-        <p>Build responsive pages with Flexbox &amp; CSS Grid</p>
+        <h2>JavaScript</h2>
+        <p>The language for programming web pages</p>
         <div class="w3-btn-stack">
-          <a href="lessons/10-flexbox.html" class="w3-pill-btn w3-btn-green">Learn Flexbox</a>
-          <a href="lessons/11-css-grid.html" class="w3-pill-btn w3-btn-gold">Learn CSS Grid</a>
-          <a href="lessons/15-responsive-design.html" class="w3-pill-btn w3-btn-light">Responsive Design</a>
+          <button type="button" class="w3-pill-btn w3-btn-green" data-course="js">Learn JavaScript</button>
+          <button type="button" class="w3-pill-btn w3-btn-gold" data-preset="js" data-scroll="true">Interactive Counter Demo</button>
         </div>
       </div>
 
       <div class="w3-example-card">
-        <h3>Flexbox Card Example:</h3>
-        <pre class="w3-code-panel"><code><span class="tok-sel">.card-row</span> {
-  <span class="tok-prop">display</span>: <span class="tok-val">flex</span>;
-  <span class="tok-prop">gap</span>: <span class="tok-val">12px</span>;
-  <span class="tok-prop">justify-content</span>: <span class="tok-val">space-between</span>;
-}
+        <h3>JavaScript Example:</h3>
+        <pre class="w3-code-panel"><code><span class="tok-tag">&lt;button</span> <span class="tok-attr">onclick</span>=<span class="tok-val">"greetStudent()"</span><span class="tok-tag">&gt;</span>Click Me!<span class="tok-tag">&lt;/button&gt;</span>
+<span class="tok-tag">&lt;p</span> <span class="tok-attr">id</span>=<span class="tok-val">"demo"</span><span class="tok-tag">&gt;&lt;/p&gt;</span>
 
-<span class="tok-sel">.card</span> {
-  <span class="tok-prop">flex</span>: <span class="tok-val">1</span>;
-  <span class="tok-prop">padding</span>: <span class="tok-val">16px</span>;
-  <span class="tok-prop">background</span>: <span class="tok-val">#176b55</span>;
-  <span class="tok-prop">color</span>: <span class="tok-val">white</span>;
-}</code></pre>
-        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="flexbox">Try it Yourself »</button>
+<span class="tok-tag">&lt;script&gt;</span>
+  <span class="tok-kw">function</span> greetStudent() {
+    document.getElementById(<span class="tok-str">"demo"</span>).innerHTML = <span class="tok-str">"Hello from Paadasalai!"</span>;
+  }
+<span class="tok-tag">&lt;/script&gt;</span></code></pre>
+        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="js" data-scroll="true">Try it Yourself »</button>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Live Code Editor ("Try It Yourself") -->
+  <!-- Spotlight Band 4: Python -->
+  <section id="python-spotlight" class="w3-band w3-band-slate">
+    <div class="wrap w3-band-grid">
+      <div class="w3-lang-info">
+        <h2>Python</h2>
+        <p>A versatile, beginner-friendly programming language</p>
+        <div class="w3-btn-stack">
+          <button type="button" class="w3-pill-btn w3-btn-green" data-course="python">Learn Python</button>
+          <button type="button" class="w3-pill-btn w3-btn-dark" data-course="sql">Explore SQL Track</button>
+        </div>
+      </div>
+
+      <div class="w3-example-card">
+        <h3>Python Example:</h3>
+        <pre class="w3-code-panel"><code><span class="tok-com"># Calculate average marks for Paadasalai students</span>
+marks = [<span class="tok-val">85</span>, <span class="tok-val">92</span>, <span class="tok-val">88</span>, <span class="tok-val">95</span>]
+
+<span class="tok-kw">def</span> average(scores):
+    <span class="tok-kw">return</span> sum(scores) / len(scores)
+
+print(<span class="tok-str">f"Class Average: {average(marks):.1f}%"</span>)</code></pre>
+        <button type="button" class="w3-pill-btn w3-btn-green" data-course="python">View Python Syllabus »</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Code Sandbox -->
   <section id="try-it" class="w3-sandbox-section">
     <div class="wrap">
       <div class="w3-sandbox-header">
@@ -181,9 +362,10 @@
         </div>
 
         <div class="w3-preset-bar">
-          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="html">HTML Preset</button>
-          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="css">CSS Preset</button>
-          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="flexbox">Flexbox Preset</button>
+          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="html">HTML5</button>
+          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="css">CSS Card</button>
+          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="flexbox">Flexbox</button>
+          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="js">JavaScript App</button>
           <button type="button" class="w3-pill-btn w3-btn-green" id="run-code-btn">Run Code »</button>
         </div>
       </div>
@@ -191,10 +373,10 @@
       <div class="w3-sandbox-grid">
         <div class="w3-pane">
           <div class="w3-pane-bar">
-            <span>index.html (Editable)</span>
+            <span>Editor (HTML / CSS / JS)</span>
             <span>Edit &amp; Click Run</span>
           </div>
-          <textarea id="code-editor" aria-label="Live HTML and CSS editor"></textarea>
+          <textarea id="code-editor" aria-label="Live HTML, CSS, and JavaScript editor"></textarea>
         </div>
 
         <div class="w3-pane">
@@ -208,70 +390,123 @@
     </div>
   </section>
 
-  <!-- Complete 16-Module Curriculum Directory -->
+  <!-- Complete 16-Module HTML & CSS Curriculum + Progress Tracker -->
   <section id="curriculum" class="w3-curriculum-section">
     <div class="wrap">
       <div class="w3-curriculum-top">
         <div>
-          <span class="tag">COMPLETE CURRICULUM · 16 MODULES</span>
-          <h2>Browse All HTML &amp; CSS Tutorials</h2>
+          <span class="tag">FLAGSHIP TRACK · 16 MODULES</span>
+          <h2>HTML &amp; CSS Complete Lesson Directory</h2>
         </div>
         <input
           type="search"
           id="curriculum-filter"
           class="w3-filter-input"
-          placeholder="Filter lessons by topic..."
-          aria-label="Filter lessons by topic">
+          placeholder="Filter 16 modules by topic..."
+          aria-label="Filter 16 modules by topic">
       </div>
 
-      <div class="track-box" data-track>
+      <div class="progress-card">
+        <div>
+          <strong id="progress-label">0 of 16 HTML &amp; CSS Modules Completed (0%)</strong>
+          <div class="muted">Click the ✓ button on any module card to track your learning progress.</div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="track-box">
         <h3 class="track-title">Track 1 · HTML Foundations (Modules 01–05)</h3>
         <div class="lesson-grid">
-          <a class="lesson-card" href="lessons/01-html-basics.html"><span>01</span>HTML Basics</a>
-          <a class="lesson-card" href="lessons/02-text-formatting.html"><span>02</span>Text Formatting</a>
-          <a class="lesson-card" href="lessons/03-links-images.html"><span>03</span>Links &amp; Images</a>
-          <a class="lesson-card" href="lessons/04-lists-tables.html"><span>04</span>Lists &amp; Tables</a>
-          <a class="lesson-card" href="lessons/05-forms.html"><span>05</span>Forms</a>
+          <div class="lesson-item" data-lesson-id="01"><a class="lesson-card" href="lessons/01-html-basics.html"><span>01</span>HTML Basics</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="02"><a class="lesson-card" href="lessons/02-text-formatting.html"><span>02</span>Text Formatting</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="03"><a class="lesson-card" href="lessons/03-links-images.html"><span>03</span>Links &amp; Images</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="04"><a class="lesson-card" href="lessons/04-lists-tables.html"><span>04</span>Lists &amp; Tables</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="05"><a class="lesson-card" href="lessons/05-forms.html"><span>05</span>Forms</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
         </div>
       </div>
 
-      <div class="track-box" data-track>
+      <div class="track-box">
         <h3 class="track-title">Track 2 · Core CSS &amp; Flexbox (Modules 06–10)</h3>
         <div class="lesson-grid">
-          <a class="lesson-card" href="lessons/06-semantic-html.html"><span>06</span>Semantic HTML</a>
-          <a class="lesson-card" href="lessons/07-css-selectors.html"><span>07</span>CSS Selectors</a>
-          <a class="lesson-card" href="lessons/08-box-model.html"><span>08</span>Box Model</a>
-          <a class="lesson-card" href="lessons/09-typography-colors.html"><span>09</span>Typography &amp; Colors</a>
-          <a class="lesson-card" href="lessons/10-flexbox.html"><span>10</span>Flexbox</a>
+          <div class="lesson-item" data-lesson-id="06"><a class="lesson-card" href="lessons/06-semantic-html.html"><span>06</span>Semantic HTML</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="07"><a class="lesson-card" href="lessons/07-css-selectors.html"><span>07</span>CSS Selectors</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="08"><a class="lesson-card" href="lessons/08-box-model.html"><span>08</span>Box Model</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="09"><a class="lesson-card" href="lessons/09-typography-colors.html"><span>09</span>Typography &amp; Colors</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="10"><a class="lesson-card" href="lessons/10-flexbox.html"><span>10</span>Flexbox</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
         </div>
       </div>
 
-      <div class="track-box" data-track>
+      <div class="track-box">
         <h3 class="track-title">Track 3 · Grid &amp; Advanced CSS (Modules 11–16)</h3>
         <div class="lesson-grid">
-          <a class="lesson-card" href="lessons/11-css-grid.html"><span>11</span>CSS Grid</a>
-          <a class="lesson-card" href="lessons/12-positioning.html"><span>12</span>Positioning</a>
-          <a class="lesson-card" href="lessons/13-pseudo-classes.html"><span>13</span>Pseudo-Classes</a>
-          <a class="lesson-card" href="lessons/14-transitions-animations.html"><span>14</span>Transitions &amp; Animations</a>
-          <a class="lesson-card" href="lessons/15-responsive-design.html"><span>15</span>Responsive Design</a>
-          <a class="lesson-card" href="lessons/16-advanced-css.html"><span>16</span>Advanced CSS</a>
+          <div class="lesson-item" data-lesson-id="11"><a class="lesson-card" href="lessons/11-css-grid.html"><span>11</span>CSS Grid</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="12"><a class="lesson-card" href="lessons/12-positioning.html"><span>12</span>Positioning</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="13"><a class="lesson-card" href="lessons/13-pseudo-classes.html"><span>13</span>Pseudo-Classes</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="14"><a class="lesson-card" href="lessons/14-transitions-animations.html"><span>14</span>Transitions &amp; Animations</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="15"><a class="lesson-card" href="lessons/15-responsive-design.html"><span>15</span>Responsive Design</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
+          <div class="lesson-item" data-lesson-id="16"><a class="lesson-card" href="lessons/16-advanced-css.html"><span>16</span>Advanced CSS</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- W3Schools-Style Quick Exercise Widget -->
+  <!-- 4-Step Learning Roadmap -->
+  <section class="w3-roadmap-section">
+    <div class="wrap">
+      <div class="w3-section-head">
+        <span class="tag">LEARNING PATHWAY</span>
+        <h2>Your Step-by-Step Developer Roadmap</h2>
+        <p>Follow a structured sequence from writing your first HTML tag to shipping full-stack applications.</p>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-step">
+          <span class="roadmap-num">1</span>
+          <h3>Structure with HTML</h3>
+          <p>Learn semantic tags, forms, tables, and accessible document structure in Modules 01–06.</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="roadmap-num">2</span>
+          <h3>Design with CSS</h3>
+          <p>Master Box Model, Flexbox, CSS Grid, and responsive media queries in Modules 07–16.</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="roadmap-num">3</span>
+          <h3>Add Interactivity</h3>
+          <p>Bring interfaces to life with JavaScript DOM events, state logic, and React components.</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="roadmap-num">4</span>
+          <h3>Backend &amp; Workflow</h3>
+          <p>Write Python scripts, query SQL databases, and collaborate cleanly with Git &amp; GitHub.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Question Interactive Exercise Widget -->
   <section id="exercises" class="w3-exercise-band">
     <div class="wrap">
       <h2>Test Yourself With Exercises</h2>
-      <p>Complete the missing HTML tag below to create a clickable link to Lesson 01:</p>
+      <p>Practice HTML, CSS, JavaScript, and Python syntax with instant feedback:</p>
 
       <div class="w3-exercise-card">
-        <strong>Exercise 1:</strong> Fill in the tag name for an HTML hyperlink.
-        <div class="w3-exercise-code">
-          &lt;<input type="text" id="quiz-tag" maxlength="4" aria-label="Missing HTML tag"> href="lessons/01-html-basics.html"&gt;Start Learning&lt;/a&gt;
+        <div class="quiz-header">
+          <span class="tag" id="quiz-topic-badge">QUESTION 1 OF 5 · HTML</span>
+          <strong id="quiz-score">Score: 0 / 5</strong>
         </div>
-        <button type="button" class="w3-pill-btn w3-btn-green" id="check-quiz-btn">Submit Answer »</button>
+
+        <p id="quiz-prompt"><strong>Exercise 1:</strong> Fill in the missing tag name to create an HTML hyperlink.</p>
+
+        <div class="w3-exercise-code" id="quiz-code-area"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="w3-pill-btn w3-btn-green" id="check-quiz-btn">Submit Answer »</button>
+          <button type="button" class="w3-pill-btn w3-btn-light" id="next-quiz-btn">Next Question →</button>
+        </div>
+
         <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
       </div>
     </div>
@@ -279,11 +514,31 @@
 
   <footer class="footer" style="margin-top:0;">
     <div class="wrap">
-      <strong>Paadasalai</strong> · Learn HTML &amp; CSS Step by Step · &copy; 2026 Paadasalai · <a href="lessons/01-html-basics.html">Start Module 01</a>
+      <strong>Paadasalai</strong> · Learn Web Development &amp; Programming Step by Step · &copy; 2026 Paadasalai · <a href="lessons/01-html-basics.html">Start Module 01</a>
     </div>
   </footer>
 
+  <!-- Course Syllabus & Quick-Start Modal -->
+  <div class="w3-modal-backdrop" id="course-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w3-modal">
+      <div class="w3-modal-head">
+        <div>
+          <span class="tag" id="modal-tag">COURSE SYLLABUS</span>
+          <h3 id="modal-title">Course Title</h3>
+        </div>
+        <button type="button" class="w3-close-btn" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <p id="modal-desc"></p>
+      <ul class="w3-modal-modules" id="modal-modules"></ul>
+      <pre class="w3-code-panel"><code id="modal-code"></code></pre>
+
+      <div class="quiz-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
   <script>
+    /* 1. Live Sandbox Presets */
     const presets = {
       html: `<!DOCTYPE html>
 <html>
@@ -354,6 +609,31 @@
     <div class="card">Box 3</div>
   </div>
 </body>
+</html>`,
+      js: `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 24px; text-align: center; }
+    button {
+      padding: 10px 18px; border: none; border-radius: 8px;
+      background: #176b55; color: white; font-weight: bold; cursor: pointer;
+    }
+    #count { font-size: 2rem; color: #176b55; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h3>Interactive JS Click Counter</h3>
+  <div id="count">0</div>
+  <button onclick="increment()">+ Add Point</button>
+  <script>
+    let score = 0;
+    function increment() {
+      score += 1;
+      document.getElementById("count").textContent = score;
+    }
+  <\/script>
+</body>
 </html>`
     };
 
@@ -364,59 +644,362 @@
       preview.srcdoc = editor.value;
     }
 
-    function loadPreset(name, scrollToSandbox) {
+    function loadPreset(name, shouldScroll) {
       editor.value = presets[name] || presets.html;
       runCode();
-      if (scrollToSandbox) {
+      if (shouldScroll) {
         document.getElementById("try-it").scrollIntoView({ behavior: "smooth" });
       }
     }
 
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const isSpotlightBtn = btn.closest(".w3-example-card") !== null;
-        loadPreset(btn.dataset.preset, isSpotlightBtn);
+        loadPreset(btn.dataset.preset, btn.dataset.scroll === "true");
       });
     });
 
     document.getElementById("run-code-btn").addEventListener("click", runCode);
     loadPreset("html", false);
 
-    // Search & Curriculum Filtering
+    /* 2. Course Syllabus Modal Data */
+    const coursesData = {
+      html: {
+        tag: "CORE WEB · 6 MODULES",
+        title: "HTML5 Complete Track",
+        desc: "Build clean, accessible webpage foundations across six standalone interactive lessons in Paadasalai.",
+        modules: [
+          "Module 01: HTML Basics & Document Skeleton",
+          "Module 02: Text Formatting, Subscripts & Semantic Emphasis",
+          "Module 03: Hyperlinks, Attributes & Responsive Images",
+          "Module 04: Ordered/Unordered Lists & Data Tables",
+          "Module 05: Accessible Forms, Inputs & Validation",
+          "Module 06: Semantic HTML5 Page Regions"
+        ],
+        code: `<article>\n  <h2>Semantic Section</h2>\n  <p>Clean, accessible markup.</p>\n</article>`,
+        primaryHref: "lessons/01-html-basics.html",
+        primaryLabel: "Open Module 01 →",
+        preset: "html"
+      },
+      css: {
+        tag: "CORE WEB · 10 MODULES",
+        title: "CSS3 & Responsive Layouts",
+        desc: "Master selectors, spacing, typography, Flexbox, CSS Grid, and animations across Modules 07 to 16.",
+        modules: [
+          "Modules 07–09: Selectors, Box Model, Typography & Colors",
+          "Modules 10–11: 1D Flexbox & 2D CSS Grid Systems",
+          "Modules 12–13: Positioning, Z-Index & Pseudo-Classes",
+          "Modules 14–16: Transitions, Media Queries & CSS Variables"
+        ],
+        code: `.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}`,
+        primaryHref: "lessons/07-css-selectors.html",
+        primaryLabel: "Open Module 07 →",
+        preset: "flexbox"
+      },
+      js: {
+        tag: "PROGRAMMING · 6 MODULES",
+        title: "JavaScript ES6+ Essentials",
+        desc: "Add dynamic behavior to your HTML & CSS pages with variables, functions, DOM events, and modern ES6 syntax.",
+        modules: [
+          "01 · Variables (let, const), Data Types & Operators",
+          "02 · Functions, Arrow Syntax & Conditional Logic",
+          "03 · Arrays, Objects & Array Methods (map, filter)",
+          "04 · DOM Selection, Styling & Event Listeners",
+          "05 · Form Validation & LocalStorage Persistence",
+          "06 · Fetch API & Asynchronous JavaScript (async/await)"
+        ],
+        code: `const lessons = ["HTML", "CSS", "JS"];\nlessons.forEach(item => console.log("Learning:", item));`,
+        preset: "js"
+      },
+      python: {
+        tag: "PROGRAMMING · 6 MODULES",
+        title: "Python Programming Track",
+        desc: "Learn readable, versatile Python programming for automation, data analysis, and algorithmic problem solving.",
+        modules: [
+          "01 · Python Syntax, Variables & Input/Output",
+          "02 · Control Flow: if/elif/else & Loops",
+          "03 · Lists, Tuples, Dictionaries & Sets",
+          "04 · Functions, Modules & Error Handling",
+          "05 · File Handling (CSV/JSON) & Standard Library",
+          "06 · Object-Oriented Programming & Mini Projects"
+        ],
+        code: `students = {"Arun": 85, "Meena": 92}\nfor name, score in students.items():\n    print(f"{name}: {score}")`,
+        preset: "html"
+      },
+      sql: {
+        tag: "DATABASES · 5 MODULES",
+        title: "SQL & Relational Databases",
+        desc: "Design tables and write fast queries to retrieve, filter, aggregate, and join structured records.",
+        modules: [
+          "01 · Relational Tables, Primary Keys & Data Types",
+          "02 · SELECT, WHERE, ORDER BY & Filtering",
+          "03 · Aggregate Functions (COUNT, AVG, GROUP BY)",
+          "04 · INNER JOIN, LEFT JOIN & Multi-Table Queries",
+          "05 · INSERT, UPDATE, DELETE & Schema Design"
+        ],
+        code: `SELECT name, subject, mark\nFROM student_marks\nWHERE mark >= 85\nORDER BY mark DESC;`,
+        preset: "html"
+      },
+      c: {
+        tag: "SYSTEMS · 6 MODULES",
+        title: "C & Embedded Systems Track",
+        desc: "Build a strong foundation in low-level memory management, pointers, bitwise logic, and microcontroller firmware.",
+        modules: [
+          "01 · C Compilation, Variables & Data Types",
+          "02 · Loops, Functions & Modular Header Files",
+          "03 · Arrays, Strings & Memory Layout",
+          "04 · Pointers, Addresses & Dynamic Memory",
+          "05 · Bitwise Operators & Hardware Register Masks",
+          "06 · Embedded C Timers, Interrupts & Peripherals"
+        ],
+        code: `#include <stdio.h>\nint main(void) {\n    unsigned char port = 0x01 << 3;\n    printf("Pin mask: 0x%02X\\n", port);\n    return 0;\n}`,
+        preset: "html"
+      },
+      react: {
+        tag: "FRONTEND · 5 MODULES",
+        title: "React Component Architecture",
+        desc: "Transition from vanilla HTML/CSS/JS into declarative, reusable UI components powered by React.",
+        modules: [
+          "01 · JSX Syntax & Functional Components",
+          "02 · Passing Data with Props & Rendering Lists",
+          "03 · Interactive State with useState",
+          "04 · Side Effects & Data Fetching with useEffect",
+          "05 · Structuring Multi-Page React Apps"
+        ],
+        code: `function LessonBadge({ number, title }) {\n  return <div className="badge">{number}: {title}</div>;\n}`,
+        preset: "html"
+      },
+      git: {
+        tag: "DEV TOOLS · 5 MODULES",
+        title: "Git & GitHub Collaboration",
+        desc: "Track code history, manage feature branches, open pull requests, and resolve merge conflicts cleanly.",
+        modules: [
+          "01 · Repositories, Commits & Staging Workflow",
+          "02 · Creating & Switching Feature Branches",
+          "03 · Remote Repositories, Push & Pull",
+          "04 · Pull Requests & Team Code Reviews",
+          "05 · Resolving Merge Conflicts & GitHub Pages"
+        ],
+        code: `git checkout -b feature/navbar\ngit add index.html style.css\ngit commit -m "Add responsive navbar"`,
+        preset: "html"
+      }
+    };
+
+    const backdrop = document.getElementById("course-modal-backdrop");
+    const modalTag = document.getElementById("modal-tag");
+    const modalTitle = document.getElementById("modal-title");
+    const modalDesc = document.getElementById("modal-desc");
+    const modalModules = document.getElementById("modal-modules");
+    const modalCode = document.getElementById("modal-code");
+    const modalActions = document.getElementById("modal-actions");
+
+    function openCourseModal(key) {
+      const course = coursesData[key];
+      if (!course) return;
+
+      modalTag.textContent = course.tag;
+      modalTitle.textContent = course.title;
+      modalDesc.textContent = course.desc;
+      modalModules.innerHTML = course.modules.map((m) => `<li>${m}</li>`).join("");
+      modalCode.textContent = course.code;
+
+      modalActions.innerHTML = "";
+      if (course.primaryHref) {
+        const link = document.createElement("a");
+        link.href = course.primaryHref;
+        link.className = "w3-pill-btn w3-btn-green";
+        link.textContent = course.primaryLabel;
+        modalActions.appendChild(link);
+      }
+
+      const tryBtn = document.createElement("button");
+      tryBtn.type = "button";
+      tryBtn.className = "w3-pill-btn w3-btn-dark";
+      tryBtn.textContent = "Open Try-It Sandbox »";
+      tryBtn.addEventListener("click", () => {
+        backdrop.classList.remove("is-open");
+        loadPreset(course.preset || "html", true);
+      });
+      modalActions.appendChild(tryBtn);
+
+      backdrop.classList.add("is-open");
+    }
+
+    document.querySelectorAll("[data-course]").forEach((btn) => {
+      btn.addEventListener("click", () => openCourseModal(btn.dataset.course));
+    });
+
+    document.getElementById("modal-close-btn").addEventListener("click", () => {
+      backdrop.classList.remove("is-open");
+    });
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("is-open");
+    });
+
+    /* 3. Search & Quick Topic Filtering */
     const heroForm = document.getElementById("hero-search-form");
     const heroInput = document.getElementById("hero-search-input");
     const filterInput = document.getElementById("curriculum-filter");
-    const lessonCards = Array.from(document.querySelectorAll("#curriculum .lesson-card"));
+    const courseCards = Array.from(document.querySelectorAll("#course-cards-grid .w3-course-card"));
+    const lessonItems = Array.from(document.querySelectorAll("#curriculum .lesson-item"));
 
-    function filterLessons(query) {
+    function applySearch(query) {
       const term = query.trim().toLowerCase();
-      lessonCards.forEach((card) => {
-        const match = card.textContent.toLowerCase().includes(term);
-        card.style.display = match ? "flex" : "none";
-      });
-    }
+      filterInput.value = query;
 
-    filterInput.addEventListener("input", (e) => filterLessons(e.target.value));
+      let matchedCourse = 0;
+      courseCards.forEach((card) => {
+        const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+        const show = !term || text.includes(term);
+        card.style.display = show ? "flex" : "none";
+        if (show) matchedCourse++;
+      });
+
+      let matchedLesson = 0;
+      lessonItems.forEach((item) => {
+        const show = !term || item.textContent.toLowerCase().includes(term);
+        item.style.display = show ? "flex" : "none";
+        if (show) matchedLesson++;
+      });
+
+      if (matchedCourse > 0) {
+        document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
+      } else if (matchedLesson > 0) {
+        document.getElementById("curriculum").scrollIntoView({ behavior: "smooth" });
+      }
+    }
 
     heroForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      filterInput.value = heroInput.value;
-      filterLessons(heroInput.value);
-      document.getElementById("curriculum").scrollIntoView({ behavior: "smooth" });
+      applySearch(heroInput.value);
     });
 
-    // Quick Exercise Check
+    document.querySelectorAll("[data-quick]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        heroInput.value = chip.dataset.quick;
+        applySearch(chip.dataset.quick);
+      });
+    });
+
+    filterInput.addEventListener("input", (e) => {
+      const term = e.target.value.trim().toLowerCase();
+      lessonItems.forEach((item) => {
+        item.style.display = !term || item.textContent.toLowerCase().includes(term) ? "flex" : "none";
+      });
+    });
+
+    /* 4. LocalStorage Progress Tracker for the 16 Modules */
+    const STORAGE_KEY = "paadasalai_completed_modules";
+    let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    function renderProgress() {
+      lessonItems.forEach((item) => {
+        const id = item.dataset.lessonId;
+        item.classList.toggle("is-done", completed.has(id));
+      });
+      const count = completed.size;
+      const pct = Math.round((count / 16) * 100);
+      document.getElementById("progress-label").textContent =
+        `${count} of 16 HTML & CSS Modules Completed (${pct}%)`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    lessonItems.forEach((item) => {
+      item.querySelector(".check-btn").addEventListener("click", () => {
+        const id = item.dataset.lessonId;
+        if (completed.has(id)) {
+          completed.delete(id);
+        } else {
+          completed.add(id);
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
+        renderProgress();
+      });
+    });
+
+    renderProgress();
+
+    /* 5. Multi-Question Interactive Exercise Engine */
+    const quizQuestions = [
+      {
+        badge: "QUESTION 1 OF 5 · HTML",
+        prompt: "Exercise 1: Fill in the missing tag name to create an HTML hyperlink.",
+        before: "&lt;",
+        after: ' href="lessons/01-html-basics.html"&gt;Start Learning&lt;/a&gt;',
+        answer: "a",
+        hint: "HTML anchor links use a single-letter tag: <a>."
+      },
+      {
+        badge: "QUESTION 2 OF 5 · CSS",
+        prompt: "Exercise 2: Complete the CSS property used to activate a Flexbox container.",
+        before: ".row {\n  ",
+        after: ": flex;\n  gap: 12px;\n}",
+        answer: "display",
+        hint: "Use the display property (display: flex)."
+      },
+      {
+        badge: "QUESTION 3 OF 5 · JAVASCRIPT",
+        prompt: "Exercise 3: Fill in the keyword used to declare a block-scoped constant in JS.",
+        before: "",
+        after: ' platform = "Paadasalai";',
+        answer: "const",
+        hint: "Use const for variables that should not be reassigned."
+      },
+      {
+        badge: "QUESTION 4 OF 5 · PYTHON",
+        prompt: "Exercise 4: Fill in the keyword used to define a function in Python.",
+        before: "",
+        after: " greet(name):\n    return f'Hello, {name}'",
+        answer: "def",
+        hint: "Python functions start with the 3-letter keyword def."
+      },
+      {
+        badge: "QUESTION 5 OF 5 · SQL",
+        prompt: "Exercise 5: Complete the SQL keyword used to retrieve columns from a table.",
+        before: "",
+        after: " name, mark FROM student_marks;",
+        answer: "select",
+        hint: "Use SELECT to query columns from a database table."
+      }
+    ];
+
+    let currentQ = 0;
+    const solvedSet = new Set();
+
+    const qBadge = document.getElementById("quiz-topic-badge");
+    const qScore = document.getElementById("quiz-score");
+    const qPrompt = document.getElementById("quiz-prompt");
+    const qCodeArea = document.getElementById("quiz-code-area");
+    const qFeedback = document.getElementById("quiz-feedback");
+
+    function renderQuiz() {
+      const q = quizQuestions[currentQ];
+      qBadge.textContent = q.badge;
+      qPrompt.innerHTML = `<strong>${q.prompt.split(":")[0]}:</strong>${q.prompt.slice(q.prompt.indexOf(":") + 1)}`;
+      qCodeArea.innerHTML = `${q.before}<input type="text" id="quiz-answer-input" autocomplete="off" aria-label="Missing keyword">${q.after}`;
+      qFeedback.textContent = "";
+    }
+
     document.getElementById("check-quiz-btn").addEventListener("click", () => {
-      const ans = document.getElementById("quiz-tag").value.trim().toLowerCase();
-      const feedback = document.getElementById("quiz-feedback");
-      if (ans === "a") {
-        feedback.textContent = "Correct! <a> defines an HTML anchor hyperlink.";
-        feedback.style.color = "#176b55";
+      const q = quizQuestions[currentQ];
+      const userVal = document.getElementById("quiz-answer-input").value.trim().toLowerCase();
+      if (userVal === q.answer) {
+        solvedSet.add(currentQ);
+        qScore.textContent = `Score: ${solvedSet.size} / ${quizQuestions.length}`;
+        qFeedback.textContent = `Correct! "${q.answer}" is right.`;
+        qFeedback.style.color = "#176b55";
       } else {
-        feedback.textContent = "Not quite — hint: the anchor tag uses a single letter (<a>).";
-        feedback.style.color = "#9b2c2c";
+        qFeedback.textContent = `Not quite — Hint: ${q.hint}`;
+        qFeedback.style.color = "#9b2c2c";
       }
     });
+
+    document.getElementById("next-quiz-btn").addEventListener("click", () => {
+      currentQ = (currentQ + 1) % quizQuestions.length;
+      renderQuiz();
+    });
+
+    renderQuiz();
   </script>
 </body>
 </html>
