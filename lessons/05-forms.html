@@ -1,33 +1,178 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forms</title>
+    <title>HTML Forms | Paadasalai</title>
     <link rel="stylesheet" href="05-forms.css">
 </head>
+
 <body>
     <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>Student Registration</h1>
-<form>
-<label for="name">Name</label>
-<input id="name" name="name" type="text" required>
-<label for="email">Email</label>
-<input id="email" name="email" type="email" required>
-<label for="course">Course</label>
-<select id="course" name="course">
-<option>HTML</option><option>CSS</option><option>JavaScript</option>
-</select>
-<label for="message">About you</label>
-<textarea id="message" name="message"></textarea>
-<button type="submit">Submit</button>
-</form>
+
+        <header class="lesson-navbar">
+            <a href="../index.html" class="brand">PAADASALAI</a>
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </header>
+
+        <div class="lesson-label">HTML COURSE · LESSON 05</div>
+
+        <h1>HTML Forms</h1>
+
+        <p class="intro">
+            HTML forms collect information from users. They are commonly
+            used for registration, login pages, feedback, and online surveys.
+        </p>
 
         <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
+
+        <section class="content-section">
+            <h2>1. What Are HTML Forms?</h2>
+
+            <p>
+                The <code>&lt;form&gt;</code> tag creates a form that allows
+                users to enter and submit information.
+            </p>
+
+            <p>Important form elements include:</p>
+
+            <ul>
+                <li><code>&lt;form&gt;</code> – Creates the form.</li>
+                <li><code>&lt;label&gt;</code> – Provides a label for an input.</li>
+                <li><code>&lt;input&gt;</code> – Accepts user information.</li>
+                <li><code>&lt;select&gt;</code> – Creates a dropdown list.</li>
+                <li><code>&lt;option&gt;</code> – Defines dropdown choices.</li>
+                <li><code>&lt;textarea&gt;</code> – Accepts longer text.</li>
+                <li><code>&lt;button&gt;</code> – Creates a clickable button.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>2. Student Registration Form</h2>
+
+            <p>
+                The following is an example of a student registration form.
+                Try entering information into the fields.
+            </p>
+
+            <div class="example-box">
+
+                <form action="#" method="get">
+
+                    <label for="name">Full Name</label>
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        placeholder="Enter your name"
+                        required>
+
+                    <label for="email">Email Address</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="Enter your email"
+                        required>
+
+                    <label for="phone">Phone Number</label>
+                    <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        placeholder="Enter your phone number">
+
+                    <label for="course">Select Course</label>
+                    <select id="course" name="course">
+                        <option value="">Choose a course</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+
+                    <label for="level">Learning Level</label>
+                    <select id="level" name="level">
+                        <option value="">Select your level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+
+                    <label for="message">About Yourself</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write something about yourself">
+                    </textarea>
+
+                    <button type="submit">Submit Registration</button>
+
+                </form>
+
+            </div>
+
+            <p>
+                <strong>Note:</strong> This is a frontend demonstration.
+                The form does not save registration information because
+                a backend has not been connected yet.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <h2>3. Common Input Types</h2>
+
+            <div class="example-box">
+                <ul>
+                    <li><strong>text:</strong> Accepts normal text.</li>
+                    <li><strong>email:</strong> Accepts an email address.</li>
+                    <li><strong>password:</strong> Accepts hidden password characters.</li>
+                    <li><strong>number:</strong> Accepts numeric values.</li>
+                    <li><strong>date:</strong> Allows users to select a date.</li>
+                    <li><strong>radio:</strong> Allows one choice from a group.</li>
+                    <li><strong>checkbox:</strong> Allows multiple selections.</li>
+                    <li><strong>tel:</strong> Accepts telephone information.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>4. Important Form Attributes</h2>
+
+            <ul>
+                <li><strong>id:</strong> Identifies an HTML element.</li>
+                <li><strong>name:</strong> Identifies submitted form data.</li>
+                <li><strong>placeholder:</strong> Displays a hint inside an input.</li>
+                <li><strong>required:</strong> Makes an input compulsory.</li>
+                <li><strong>type:</strong> Specifies the input type.</li>
+                <li><strong>value:</strong> Specifies an input's initial value.</li>
+            </ul>
+        </section>
+
+        <section class="practice-section">
+            <h2>Practice Activities</h2>
+
+            <p>Try these activities to improve your understanding:</p>
+
+            <ol>
+                <li>Add a date-of-birth field using the date input type.</li>
+                <li>Add a password field to the registration form.</li>
+                <li>Create radio buttons for selecting a learning mode.</li>
+                <li>Add checkboxes for selecting multiple interests.</li>
+                <li>Make the phone number field compulsory.</li>
+                <li>Change the button color using CSS.</li>
+            </ol>
+        </section>
+
+        <section class="lesson-navigation">
+            <a href="#" class="previous-btn">← Previous Lesson</a>
+            <a href="#" class="next-btn">Next Lesson →</a>
+        </section>
+
+        <footer class="lesson-footer">
+            <p>© 2026 Paadasalai. Learn something new every day.</p>
+        </footer>
+
     </main>
 </body>
 </html>

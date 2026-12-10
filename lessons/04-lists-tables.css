@@ -1,25 +1,224 @@
-/* Lists and Tables
-   Change values and selectors to experiment with this topic. */
+
+/* Lists and Tables - Paadasalai Lesson 04 */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 24px;
     font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
-}
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
+    color: #263445;
+    background: #f4f6fa;
+    line-height: 1.7;
 }
 
-table { width: 100%; border-collapse: collapse; }
-th, td { border: 1px solid #888; padding: 10px; text-align: left; }
-th { background: #e5eaf0; }
+.lesson {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 32px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Navigation */
+
+.lesson-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.brand {
+    color: #2457a6;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.back-link {
+    color: #2457a6;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Lesson heading */
+
+.lesson-label {
+    display: inline-block;
+    color: #2457a6;
+    background: #eaf1ff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #183b67;
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+h2 {
+    color: #2457a6;
+    margin-top: 28px;
+}
+
+.intro {
+    color: #64748b;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 28px 0;
+}
+
+/* Content sections */
+
+.content-section {
+    margin: 30px 0;
+}
+
+.example-box {
+    background: #f5f8ff;
+    border-left: 4px solid #3974c6;
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+code {
+    background: #edf0f5;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: #b54747;
+}
+
+/* Lists */
+
+ul,
+ol {
+    padding-left: 28px;
+}
+
+li {
+    margin-bottom: 9px;
+}
+
+/* Tables */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #d8dee8;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+th {
+    background: #eaf1ff;
+    color: #183b67;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Practice section */
+
+.practice-section {
+    background: #f0f6ff;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 35px;
+}
+
+/* Lesson navigation */
+
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.previous-btn,
+.next-btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.previous-btn {
+    color: #2457a6;
+    background: #eaf1ff;
+}
+
+.next-btn {
+    color: white;
+    background: #2457a6;
+}
+
+/* Footer */
+
+.lesson-footer {
+    text-align: center;
+    color: #8792a2;
+    font-size: 13px;
+    margin-top: 40px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 18px;
+}
+
+/* Mobile responsive */
 
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .lesson-navbar {
+        align-items: flex-start;
+    }
+
+    .lesson-navigation {
+        flex-direction: column;
+    }
+
+    .previous-btn,
+    .next-btn {
+        text-align: center;
+    }
 }

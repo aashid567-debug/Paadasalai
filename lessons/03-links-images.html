@@ -1,24 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Links and Images</title>
+    <title>Links and Images | Paadasalai</title>
     <link rel="stylesheet" href="03-links-images.css">
 </head>
+
 <body>
     <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>Links and Images</h1>
-<p><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">Learn from MDN</a></p>
-<img src="https://placehold.co/600x250?text=Replace+with+your+image"
-     alt="Placeholder image for practice">
-<p>Try replacing the image URL with an image stored in your project folder.</p>
+
+        <header class="lesson-navbar">
+            <a href="../index.html" class="brand">PAADASALAI</a>
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </header>
+
+        <div class="lesson-label">HTML COURSE · LESSON 03</div>
+
+        <h1>Links and Images</h1>
+
+        <p class="intro">
+            Learn how to connect webpages using hyperlinks and display
+            images using HTML. These elements make webpages more useful
+            and interactive.
+        </p>
 
         <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
+
+        <section class="content-section">
+            <h2>1. Creating Links</h2>
+
+            <p>
+                The HTML <strong>anchor tag</strong> is used to create
+                hyperlinks that connect one webpage to another.
+            </p>
+
+            <div class="example-box">
+                <p><strong>Example:</strong></p>
+
+                <a href="https://developer.mozilla.org/"
+                   target="_blank"
+                   rel="noopener">
+                    Learn from MDN →
+                </a>
+            </div>
+
+            <p>
+                The <code>href</code> attribute specifies the destination
+                of the link. The <code>target="_blank"</code> attribute
+                opens the link in a new tab.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <h2>2. Adding Images</h2>
+
+            <p>
+                The HTML <strong>img tag</strong> displays images on a
+                webpage. It uses the <code>src</code> attribute to specify
+                the image location.
+            </p>
+
+            <div class="example-box">
+                <p><strong>Example image:</strong></p>
+
+                <img
+                    src="https://placehold.co/600x250?text=Your+Image"
+                    alt="Example placeholder image">
+
+                <p>
+                    This is a sample image. You can replace it with
+                    an image from your project folder.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>3. Important HTML Attributes</h2>
+
+            <ul>
+                <li><strong>href:</strong> Specifies the link destination.</li>
+                <li><strong>src:</strong> Specifies the image location.</li>
+                <li><strong>alt:</strong> Provides alternative text for an image.</li>
+                <li><strong>target:</strong> Specifies where the linked page opens.</li>
+                <li><strong>rel:</strong> Describes the relationship with the linked page.</li>
+            </ul>
+        </section>
+
+        <section class="practice-section">
+            <h2>Practice Activities</h2>
+
+            <p>Try these activities to improve your understanding:</p>
+
+            <ol>
+                <li>Create a link to your favourite educational website.</li>
+                <li>Make the link open in a new browser tab.</li>
+                <li>Add an image from your project folder.</li>
+                <li>Change the image's alternative text.</li>
+                <li>Try adding two different images to the webpage.</li>
+            </ol>
+        </section>
+
+        <section class="lesson-navigation">
+            <a href="#" class="previous-btn">← Previous Lesson</a>
+            <a href="#" class="next-btn">Next Lesson →</a>
+        </section>
+
+        <footer class="lesson-footer">
+            <p>© 2026 Paadasalai. Learn something new every day.</p>
+        </footer>
+
     </main>
 </body>
 </html>

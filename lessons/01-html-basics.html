@@ -1,23 +1,254 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML Basics</title>
+
+    <title>Paadasalai - Learn Without Limits</title>
+
     <link rel="stylesheet" href="01-html-basics.css">
 </head>
-<body>
-    <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>My First Webpage</h1>
-<p>This is my first paragraph. HTML gives content its structure.</p>
-<h2>About HTML</h2>
-<p>HTML stands for HyperText Markup Language.</p>
 
-        <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">Paadasalai<span>.</span></div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="nav-login">Login</a>
+            <a href="signup.html" class="login-btn">Sign Up</a>
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">YOUR LEARNING JOURNEY STARTS HERE</span>
+
+                <h1>
+                    Learn New Skills.<br>
+                    Build Your <span>Future.</span>
+                </h1>
+
+                <p>
+                    Explore quality courses, learn from anywhere,
+                    and develop the skills you need to succeed.
+                    Your journey to knowledge starts with Paadasalai.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#courses" class="primary-btn">Explore Courses</a>
+                    <a href="#about" class="secondary-btn">Learn More</a>
+                </div>
+
+            </div>
+
+            <div class="hero-image-container">
+                <img
+                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+                    alt="Students learning together"
+                    class="hero-image">
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section id="categories">
+
+            <h2 class="section-title">Explore Categories</h2>
+
+            <p class="section-description">
+                Discover subjects that match your interests.
+            </p>
+
+            <div class="categories">
+
+                <div class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3>Programming</h3>
+                    <p>Learn coding and development.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📊</div>
+                    <h3>Data Science</h3>
+                    <p>Explore data and analytics.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3>Design</h3>
+                    <p>Develop creative skills.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">⚡</div>
+                    <h3>Electronics</h3>
+                    <p>Understand modern technology.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR COURSES -->
+        <section id="courses" class="courses-section">
+
+            <h2 class="section-title">Popular Courses</h2>
+
+            <p class="section-description">
+                Start learning with our featured courses.
+            </p>
+
+            <div class="course-container">
+
+                <article class="course-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700"
+                        alt="Programming course">
+
+                    <div class="course-info">
+                        <span class="course-category">Programming</span>
+
+                        <h3>Python Programming</h3>
+
+                        <p>
+                            Learn Python from the basics and
+                            develop your programming skills.
+                        </p>
+
+                        <div class="course-bottom">
+                            <span>Beginner Level</span>
+                            <a href="courses.html" class="course-btn">Explore</a>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                        alt="Web development course">
+
+                    <div class="course-info">
+                        <span class="course-category">Web Development</span>
+
+                        <h3>Web Development</h3>
+
+                        <p>
+                            Learn HTML, CSS and JavaScript
+                            to create modern websites.
+                        </p>
+
+                        <div class="course-bottom">
+                            <span>Beginner Level</span>
+                            <a href="courses.html" class="course-btn">Explore</a>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=700"
+                        alt="Artificial intelligence course">
+
+                    <div class="course-info">
+                        <span class="course-category">Technology</span>
+
+                        <h3>Artificial Intelligence</h3>
+
+                        <p>
+                            Discover AI concepts and
+                            understand intelligent systems.
+                        </p>
+
+                        <div class="course-bottom">
+                            <span>Intermediate</span>
+                            <a href="courses.html" class="course-btn">Explore</a>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY CHOOSE US -->
+        <section id="about" class="about-section">
+
+            <h2 class="section-title">Why Choose Paadasalai?</h2>
+
+            <p class="section-description">
+                Making education accessible, simple and engaging.
+            </p>
+
+            <div class="features">
+
+                <div class="feature-card">
+                    <div class="category-icon">📚</div>
+                    <h3>Quality Learning</h3>
+                    <p>Learn through organized educational content.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="category-icon">🌍</div>
+                    <h3>Learn Anywhere</h3>
+                    <p>Access learning materials from different devices.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="category-icon">🚀</div>
+                    <h3>Build Your Future</h3>
+                    <p>Develop useful skills for your career.</p>
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Paadasalai.</h2>
+
+        <p>Empowering students through accessible education.</p>
+
+        <p class="copyright">
+            © 2026 Paadasalai. All rights reserved.
+        </p>
+
+    </footer>
+
 </body>
 </html>
