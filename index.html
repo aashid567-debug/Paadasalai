@@ -3,19 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML & CSS — Beginner to Advanced</title>
+<title>Paadasalai — HTML &amp; CSS Learning Hub</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">PRACTICAL LEARNING GUIDE</p>
+    <p class="eyebrow">PAADASALAI · PRACTICAL LEARNING GUIDE</p>
     <h1>HTML &amp; CSS<br><span>Beginner to Advanced</span></h1>
-    <p>One editable project to learn page structure, styling, layouts, responsive design and modern CSS techniques.</p>
-    <nav><a href="#html">HTML</a><a href="#css">CSS</a><a href="#layouts">Layouts</a><a href="#advanced">Advanced</a><a href="#tasks">Practice</a></nav>
+    <p>A collaborative project to learn page structure, styling, layouts, responsive design and modern CSS techniques.</p>
+    <nav>
+      <a href="#lessons">All 16 Lessons</a>
+      <a href="#html">HTML</a>
+      <a href="#css">CSS</a>
+      <a href="#layouts">Layouts</a>
+      <a href="#advanced">Advanced</a>
+      <a href="#tasks">Practice</a>
+    </nav>
   </div>
 </header>
+
 <main class="wrap">
+<section id="lessons" class="lesson">
+  <span class="tag">PAADASALAI CURRICULUM · 16 MODULES</span>
+  <h2>Explore Individual Lesson Pages</h2>
+  <p>Select any module below to open its standalone page inside <code>lessons/</code>, organized by our three team tracks.</p>
+
+  <h3 class="track-title">Track 1 · HTML Foundations (01–05)</h3>
+  <div class="lesson-grid">
+    <a class="lesson-card" href="lessons/01-html-basics.html"><span>01</span>HTML Basics</a>
+    <a class="lesson-card" href="lessons/02-text-formatting.html"><span>02</span>Text Formatting</a>
+    <a class="lesson-card" href="lessons/03-links-images.html"><span>03</span>Links &amp; Images</a>
+    <a class="lesson-card" href="lessons/04-lists-tables.html"><span>04</span>Lists &amp; Tables</a>
+    <a class="lesson-card" href="lessons/05-forms.html"><span>05</span>Forms</a>
+  </div>
+
+  <h3 class="track-title">Track 2 · Core CSS &amp; Flexbox (06–10)</h3>
+  <div class="lesson-grid">
+    <a class="lesson-card" href="lessons/06-semantic-html.html"><span>06</span>Semantic HTML</a>
+    <a class="lesson-card" href="lessons/07-css-selectors.html"><span>07</span>CSS Selectors</a>
+    <a class="lesson-card" href="lessons/08-box-model.html"><span>08</span>Box Model</a>
+    <a class="lesson-card" href="lessons/09-typography-colors.html"><span>09</span>Typography &amp; Colors</a>
+    <a class="lesson-card" href="lessons/10-flexbox.html"><span>10</span>Flexbox</a>
+  </div>
+
+  <h3 class="track-title">Track 3 · Grid &amp; Advanced CSS (11–16)</h3>
+  <div class="lesson-grid">
+    <a class="lesson-card" href="lessons/11-css-grid.html"><span>11</span>CSS Grid</a>
+    <a class="lesson-card" href="lessons/12-positioning.html"><span>12</span>Positioning</a>
+    <a class="lesson-card" href="lessons/13-pseudo-classes.html"><span>13</span>Pseudo-Classes</a>
+    <a class="lesson-card" href="lessons/14-transitions-animations.html"><span>14</span>Transitions &amp; Animations</a>
+    <a class="lesson-card" href="lessons/15-responsive-design.html"><span>15</span>Responsive Design</a>
+    <a class="lesson-card" href="lessons/16-advanced-css.html"><span>16</span>Advanced CSS</a>
+  </div>
+</section>
+
 <section id="html" class="lesson">
 <span class="tag">01 · HTML</span><h2>Document structure and text</h2>
 <p>HTML gives content meaning and structure. Elements are usually written with an opening tag, content and closing tag.</p>
@@ -33,7 +75,7 @@
 <span class="tag">02 · HTML</span><h2>Links, images and lists</h2>
 <div class="demo">
 <p><a href="#tasks">Internal link to practice tasks</a> · <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">External learning resource</a></p>
-<figure><img src="https://placehold.co/760x260?text=Replace+with+your+image" alt="Placeholder image to replace with a project image"><figcaption>A figure can include an image and caption.</figcaption></figure>
+<figure><img src="https://placehold.co/760x260?text=Paadasalai+Web+Project" alt="Paadasalai project banner"><figcaption>A figure can include an image and caption.</figcaption></figure>
 <div class="columns"><div><h3>Unordered list</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div><div><h3>Ordered list</h3><ol><li>Plan</li><li>Build</li><li>Test</li></ol></div></div>
 <dl><dt>HTML</dt><dd>Defines structure and meaning.</dd><dt>CSS</dt><dd>Controls presentation and layout.</dd></dl>
 </div>
@@ -55,7 +97,7 @@
 <div><label for="mail">Email address</label><input id="mail" name="mail" type="email" placeholder="name@example.com" required></div>
 <div><label for="pwd">Password (8+ characters)</label><input id="pwd" name="pwd" type="password" minlength="8"></div>
 <div><label for="date">Date</label><input id="date" name="date" type="date"></div>
-<div><label for="course">Course</label><select id="course" name="course"><option>HTML & CSS</option><option>JavaScript</option><option>React</option></select></div>
+<div><label for="course">Course</label><select id="course" name="course"><option>HTML &amp; CSS</option><option>JavaScript</option><option>React</option></select></div>
 <div><span class="field-label">Level</span><label class="inline"><input type="radio" name="level" value="beginner"> Beginner</label><label class="inline"><input type="radio" name="level" value="advanced"> Advanced</label></div>
 <div class="full"><label for="msg">Your message</label><textarea id="msg" name="message" rows="4"></textarea></div>
 <div class="full"><label class="inline"><input type="checkbox" name="updates"> I want course updates</label></div>
@@ -138,6 +180,7 @@
 <ol><li><strong>Beginner:</strong> Change the page title, colors, headings and font sizes.</li><li><strong>Beginner:</strong> Add a profile image, hobbies list and a data table.</li><li><strong>Intermediate:</strong> Make a three-card section with Flexbox and wrapping.</li><li><strong>Intermediate:</strong> Create a dashboard grid using CSS Grid.</li><li><strong>Intermediate:</strong> Add form fields and meaningful labels.</li><li><strong>Advanced:</strong> Build a responsive navigation and test mobile widths.</li><li><strong>Advanced:</strong> Create a small design system using variables and clamp().</li><li><strong>Final project:</strong> Make a responsive portfolio using only HTML and CSS.</li></ol>
 </section>
 </main>
-<footer class="footer"><div class="wrap">HTML structures the page. CSS presents it. Edit both files, save, and refresh your browser.</div></footer>
+
+<footer class="footer"><div class="wrap"><strong>Paadasalai</strong> · HTML structures the page. CSS presents it. Edit both files, save, and refresh your browser.</div></footer>
 </body>
 </html>
