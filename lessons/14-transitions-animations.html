@@ -1,121 +1,119 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Paadasalai - Transitions and Animations</title>
-
-    <link rel="stylesheet" href="14-transitions-animations.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 · Transitions &amp; Animations — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="14-transitions-animations.css">
 </head>
 <body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · CLASS 11 COMPUTER SCIENCE · MODULE 14 OF 16</p>
+      <h1>Transitions &amp; Animations<br><span>Unit: Advanced CSS</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Learn how to create smooth visual effects and movement using CSS transitions and animations.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="13-pseudo-classes.html">← Prev: Pseudo-Classes</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Demonstration</a>
+        <a href="#practice">Practice &amp; Quiz</a>
+        <a href="15-responsive-design.html">Next: Responsive Design →</a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="lesson">
+  <main class="wrap">
+    <!-- Lesson Overview, Objectives & Explanation -->
+    <section id="overview" class="lesson">
+      <span class="tag">14 · ADVANCED CSS</span>
+      <h2>1. Motion in CSS</h2>
 
-        <!-- Paadasalai Header -->
-        <header class="header">
-            <h1>Paadasalai Learning Platform</h1>
-            <p>Learn • Practice • Achieve</p>
-        </header>
+      <div class="lesson-meta">
+        <span class="meta-pill">Class 11 · Computer Science</span>
+        <span class="meta-pill">Unit: Advanced CSS</span>
+        <span class="meta-pill">Topic: Transitions &amp; Animations</span>
+      </div>
 
-        <!-- Lesson Information -->
-        <section class="lesson-info">
-            <h2>Class 11 - Computer Science</h2>
-            <h3>Unit: Advanced CSS</h3>
-            <p><strong>Topic:</strong> Transitions and Animations</p>
-            <p>
-                Learn how to create smooth visual effects
-                and movement using CSS transitions and animations.
-            </p>
-        </section>
+      <p>CSS transitions create smooth changes between property values. CSS transforms allow elements to move, rotate, scale and change their appearance.</p>
 
-        <!-- Learning Objectives -->
-        <section class="objectives">
-            <h2>1. Learning Objectives</h2>
-            <ul>
-                <li>Understand CSS transitions.</li>
-                <li>Learn the transition property.</li>
-                <li>Understand CSS transform.</li>
-                <li>Learn translate() and rotate().</li>
-                <li>Understand CSS animations.</li>
-            </ul>
-        </section>
+      <div class="objectives">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Understand CSS transitions.</li>
+          <li>Learn the <code>transition</code> property.</li>
+          <li>Understand CSS <code>transform</code>.</li>
+          <li>Learn <code>translate()</code> and <code>rotate()</code>.</li>
+          <li>Understand CSS animations.</li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- Lesson Explanation -->
-        <section>
-            <h2>2. Motion in CSS</h2>
-            <p>
-                CSS transitions create smooth changes between
-                property values. CSS transforms allow elements
-                to move, rotate, scale and change their appearance.
-            </p>
-        </section>
+    <!-- Practical Demonstration & Important Properties -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE DEMO &amp; PROPERTIES</span>
+      <h2>2. Practical Demonstration</h2>
+      <p>Hover over the box. Try changing the <code>transform</code> and <code>transition</code> duration in the CSS file.</p>
 
-        <!-- Practical Demonstration -->
-        <section class="demo">
-            <h2>3. Practical Demonstration</h2>
+      <div class="demo">
+        <div class="motion-stage">
+          <div class="motion">Move Me</div>
+        </div>
+      </div>
 
-            <p>
-                Hover over the box. Try changing the transform
-                and transition duration in the CSS file.
-            </p>
+      <div class="concepts">
+        <h3>3. Important CSS Properties</h3>
+        <ul>
+          <li><code>transition</code> — Creates smooth changes.</li>
+          <li><code>transform</code> — Changes element position or shape.</li>
+          <li><code>translateY()</code> — Moves an element vertically.</li>
+          <li><code>rotate()</code> — Rotates an element.</li>
+          <li><code>transition-duration</code> — Controls transition time.</li>
+        </ul>
+      </div>
+    </section>
 
-            <div class="motion">
-                Move Me
-            </div>
-        </section>
+    <!-- Student Practice & Think and Answer -->
+    <section id="practice" class="lesson final">
+      <span class="tag">PRACTICE &amp; CHECKPOINT</span>
+      <h2>4. Student Practice &amp; Think and Answer</h2>
 
-        <!-- Important Concepts -->
-        <section class="objectives">
-            <h2>4. Important CSS Properties</h2>
+      <div class="activity">
+        <h3>Student Practice</h3>
+        <p>Change the content and styles in these files. Try to explain what each rule changes:</p>
+        <ol>
+          <li>Change the transition duration.</li>
+          <li>Change the hover background color.</li>
+          <li>Change <code>translateY(-8px)</code> to <code>translateY(-20px)</code>.</li>
+          <li>Change <code>rotate(2deg)</code> to <code>rotate(10deg)</code>.</li>
+          <li>Experiment with different transition effects.</li>
+        </ol>
+      </div>
 
-            <ul>
-                <li><strong>transition:</strong> Creates smooth changes.</li>
-                <li><strong>transform:</strong> Changes element position or shape.</li>
-                <li><strong>translateY():</strong> Moves an element vertically.</li>
-                <li><strong>rotate():</strong> Rotates an element.</li>
-                <li><strong>transition-duration:</strong> Controls transition time.</li>
-            </ul>
-        </section>
+      <div class="quiz">
+        <h3>5. Think and Answer</h3>
+        <ol>
+          <li>What is a CSS transition?</li>
+          <li>What is the purpose of <code>transform</code>?</li>
+          <li>What does <code>translateY()</code> do?</li>
+          <li>What is the purpose of <code>rotate()</code>?</li>
+          <li>What is <code>transition-duration</code>?</li>
+        </ol>
+      </div>
 
-        <!-- Student Practice -->
-        <section class="activity">
-            <h2>5. Student Practice</h2>
+      <div class="lesson-nav">
+        <a href="13-pseudo-classes.html">← Lesson 13: Pseudo-Classes</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="15-responsive-design.html">Lesson 15: Responsive Design →</a>
+      </div>
+    </section>
+  </main>
 
-            <p>
-                Change the content and styles in these files.
-                Try to explain what each rule changes.
-            </p>
-
-            <ol>
-                <li>Change the transition duration.</li>
-                <li>Change the hover background color.</li>
-                <li>Change translateY(-8px) to translateY(-20px).</li>
-                <li>Change rotate(2deg) to rotate(10deg).</li>
-                <li>Experiment with different transition effects.</li>
-            </ol>
-        </section>
-
-        <!-- Think and Answer -->
-        <section class="activity">
-            <h2>6. Think and Answer</h2>
-
-            <p>1. What is a CSS transition?</p>
-            <p>2. What is the purpose of transform?</p>
-            <p>3. What does translateY() do?</p>
-            <p>4. What is the purpose of rotate()?</p>
-            <p>5. What is transition-duration?</p>
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <h3>Paadasalai</h3>
-            <p>Your Learning Partner</p>
-            <p>Learn Today, Lead Tomorrow!</p>
-        </footer>
-
-    </main>
-
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>

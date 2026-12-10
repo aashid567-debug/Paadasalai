@@ -1,286 +1,94 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paadasalai | CSS Grid Learning</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #243247;
-    }
-
-    /* Header */
-    .header {
-      background: #176b55;
-      color: white;
-      padding: 20px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 26px;
-      font-weight: bold;
-    }
-
-    .header nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-    }
-
-    /* Main layout */
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 25px;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      height: fit-content;
-    }
-
-    .sidebar h3 {
-      color: #176b55;
-      margin-bottom: 18px;
-    }
-
-    .sidebar a {
-      display: block;
-      padding: 12px;
-      color: #405267;
-      text-decoration: none;
-      border-radius: 7px;
-    }
-
-    .sidebar a:hover,
-    .sidebar a.active {
-      background: #e2f3ed;
-      color: #176b55;
-    }
-
-    /* Lesson content */
-    .content {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-    }
-
-    .tag {
-      color: #176b55;
-      font-weight: bold;
-      font-size: 13px;
-    }
-
-    h1 {
-      margin: 12px 0;
-      font-size: 32px;
-    }
-
-    .description {
-      color: #657386;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    .section-title {
-      margin: 28px 0 15px;
-    }
-
-    /* CSS GRID DEMO */
-    .grid-container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin: 20px 0;
-    }
-
-    .grid-card {
-      background: #e2f3ed;
-      border: 1px solid #b8dfd0;
-      border-radius: 10px;
-      padding: 25px 10px;
-      text-align: center;
-      font-weight: bold;
-      color: #176b55;
-    }
-
-    .grid-card:first-child {
-      background: #176b55;
-      color: white;
-    }
-
-    /* Learning objectives */
-    .objectives {
-      background: #f4f7fb;
-      padding: 20px;
-      border-radius: 10px;
-      line-height: 2;
-    }
-
-    /* Practice section */
-    .practice {
-      background: #fff8e8;
-      padding: 20px;
-      border-left: 5px solid #e5a52c;
-      border-radius: 8px;
-      margin-top: 20px;
-      line-height: 1.8;
-    }
-
-    .footer {
-      background: #173d35;
-      color: white;
-      text-align: center;
-      padding: 22px;
-      margin-top: 40px;
-    }
-
-    /* Responsive design */
-    @media (max-width: 768px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
-
-      .grid-container {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .header nav a {
-        margin: 0 10px 0 0;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .grid-container {
-        grid-template-columns: 1fr;
-      }
-
-      .content {
-        padding: 20px;
-      }
-
-      h1 {
-        font-size: 26px;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · CSS Grid — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="11-css-grid.css">
 </head>
-
 <body>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="logo">📚 Paadasalai</div>
-
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Courses</a>
-      <a href="#">Lessons</a>
-      <a href="#">Profile</a>
-    </nav>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 3 · MODULE 11 OF 16</p>
+      <h1>CSS Grid<br><span>Two-Dimensional Page Layouts</span></h1>
+      <p>Arrange content into structured rows and columns using tracks, fractional units, and responsive grid templates.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="10-flexbox.html">← Prev: Flexbox</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#activity">Activity</a>
+        <a href="12-positioning.html">Next: Positioning →</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- Main learning platform -->
-  <main class="container">
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <h3>My Learning</h3>
-
-      <a href="#">Dashboard</a>
-      <a href="#">HTML Basics</a>
-      <a href="#" class="active">11. CSS Grid</a>
-      <a href="#">12. CSS Animation</a>
-      <a href="#">13. Responsive Design</a>
-      <a href="#">16. Advanced CSS</a>
-      <a href="#">My Practice</a>
-    </aside>
-
-    <!-- Lesson -->
-    <section class="content">
-
-      <span class="tag">CSS COURSE · LESSON 11</span>
-
-      <h1>Learn CSS Grid Layout</h1>
-
-      <p class="description">
-        Welcome to Paadasalai! In this lesson, you will learn
-        how CSS Grid arranges website content into rows and
-        columns. Build layouts and practise with examples.
-      </p>
-
-      <h2 class="section-title">What You Will Learn</h2>
+  <main class="wrap">
+    <section id="overview" class="lesson">
+      <span class="tag">11 · CSS LAYOUT</span>
+      <h2>Lesson Overview &amp; Objectives</h2>
+      <p>While Flexbox aligns items along a single row or column, <strong>CSS Grid</strong> controls both rows and columns at the same time—making it ideal for page shells, card galleries, and dashboards.</p>
 
       <div class="objectives">
-        <p>✓ Understand CSS Grid layout.</p>
-        <p>✓ Create rows and columns.</p>
-        <p>✓ Use grid-template-columns.</p>
-        <p>✓ Understand the gap property.</p>
-        <p>✓ Create responsive grid layouts.</p>
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Activate a grid formatting context with <code>display: grid</code>.</li>
+          <li>Define responsive columns using <code>grid-template-columns</code>, <code>repeat()</code>, and <code>fr</code> units.</li>
+          <li>Control uniform spacing between rows and columns with <code>gap</code>.</li>
+          <li>Prevent column overflow on narrow screens using <code>minmax(0, 1fr)</code>.</li>
+        </ul>
       </div>
-
-      <h2 class="section-title">CSS Grid Example</h2>
-
-      <p class="description">
-        CSS Grid allows us to arrange multiple items in a
-        structured layout.
-      </p>
-
-      <div class="grid-container">
-        <div class="grid-card">Card 1</div>
-        <div class="grid-card">Card 2</div>
-        <div class="grid-card">Card 3</div>
-        <div class="grid-card">Card 4</div>
-        <div class="grid-card">Card 5</div>
-        <div class="grid-card">Card 6</div>
-      </div>
-
-      <h2 class="section-title">Practice Activity</h2>
-
-      <div class="practice">
-        <h3>🎯 Your Task</h3>
-        <p>1. Change the grid into four columns.</p>
-        <p>2. Change the gap between cards.</p>
-        <p>3. Change the background colours.</p>
-        <p>4. Make the grid responsive on mobile.</p>
-      </div>
-
-      <h2 class="section-title">Lesson Complete?</h2>
-
-      <p class="description">
-        Practise the examples and understand how each
-        CSS Grid property works before moving to the next lesson.
-      </p>
-
     </section>
 
+    <section id="demo" class="lesson">
+      <span class="tag">INTERACTIVE DEMO</span>
+      <h2>CSS Grid Demonstration</h2>
+      <p>The container below divides available width into three equal tracks with a <code>14px</code> gap:</p>
+
+      <pre><code>.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}</code></pre>
+
+      <div class="demo">
+        <div class="grid-container">
+          <div>Grid Item 1</div>
+          <div>Grid Item 2</div>
+          <div>Grid Item 3</div>
+          <div>Grid Item 4</div>
+          <div>Grid Item 5</div>
+          <div>Grid Item 6</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activity" class="lesson final">
+      <span class="tag">PRACTICE &amp; TIPS</span>
+      <h2>Student Activity &amp; Learning Tip</h2>
+
+      <div class="activity">
+        <h3>Student Activity</h3>
+        <p>Edit <code>11-css-grid.css</code> to change <code>repeat(3, minmax(0, 1fr))</code> to <code>repeat(4, minmax(0, 1fr))</code>, or make the first item span two columns using <code>grid-column: span 2;</code>.</p>
+      </div>
+
+      <div class="tip">
+        <strong>Learning Tip:</strong> Use <code>minmax(0, 1fr)</code> instead of plain <code>1fr</code> when grid cards contain long code blocks or images so wide content cannot force a column past its track width.
+      </div>
+
+      <div class="lesson-nav">
+        <a href="10-flexbox.html">← Lesson 10: Flexbox</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="12-positioning.html">Lesson 12: Positioning →</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 Paadasalai Student Learning Platform</p>
-    <p>Learn • Practise • Grow</p>
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Module 11: CSS Grid · <a href="../index.html">Back to Course Directory</a>
+    </div>
   </footer>
-
 </body>
 </html>

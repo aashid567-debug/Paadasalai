@@ -1,136 +1,121 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paadasalai - CSS Positioning</title>
-    <link rel="stylesheet" href="12-positioning.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 · CSS Positioning — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="12-positioning.css">
 </head>
 <body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · CLASS 11 COMPUTER SCIENCE · MODULE 12 OF 16</p>
+      <h1>CSS Positioning<br><span>Unit: Advanced CSS</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Learn how to control the placement of HTML elements using CSS positioning properties.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="11-css-grid.html">← Prev: CSS Grid</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Demonstration</a>
+        <a href="#practice">Practice &amp; Quiz</a>
+        <a href="13-pseudo-classes.html">Next: Pseudo-Classes →</a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="lesson">
+  <main class="wrap">
+    <!-- Lesson Info, Objectives & Explanation -->
+    <section id="overview" class="lesson">
+      <span class="tag">12 · ADVANCED CSS</span>
+      <h2>1. Understanding CSS Positioning</h2>
 
-        <!-- Paadasalai Header -->
-        <header class="header">
-            <h1>Paadasalai Learning Platform</h1>
-            <p>Learn • Practice • Achieve</p>
-        </header>
+      <div class="lesson-meta">
+        <span class="meta-pill">Class 11 · Computer Science</span>
+        <span class="meta-pill">Unit: Advanced CSS</span>
+        <span class="meta-pill">Topic: CSS Positioning</span>
+      </div>
 
-        <!-- Lesson Information -->
-        <section class="lesson-info">
-            <h2>Class 11 - Computer Science</h2>
-            <h3>Unit: Advanced CSS</h3>
-            <p><strong>Topic:</strong> CSS Positioning</p>
-            <p>
-                Learn how to control the placement of HTML
-                elements using CSS positioning properties.
-            </p>
-        </section>
+      <p>CSS positioning controls where an HTML element appears on a webpage.</p>
+      <p>The <code>position</code> property includes <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code> and <code>sticky</code> values.</p>
 
-        <!-- Learning Objectives -->
-        <section class="objectives">
-            <h2>Learning Objectives</h2>
-            <ul>
-                <li>Understand CSS position property.</li>
-                <li>Learn relative positioning.</li>
-                <li>Understand absolute positioning.</li>
-                <li>Learn top, right, bottom and left properties.</li>
-                <li>Understand parent and child positioning.</li>
-            </ul>
-        </section>
+      <div class="objectives">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Understand CSS position property.</li>
+          <li>Learn relative positioning.</li>
+          <li>Understand absolute positioning.</li>
+          <li>Learn <code>top</code>, <code>right</code>, <code>bottom</code> and <code>left</code> properties.</li>
+          <li>Understand parent and child positioning.</li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- Lesson Explanation -->
-        <section class="content">
-            <h2>1. Understanding CSS Positioning</h2>
+    <!-- Practical Demonstration & Important Properties -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE DEMO &amp; CONCEPTS</span>
+      <h2>2. Practical Demonstration</h2>
+      <p>The badge is positioned relative to its parent container.</p>
 
-            <p>
-                CSS positioning controls where an HTML element
-                appears on a webpage.
-            </p>
+      <div class="demo">
+        <div class="stage">
+          <span>Normal Content</span>
+          <span class="badge">Positioned Badge</span>
+        </div>
+      </div>
 
-            <p>
-                The position property includes static, relative,
-                absolute, fixed and sticky values.
-            </p>
-        </section>
+      <div class="concepts">
+        <h3>3. Important CSS Properties</h3>
+        <ul>
+          <li><code>position: relative;</code> — Positions an element relative to its normal position.</li>
+          <li><code>position: absolute;</code> — Positions an element relative to its nearest positioned ancestor.</li>
+          <li><code>top</code> — Sets the distance from the top.</li>
+          <li><code>right</code> — Sets the distance from the right.</li>
+          <li><code>bottom</code> — Sets the distance from the bottom.</li>
+          <li><code>left</code> — Sets the distance from the left.</li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- Practical Demonstration -->
-        <section class="demo">
-            <h2>2. Practical Demonstration</h2>
+    <!-- Student Practice & Think and Answer -->
+    <section id="practice" class="lesson final">
+      <span class="tag">PRACTICE &amp; CHECKPOINT</span>
+      <h2>4. Student Practice &amp; Think and Answer</h2>
 
-            <p>
-                The badge is positioned relative to its
-                parent container.
-            </p>
+      <div class="activity">
+        <h3>Student Practice</h3>
+        <p>Change the HTML and CSS files and experiment:</p>
+        <ol>
+          <li>Change the badge position to the top-left.</li>
+          <li>Change <code>right: 12px</code> to <code>left: 20px</code>.</li>
+          <li>Change <code>bottom: 12px</code> to <code>top: 20px</code>.</li>
+          <li>Change <code>absolute</code> positioning to <code>relative</code>.</li>
+          <li>Observe how the badge position changes.</li>
+        </ol>
+      </div>
 
-            <div class="stage">
-                <span>Normal Content</span>
+      <div class="quiz">
+        <h3>5. Think and Answer</h3>
+        <ol>
+          <li>Which CSS property controls element positioning?</li>
+          <li>What is the difference between <code>relative</code> and <code>absolute</code>?</li>
+          <li>Why do we use <code>position: relative</code> on a parent?</li>
+          <li>What is the purpose of the <code>bottom</code> property?</li>
+        </ol>
+      </div>
 
-                <span class="badge">
-                    Positioned Badge
-                </span>
-            </div>
-        </section>
+      <div class="lesson-nav">
+        <a href="11-css-grid.html">← Lesson 11: CSS Grid</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="13-pseudo-classes.html">Lesson 13: Pseudo-Classes →</a>
+      </div>
+    </section>
+  </main>
 
-        <!-- Important Concepts -->
-        <section class="concepts">
-            <h2>3. Important CSS Properties</h2>
-
-            <ul>
-                <li><strong>position: relative;</strong> -
-                    Positions an element relative to its normal position.</li>
-
-                <li><strong>position: absolute;</strong> -
-                    Positions an element relative to its nearest positioned ancestor.</li>
-
-                <li><strong>top:</strong> -
-                    Sets the distance from the top.</li>
-
-                <li><strong>right:</strong> -
-                    Sets the distance from the right.</li>
-
-                <li><strong>bottom:</strong> -
-                    Sets the distance from the bottom.</li>
-
-                <li><strong>left:</strong> -
-                    Sets the distance from the left.</li>
-            </ul>
-        </section>
-
-        <!-- Student Practice -->
-        <section class="activity">
-            <h2>4. Student Practice</h2>
-
-            <p>Change the HTML and CSS files and experiment.</p>
-
-            <ol>
-                <li>Change the badge position to the top-left.</li>
-                <li>Change right: 12px to left: 20px.</li>
-                <li>Change bottom: 12px to top: 20px.</li>
-                <li>Change absolute positioning to relative.</li>
-                <li>Observe how the badge position changes.</li>
-            </ol>
-        </section>
-
-        <!-- Think and Answer -->
-        <section class="quiz">
-            <h2>5. Think and Answer</h2>
-
-            <p>1. Which CSS property controls element positioning?</p>
-            <p>2. What is the difference between relative and absolute?</p>
-            <p>3. Why do we use position: relative on a parent?</p>
-            <p>4. What is the purpose of the bottom property?</p>
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <h3>Paadasalai</h3>
-            <p>Your Learning Partner</p>
-            <p>Learn Today, Lead Tomorrow!</p>
-        </footer>
-
-    </main>
-
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>

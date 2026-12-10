@@ -1,141 +1,120 @@
-
-/* PAADASAALAI STUDENT LEARNING PLATFORM
-   Class 11 Computer Science
-   Unit: Advanced CSS
-   Topic: Transitions and Animations
+/* PAADASALAI — MODULE 14: TRANSITIONS & ANIMATIONS
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
 */
 
-/* Global Styling */
-* {
-    box-sizing: border-box;
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #263238;
-    background: #f1f5f9;
-    line-height: 1.6;
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 
-/* Main Lesson Container */
-.lesson {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 28px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+.objectives,
+.concepts,
+.quiz {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
-/* Paadasalai Header */
-.header {
-    background: #14532d;
-    color: white;
-    padding: 22px;
-    border-radius: 10px;
-    margin-bottom: 24px;
+.objectives h3,
+.concepts h3,
+.quiz h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-.header h1 {
-    margin: 0;
-    font-size: 28px;
+.objectives ul,
+.concepts ul,
+.quiz ol {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-.header p {
-    color: #dcfce7;
+.objectives li,
+.concepts li,
+.quiz li {
+  margin: 0.4rem 0;
 }
 
-/* Lesson Information */
-.lesson-info {
-    padding: 18px;
-    background: #ecfdf5;
-    border-left: 5px solid #16a34a;
-    border-radius: 6px;
-    margin-bottom: 22px;
+/* 2. CSS Transition & Transform Demonstration */
+.motion-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px;
 }
 
-/* Learning Objectives */
-.objectives {
-    padding: 18px;
-    background: #f8fafc;
-    border-radius: 8px;
-    margin-bottom: 24px;
-}
-
-/* Lesson Content */
-.content {
-    margin-bottom: 24px;
-}
-
-/* Practical Demonstration */
-.demo {
-    padding: 22px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    margin-top: 20px;
-}
-
-/* CSS Transition */
 .motion {
-    display: inline-block;
-    padding: 30px;
-    color: white;
-    background: #356b8c;
-    border-radius: 8px;
-
-    transition:
-        transform .3s ease,
-        background .3s ease;
+  display: inline-block;
+  padding: 1.75rem 2.25rem;
+  color: #ffffff;
+  background: var(--accent);
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(20, 45, 50, 0.14);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
 }
 
-/* Hover Effect */
 .motion:hover {
-    transform: translateY(-8px) rotate(2deg);
-    background: #203d53;
+  transform: translateY(-8px) rotate(2deg);
+  background: #163d35;
 }
 
-/* Student Activity */
+/* 3. Student Practice Box */
 .activity {
-    padding: 20px;
-    background: #fff7ed;
-    border-left: 5px solid #f97316;
-    border-radius: 8px;
-    margin-top: 24px;
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
 }
 
-/* Learning Tip */
-.tip {
-    padding: 18px;
-    background: #eff6ff;
-    border-left: 5px solid #2563eb;
-    border-radius: 8px;
-    margin-top: 20px;
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
 }
 
-/* Paadasalai Footer */
-.footer {
-    margin-top: 28px;
-    padding: 16px;
-    text-align: center;
-    background: #14532d;
-    color: white;
-    border-radius: 8px;
+.activity p {
+  margin: 0 0 0.6rem;
 }
 
-/* Responsive Design */
-@media (max-width: 650px) {
-    body {
-        padding: 10px;
-    }
+.activity ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
 
-    .lesson {
-        padding: 16px;
-    }
+.activity li {
+  margin: 0.35rem 0;
+}
 
-    .header h1 {
-        font-size: 22px;
-    }
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
 }
