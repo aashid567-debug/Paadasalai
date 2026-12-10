@@ -1,24 +1,68 @@
-/* Flexbox
-   Change values and selectors to experiment with this topic. */
+/* Flexbox - Paadasalai
+   Experiment with flexible layouts and alignment. */
+
 body {
     margin: 0;
     padding: 24px;
     font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
+    color: #173b70;
+    background: linear-gradient(135deg, #eaf1ff, #f8faff);
     line-height: 1.6;
 }
+
 .lesson {
     max-width: 900px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 30px;
     background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(23, 59, 112, 0.12);
 }
 
-.flex-container { display: flex; gap: 15px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-.flex-container div { flex: 1 1 120px; padding: 25px; text-align: center; background: #dce8f1; }
+/* Flexbox Layout */
+.flex-container {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px;
+    background: #f4f7ff;
+    border-radius: 12px;
+}
 
+/* Flex Items */
+.flex-container div {
+    flex: 1 1 120px;
+    padding: 25px;
+    text-align: center;
+    background: #eaf1ff;
+    color: #173b70;
+    border: 1px solid #c8d9fa;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.flex-container div:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 16px;
+    }
+
+    .flex-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }

@@ -1,28 +1,103 @@
 /* CSS Selectors
    Change values and selectors to experiment with this topic. */
+
+/* Paadasalai - CSS Selectors and Styling
+   Modern Online Learning Platform */
+
 body {
     margin: 0;
     padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #26344a;
+    background: linear-gradient(135deg, #eaf1ff, #f8faff);
+    line-height: 1.7;
 }
+
+/* Main Container */
 .lesson {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 24px;
-    background: white;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(23, 59, 112, 0.10);
 }
 
-p { color: #333; }
-.note { background: #fff3bd; padding: 10px; }
-#important { color: darkgreen; font-weight: bold; }
-.panel p { border-left: 3px solid steelblue; padding-left: 10px; }
-a:hover { color: crimson; }
-a:focus-visible { outline: 3px solid orange; }
+/* Paragraph Styling */
+p {
+    color: #52647d;
+    font-size: 16px;
+}
 
+/* Highlighted Notes */
+.note {
+    background: #fff4d6;
+    color: #805b13;
+    padding: 15px;
+    border-left: 5px solid #f5b942;
+    border-radius: 8px;
+}
+
+/* Important Information */
+#important {
+    color: #176b50;
+    font-weight: bold;
+    background: #e6f7ef;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Panel Styling */
+.panel {
+    background: #f1f6ff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid #dce8fa;
+}
+
+.panel p {
+    border-left: 4px solid #3478db;
+    padding: 10px 15px;
+    background: #ffffff;
+    border-radius: 5px;
+}
+
+/* Links */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #e69a12;
+}
+
+a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
 }
+

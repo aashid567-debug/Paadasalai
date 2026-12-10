@@ -1,25 +1,175 @@
-/* Semantic HTML
-   Change values and selectors to experiment with this topic. */
-body {
+
+/* Paadasalai - Online Learning Platform
+   Stylish Website Design */
+
+/* General Styling */
+* {
     margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    padding: 30px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #26344a;
+    background: linear-gradient(135deg, #eaf1ff, #f8faff);
+    line-height: 1.8;
+}
+
+/* Main Container */
 .lesson {
-    max-width: 900px;
+    max-width: 1050px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 45px;
     background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(23, 59, 112, 0.12);
 }
 
-header, footer { padding: 20px; background: #e8edf2; }
-main { max-width: 850px; margin: auto; padding: 20px; }
-article { border-left: 4px solid #537c9e; padding-left: 15px; }
+/* Main Heading */
+h1 {
+    color: #173b70;
+    font-size: 45px;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
 
+/* Section Headings */
+h2 {
+    color: #173b70;
+    font-size: 27px;
+    margin: 30px 0 15px;
+}
+
+h3 {
+    color: #2563eb;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+/* Paragraphs */
+p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* Images */
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    margin: 25px 0;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+/* Links */
+a {
+    display: inline-block;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #173b70);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin: 8px 0;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    background: #f59e0b;
+    color: #173b70;
+    transform: translateY(-3px);
+}
+
+/* Course Cards */
+.course {
+    background: linear-gradient(135deg, #f0f5ff, #ffffff);
+    padding: 25px;
+    margin: 22px 0;
+    border-radius: 14px;
+    border: 1px solid #dce7fa;
+    box-shadow: 0 5px 15px rgba(23, 59, 112, 0.07);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.course:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(23, 59, 112, 0.14);
+}
+
+/* Horizontal Lines */
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, #2563eb, #dbeafe);
+    margin: 30px 0;
+}
+
+/* Footer */
+footer {
+    background: #173b70;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 35px;
+    border-radius: 12px;
+}
+
+footer p {
+    color: #e0eaff;
+    margin: 5px 0;
+}
+
+/* Text Selection */
+::selection {
+    background: #2563eb;
+    color: white;
+}
+
+/* Mobile Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .course {
+        padding: 18px;
+    }
+
+    img {
+        border-radius: 10px;
+    }
 }
+

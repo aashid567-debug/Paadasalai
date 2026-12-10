@@ -1,25 +1,57 @@
-/* Typography and Colors
-   Change values and selectors to experiment with this topic. */
+/* Typography and Colors - Paadasalai
+   Experiment with fonts, text colors and backgrounds. */
+
 body {
     margin: 0;
     padding: 24px;
     font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
+    color: #173b70;
+    background: linear-gradient(135deg, #eaf1ff, #f8faff);
     line-height: 1.6;
 }
+
 .lesson {
     max-width: 900px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 30px;
     background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(23, 59, 112, 0.12);
 }
 
-body { font-family: Arial, sans-serif; color: #222; }
-.reading { max-width: 65ch; font-size: 1.1rem; line-height: 1.8; }
-.sample { color: #17324d; background: #dceaf5; padding: 20px; }
+/* Typography */
+body {
+    font-family: Arial, sans-serif;
+    color: #173b70;
+}
 
+.reading {
+    max-width: 65ch;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #425574;
+}
+
+/* Highlighted Content */
+.sample {
+    color: #173b70;
+    background: #eaf1ff;
+    padding: 20px;
+    border-left: 5px solid #2563eb;
+    border-radius: 10px;
+}
+
+/* Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 16px;
+    }
+
+    .reading {
+        font-size: 1rem;
+    }
 }

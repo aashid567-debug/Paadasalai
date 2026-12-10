@@ -1,24 +1,89 @@
-/* Links and Images
-   Change values and selectors to experiment with this topic. */
+
+/* Paadasalai - Online Learning Platform
+   Styling for courses, links and images */
+
 body {
     margin: 0;
     padding: 24px;
     font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
+    color: #263238;
+    background: #f4f7fb;
     line-height: 1.6;
 }
+
+/* Main learning container */
 .lesson {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
     padding: 24px;
     background: white;
+    border-radius: 10px;
 }
 
-img { max-width: 100%; height: auto; }
-a:hover { color: crimson; }
+/* Website heading */
+h1, h2, h3 {
+    color: #12345a;
+}
 
+/* Course images */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Navigation links */
+a {
+    color: #1769aa;
+    text-decoration: none;
+}
+
+a:hover {
+    color: crimson;
+}
+
+/* Course section */
+.course {
+    margin: 20px 0;
+    padding: 18px;
+    background: #eef4fc;
+    border-radius: 8px;
+}
+
+/* Learning buttons */
+button {
+    padding: 10px 20px;
+    color: white;
+    background: #1769aa;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #12345a;
+}
+
+/* Footer */
+footer {
+    margin-top: 25px;
+    padding: 15px;
+    color: white;
+    background: #12345a;
+    text-align: center;
+}
+
+/* Responsive design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+    body {
+        padding: 10px;
+    }
+
+    .lesson {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
 }

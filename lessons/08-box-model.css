@@ -1,27 +1,39 @@
-/* CSS Box Model
-   Change values and selectors to experiment with this topic. */
+/* CSS Box Model - Paadasalai
+   Demonstrating content, padding, border and margin. */
+
 body {
     margin: 0;
     padding: 24px;
     font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
+    color: #173b70;
+    background: linear-gradient(135deg, #eaf1ff, #f8faff);
     line-height: 1.6;
 }
+
 .lesson {
     max-width: 900px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 30px;
     background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(23, 59, 112, 0.12);
 }
 
-* { box-sizing: border-box; }
+/* Includes padding and border in the total element size */
+* {
+    box-sizing: border-box;
+}
+
+/* Box Model Example */
 .box {
-  width: 260px;
-  padding: 25px;
-  border: 8px solid steelblue;
-  margin: 30px;
-  background: lightblue;
+    width: 260px;
+    padding: 25px;
+    border: 8px solid #2563eb;
+    margin: 30px;
+    background: #eaf1ff;
+    color: #173b70;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
 }
 
 @media (max-width: 650px) {
