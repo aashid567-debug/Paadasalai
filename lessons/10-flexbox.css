@@ -1,24 +1,129 @@
-/* Flexbox
-   Change values and selectors to experiment with this topic. */
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
-}
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
+/* PAADASALAI — MODULE 10: FLEXBOX LAYOUT
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
+
+/* 1. Lesson Meta & Shared Content Cards */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-.flex-container { display: flex; gap: 15px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-.flex-container div { flex: 1 1 120px; padding: 25px; text-align: center; background: #dce8f1; }
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
 
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.concepts ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.concepts li {
+  margin: 0.4rem 0;
+}
+
+/* 2. Flexbox Layout & Interactive Category Cards */
+.flex-container {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.flex-container div {
+  flex: 1 1 120px;
+  padding: 25px;
+  text-align: center;
+  background: var(--accent-soft);
+  color: #163d35;
+  border: 1px solid #b9e4d4;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flex-container div h3 {
+  margin: 0 0 0.4rem;
+  color: inherit;
+  font-size: 1.12rem;
+}
+
+.flex-container div p {
+  margin: 0;
+  color: inherit;
+  font-weight: 450;
+  font-size: 0.94rem;
+}
+
+.flex-container div:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(20, 45, 50, 0.16);
+}
+
+/* 3. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity p {
+  margin: 0;
+}
+
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 5. Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+  .flex-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
