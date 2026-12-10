@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Player — Paadasalai</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Multi-Course W3Schools Tutorial Layout */
+    .course-shell {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: calc(100vh - 110px);
+      background: var(--page);
+    }
+
+    /* Left Sidebar Syllabus */
+    .course-sidebar {
+      background: #e9f0ee;
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 0 2rem;
+    }
+
+    .sidebar-head {
+      padding: 0 1.15rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-head h2 {
+      margin: .35rem 0 .5rem;
+      font-size: 1.25rem;
+      color: var(--accent-deep);
+    }
+
+    .sidebar-progress-bar {
+      height: 8px;
+      background: #cfdcd8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: .45rem;
+    }
+
+    .sidebar-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 220ms ease;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      margin: .65rem 0 0;
+      padding: 0;
+    }
+
+    .sidebar-list button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .65rem 1.15rem;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .sidebar-list button:hover {
+      background: #d8e7e2;
+      color: var(--accent-deep);
+    }
+
+    .sidebar-list button.is-active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 750;
+    }
+
+    .sidebar-done-dot {
+      font-size: .82rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .sidebar-list button.is-active .sidebar-done-dot {
+      color: var(--gold);
+    }
+
+    /* Main Lesson Reader Area */
+    .course-main {
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      background: var(--paper);
+    }
+
+    .course-container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .lesson-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .course-container h1 {
+      margin: .2rem 0 .85rem;
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      color: var(--accent-deep);
+      line-height: 1.15;
+    }
+
+    .w3-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      margin: 1.25rem 0;
+    }
+
+    .lesson-lead {
+      font-size: 1.08rem;
+      color: #334155;
+      margin-bottom: 1.35rem;
+    }
+
+    .lesson-bullets {
+      margin: 1rem 0 1.5rem;
+      padding: 1.1rem 1.35rem 1.1rem 2.2rem;
+      background: #f7fbf9;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .lesson-bullets li {
+      margin: .45rem 0;
+    }
+
+    .lesson-quiz-box {
+      margin-top: 2rem;
+      padding: 1.4rem;
+      background: #11302a;
+      color: #ffffff;
+      border-radius: 12px;
+    }
+
+    .lesson-quiz-box h3 {
+      margin: 0 0 .4rem;
+      color: var(--gold);
+    }
+
+    .lesson-quiz-inner {
+      margin-top: .9rem;
+      padding: 1.1rem;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 9px;
+    }
+
+    .external-modules-banner {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--accent-soft);
+      border: 1px solid #b5dcd0;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (max-width: 840px) {
+      .course-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .course-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navbar & Course Switcher -->
+  <header class="w3-header">
+    <div class="w3-topbar">
+      <div class="wrap w3-topbar-inner">
+        <a href="index.html" class="w3-brand">
+          <span class="w3-brand-badge">P</span>
+          Paadasalai<span class="dot">.</span>
+        </a>
+
+        <nav class="w3-main-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#courses">All Courses</a>
+          <a href="index.html#try-it">Code Sandbox</a>
+          <a href="index.html#curriculum">16 HTML/CSS Modules</a>
+        </nav>
+
+        <div class="w3-cta-group">
+          <a href="index.html" class="w3-pill-btn w3-btn-light">← Course Catalog</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="w3-subnav" aria-label="Switch active course">
+      <div class="wrap w3-subnav-inner" id="course-switcher-bar">
+        <a href="course.html?track=python" data-track-link="python">PYTHON</a>
+        <a href="course.html?track=js" data-track-link="js">JAVASCRIPT</a>
+        <a href="course.html?track=html-css" data-track-link="html-css">HTML &amp; CSS</a>
+        <a href="course.html?track=sql" data-track-link="sql">SQL</a>
+        <a href="course.html?track=c-embedded" data-track-link="c-embedded">C &amp; EMBEDDED</a>
+        <a href="course.html?track=react" data-track-link="react">REACT</a>
+        <a href="course.html?track=data-science" data-track-link="data-science">DATA SCIENCE &amp; AI</a>
+        <a href="course.html?track=git" data-track-link="git">GIT &amp; GITHUB</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2-Column Course Reader -->
+  <div class="course-shell">
+    <aside class="course-sidebar" aria-label="Course syllabus">
+      <div class="sidebar-head">
+        <span class="tag" id="sidebar-category">PROGRAMMING</span>
+        <h2 id="sidebar-course-title">Python Tutorial</h2>
+        <small class="muted" id="sidebar-progress-text">0 of 5 completed</small>
+        <div class="sidebar-progress-bar">
+          <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+      </div>
+      <ul class="sidebar-list" id="sidebar-lesson-list"></ul>
+    </aside>
+
+    <main class="course-main">
+      <div class="course-container">
+        <div class="lesson-header-row">
+          <span class="tag" id="lesson-badge">LESSON 1 OF 5</span>
+          <button type="button" class="w3-pill-btn w3-btn-light" id="mark-complete-btn">Mark Lesson Complete ✓</button>
+        </div>
+
+        <h1 id="lesson-title">Lesson Title</h1>
+
+        <div class="w3-pager">
+          <button type="button" class="w3-pill-btn w3-btn-green" id="prev-lesson-btn">❮ Previous</button>
+          <button type="button" class="w3-pill-btn w3-btn-green" id="next-lesson-btn">Next ❯</button>
+        </div>
+
+        <p class="lesson-lead" id="lesson-intro"></p>
+
+        <ul class="lesson-bullets" id="lesson-points"></ul>
+
+        <div class="w3-example-card">
+          <h3 id="lesson-example-title">Code Example:</h3>
+          <pre class="w3-code-panel"><code id="lesson-code-block"></code></pre>
+          <div class="quiz-actions">
+            <button type="button" class="w3-pill-btn w3-btn-green" id="open-try-btn">Try it Yourself »</button>
+            <button type="button" class="w3-pill-btn w3-btn-light" id="copy-code-btn">Copy Code</button>
+          </div>
+        </div>
+
+        <div id="extra-link-slot"></div>
+
+        <!-- Lesson Exercise Check -->
+        <section class="lesson-quiz-box">
+          <h3>Test Yourself With This Lesson's Exercise</h3>
+          <p id="lesson-quiz-question">Complete the missing keyword below:</p>
+          <div class="lesson-quiz-inner">
+            <div class="w3-exercise-code" id="lesson-quiz-snippet"></div>
+            <button type="button" class="w3-pill-btn w3-btn-green" id="lesson-quiz-submit">Check Answer »</button>
+            <p class="quiz-feedback" id="lesson-quiz-feedback" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <div class="w3-pager" style="margin-top:2rem;">
+          <button type="button" class="w3-pill-btn w3-btn-green" id="prev-lesson-btn-bottom">❮ Previous</button>
+          <button type="button" class="w3-pill-btn w3-btn-green" id="next-lesson-btn-bottom">Next ❯</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Built-in Try-It Sandbox Modal -->
+  <div class="w3-modal-backdrop" id="sandbox-modal" role="dialog" aria-modal="true" aria-labelledby="sandbox-modal-title">
+    <div class="w3-modal" style="width:min(900px, 100%);">
+      <div class="w3-modal-head">
+        <div>
+          <span class="tag">PAADASALAI INTERACTIVE RUNNER</span>
+          <h3 id="sandbox-modal-title">Try It Yourself</h3>
+        </div>
+        <button type="button" class="w3-close-btn" id="close-sandbox-btn" aria-label="Close editor">✕</button>
+      </div>
+
+      <div class="w3-sandbox-grid" style="margin-top:1rem;">
+        <div class="w3-pane">
+          <div class="w3-pane-bar">
+            <span>Code Editor</span>
+            <button type="button" class="w3-pill-btn w3-btn-green" style="padding:.25rem .8rem;font-size:.8rem;" id="modal-run-btn">Run »</button>
+          </div>
+          <textarea id="modal-editor" aria-label="Code editor"></textarea>
+        </div>
+        <div class="w3-pane">
+          <div class="w3-pane-bar">
+            <span>Output</span>
+            <span>Live Result</span>
+          </div>
+          <iframe id="modal-preview" title="Code output"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" style="margin-top:0;">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Multi-Subject Developer Learning Platform · &copy; 2026 Paadasalai · <a href="index.html">Back to All Courses</a>
+    </div>
+  </footer>
+
+  <script>
+    const COURSES = {
+      python: {
+        category: "PROGRAMMING",
+        title: "Python Tutorial",
+        lessons: [
+          {
+            title: "Python Introduction & Syntax",
+            intro: "Python is a high-level, readable programming language widely used for web backends, data science, automation, and artificial intelligence. Unlike C or Java, Python uses indentation instead of curly braces to define code blocks.",
+            points: [
+              "Uses clean, English-like syntax with minimal boilerplate.",
+              "Indentation (4 spaces) defines loops, functions, and conditional blocks.",
+              "Built-in print() function outputs text and calculated values immediately."
+            ],
+            exampleTitle: "Hello World & Formatted Output:",
+            code: `# Welcome to Paadasalai Python Track\nstudent_name = "Aashid"\ncourse = "Python Programming"\n\nprint("Hello, " + student_name + "!")\nprint(f"Welcome to {course} on Paadasalai.")`,
+            sandboxHtml: `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:20px;"><h3>Python Output Simulation</h3><pre style="background:#f1f5f4;padding:12px;border-radius:8px;">Hello, Aashid!\nWelcome to Python Programming on Paadasalai.</pre><p>Tip: Edit variables in the editor and click Run to test HTML/JS previews.</p></body></html>`,
+            quizPrompt: "Fill in the Python function used to display text on the screen:",
+            quizBefore: "",
+            quizAfter: '("Hello, Paadasalai!")',
+            quizAnswer: "print",
+            quizHint: "Use the 5-letter built-in function print()."
+          },
+          {
+            title: "Python Variables & Data Types",
+            intro: "Variables store data values in memory. Python determines the data type automatically when you assign a value using the = operator.",
+            points: [
+              "str (String): Text enclosed in single or double quotes, e.g. 'Paadasalai'.",
+              "int & float: Whole numbers (42) and decimal numbers (3.14).",
+              "bool (Boolean): Logical values True or False."
+            ],
+            exampleTitle: "Working with Variables & Types:",
+            code: `modules = 16              # int\nrating = 4.9              # float\nplatform = "Paadasalai"   # str\nis_free = True            # bool\n\nprint(type(modules), type(rating), type(platform))`,
+            quizPrompt: "What keyword/value represents a true boolean in Python (case-sensitive)?",
+            quizBefore: "is_active = ",
+            quizAfter: "",
+            quizAnswer: "True",
+            quizHint: "Python booleans start with a capital letter: True or False."
+          },
+          {
+            title: "Conditionals & Loops (if, for, while)",
+            intro: "Control flow statements let your Python programs make decisions and repeat tasks efficiently across collections.",
+            points: [
+              "if / elif / else evaluates conditions top-to-bottom.",
+              "for loops iterate cleanly over lists, strings, or range(n) sequences.",
+              "while loops continue executing as long as a condition remains True."
+            ],
+            exampleTitle: "Grading Marks with a Loop:",
+            code: `marks = [85, 92, 68, 95]\n\nfor score in marks:\n    if score >= 90:\n        print(score, "-> Grade A+")\n    elif score >= 80:\n        print(score, "-> Grade A")\n    else:\n        print(score, "-> Grade B")`,
+            quizPrompt: "Fill in the keyword used to check an alternative condition after 'if':",
+            quizBefore: "if score >= 90:\n    grade = 'A+'\n",
+            quizAfter: " score >= 80:\n    grade = 'A'",
+            quizAnswer: "elif",
+            quizHint: "Python shortens 'else if' to a 4-letter keyword: elif."
+          },
+          {
+            title: "Lists & Dictionaries",
+            intro: "Python provides powerful built-in data structures. Lists store ordered sequences, while dictionaries store fast key-value pairs.",
+            points: [
+              "Lists use square brackets [ ] and support .append(), indexing, and slicing.",
+              "Dictionaries use curly braces { } to map unique keys to values.",
+              "List comprehensions offer a concise way to transform lists in one line."
+            ],
+            exampleTitle: "Student Record Dictionary & List:",
+            code: `courses = ["HTML", "CSS", "Python"]\ncourses.append("SQL")\n\nstudent = {\n    "name": "Meena",\n    "completed": 4,\n    "track": "Full Stack"\n}\nprint(student["name"], "is learning", courses)`,
+            quizPrompt: "Fill in the list method used to add an item to the end of a Python list:",
+            quizBefore: 'skills = ["HTML", "CSS"]\nskills.',
+            quizAfter: '("Python")',
+            quizAnswer: "append",
+            quizHint: "Use .append() to add one element to the end of a list."
+          },
+          {
+            title: "Python Functions",
+            intro: "Functions organize reusable logic into named blocks that accept parameters and return computed results.",
+            points: [
+              "Defined using the def keyword followed by the function name and parentheses.",
+              "Use return to send a computed result back to the caller.",
+              "Default parameter values make arguments optional."
+            ],
+            exampleTitle: "Calculating Course Progress Percentage:",
+            code: `def calc_progress(completed, total=16):\n    percent = (completed / total) * 100\n    return round(percent, 1)\n\nprint("Progress:", calc_progress(12), "%")`,
+            quizPrompt: "Fill in the keyword used to define a function in Python:",
+            quizBefore: "",
+            quizAfter: " welcome(user):\n    return f'Hi {user}'",
+            quizAnswer: "def",
+            quizHint: "Functions begin with the 3-letter keyword def."
+          }
+        ]
+      },
+
+      js: {
+        category: "PROGRAMMING",
+        title: "JavaScript Tutorial",
+        lessons: [
+          {
+            title: "JavaScript Introduction & Variables",
+            intro: "JavaScript is the programming language of the web. It runs directly in every web browser to update HTML content, respond to clicks, validate forms, and fetch live data.",
+            points: [
+              "Use const for values that should not be reassigned.",
+              "Use let for variables whose values will change.",
+              "Template literals (`Hello ${name}`) embed expressions cleanly inside strings."
+            ],
+            exampleTitle: "Declaring Constants & Variables:",
+            code: `const platform = "Paadasalai";\nlet completedLessons = 5;\ncompletedLessons += 1;\n\nconsole.log(\`\${platform}: \${completedLessons} lessons done!\`);`,
+            sandboxHtml: `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:20px;"><h2 id="msg">Click below to run JS</h2><button onclick="document.getElementById('msg').textContent='Paadasalai JavaScript Active!'" style="padding:10px 16px;background:#176b55;color:#fff;border:none;border-radius:6px;cursor:pointer;">Run Script</button></body></html>`,
+            quizPrompt: "Fill in the keyword used to declare a constant variable in modern JavaScript:",
+            quizBefore: "",
+            quizAfter: ' siteName = "Paadasalai";',
+            quizAnswer: "const",
+            quizHint: "Use const when a variable identifier won't be reassigned."
+          },
+          {
+            title: "Functions & Arrow Syntax",
+            intro: "JavaScript functions can be written as traditional declarations or concise ES6 arrow functions (=>).",
+            points: [
+              "Arrow functions provide shorter syntax for callbacks and array operations.",
+              "Implicit return lets single-expression arrow functions omit the return keyword.",
+              "Parameters can have default fallback values."
+            ],
+            exampleTitle: "Arrow Function Example:",
+            code: `const calculateScore = (correct, total) => {\n  return Math.round((correct / total) * 100);\n};\n\nconsole.log("Quiz Score:", calculateScore(4, 5) + "%");`,
+            quizPrompt: "Complete the arrow function operator between parameters and body:",
+            quizBefore: "const double = (n) ",
+            quizAfter: " n * 2;",
+            quizAnswer: "=>",
+            quizHint: "An equals sign followed by a greater-than sign (=>)."
+          },
+          {
+            title: "Arrays & Higher-Order Methods",
+            intro: "JavaScript arrays come with built-in methods like .map(), .filter(), and .forEach() for transforming data without manual index loops.",
+            points: [
+              ".filter() returns a new array containing only items that pass a test.",
+              ".map() transforms every element in an array into a new array.",
+              ".find() returns the first element matching a condition."
+            ],
+            exampleTitle: "Filtering Courses with .filter():",
+            code: `const tracks = [\n  { name: "HTML", level: "Beginner" },\n  { name: "React", level: "Intermediate" },\n  { name: "Python", level: "Beginner" }\n];\n\nconst beginnerTracks = tracks.filter(t => t.level === "Beginner");\nconsole.log(beginnerTracks);`,
+            quizPrompt: "Fill in the array method that creates a new array with items passing a condition:",
+            quizBefore: "const passed = scores.",
+            quizAfter: "(s => s >= 50);",
+            quizAnswer: "filter",
+            quizHint: "Use .filter() to keep only matching elements."
+          },
+          {
+            title: "DOM Manipulation & Events",
+            intro: "The Document Object Model (DOM) represents your webpage as JavaScript objects so you can dynamically update text, classes, and styles on user interaction.",
+            points: [
+              "document.querySelector() selects the first matching CSS selector.",
+              "element.addEventListener('click', fn) attaches interactive handlers.",
+              "classList.toggle() adds or removes CSS classes cleanly."
+            ],
+            exampleTitle: "Interactive Button Event Listener:",
+            code: `const btn = document.querySelector("#enroll-btn");\nconst status = document.querySelector("#status");\n\nbtn.addEventListener("click", () => {\n  status.textContent = "Enrolled in Course!";\n  btn.classList.add("enrolled");\n});`,
+            sandboxHtml: `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:20px;"><button id="enroll-btn" style="padding:10px 18px;background:#176b55;color:#fff;border:none;border-radius:8px;cursor:pointer;">Enroll Now</button><p id="status" style="font-weight:bold;color:#176b55;"></p><script>document.querySelector("#enroll-btn").addEventListener("click",()=>{document.querySelector("#status").textContent="Enrolled in Course!";});<\/script></body></html>`,
+            quizPrompt: "Fill in the method used to attach a click handler to a DOM element:",
+            quizBefore: 'btn.',
+            quizAfter: '("click", handleClick);',
+            quizAnswer: "addEventListener",
+            quizHint: "Standard DOM method: addEventListener."
+          },
+          {
+            title: "Fetch API & Async/Await",
+            intro: "Modern JavaScript uses async/await with the Fetch API to load JSON data from servers without freezing the user interface.",
+            points: [
+              "async functions always return a Promise.",
+              "await pauses execution inside the async function until the Promise resolves.",
+              "Wrap fetch calls in try / catch blocks to handle network errors gracefully."
+            ],
+            exampleTitle: "Fetching JSON Data:",
+            code: `async function loadCourses() {\n  try {\n    const response = await fetch("/api/courses.json");\n    const data = await response.json();\n    console.log("Loaded courses:", data.length);\n  } catch (err) {\n    console.error("Failed to fetch:", err);\n  }\n}`,
+            quizPrompt: "Fill in the keyword placed before a Promise to wait for its result:",
+            quizBefore: "const res = ",
+            quizAfter: ' fetch("/api/courses");',
+            quizAnswer: "await",
+            quizHint: "Used inside an async function: await."
+          }
+        ]
+      },
+
+      "html-css": {
+        category: "CORE WEB",
+        title: "HTML & CSS Complete Track",
+        extraBanner: {
+          text: "All 16 standalone HTML & CSS modules are also available as full dedicated pages in lessons/.",
+          href: "index.html#curriculum",
+          label: "Browse All 16 Lesson Pages →"
+        },
+        lessons: [
+          {
+            title: "HTML5 Document Structure",
+            intro: "Every webpage starts with a standard HTML5 boilerplate that tells the browser how to parse text, viewport dimensions, and semantic content.",
+            points: [
+              "<!DOCTYPE html> activates standards-compliant HTML5 rendering.",
+              "<head> holds metadata, page <title>, and linked CSS stylesheets.",
+              "<body> contains all visible headings, paragraphs, links, and media."
+            ],
+            exampleTitle: "Standard HTML5 Boilerplate:",
+            code: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Paadasalai Page</title>\n</head>\n<body>\n  <h1>Welcome to Paadasalai</h1>\n  <p>Structured with semantic HTML5.</p>\n</body>\n</html>`,
+            quizPrompt: "Fill in the tag that contains all visible webpage content:",
+            quizBefore: "<html>\n  <head><title>Demo</title></head>\n  <",
+            quizAfter: "><h1>Hello</h1></body>\n</html>",
+            quizAnswer: "body",
+            quizHint: "Visible elements go inside the <body> tag."
+          },
+          {
+            title: "Links, Images, Lists & Tables",
+            intro: "HTML connects webpages together using anchor links, embeds responsive images, and organizes structured records in lists and tables.",
+            points: [
+              "<a href='...'> creates hyperlinks; add target='_blank' rel='noopener' for external tabs.",
+              "<img src='...' alt='...'> requires descriptive alt text for accessibility.",
+              "<table> uses <thead>, <tbody>, <tr>, <th>, and <td> for tabular data."
+            ],
+            exampleTitle: "Navigation Link & Accessible Image:",
+            code: `<nav>\n  <a href="lessons/03-links-images.html">Open Full Lesson 03</a>\n</nav>\n<img src="https://placehold.co/600x200?text=Paadasalai" alt="Paadasalai banner">`,
+            quizPrompt: "Fill in the attribute that provides fallback description text for an <img>:",
+            quizBefore: '<img src="logo.png" ',
+            quizAfter: '="Paadasalai Logo">',
+            quizAnswer: "alt",
+            quizHint: "Short for 'alternative text': alt."
+          },
+          {
+            title: "CSS Box Model & Selectors",
+            intro: "Every HTML element is rendered as a rectangular box consisting of content, padding, border, and margin.",
+            points: [
+              "box-sizing: border-box ensures padding and borders stay inside declared widths.",
+              "Class selectors (.card) are reusable across multiple elements.",
+              "CSS variables (--accent) keep color palettes consistent across pages."
+            ],
+            exampleTitle: "Styled Card Using Box Model:",
+            code: `.course-card {\n  box-sizing: border-box;\n  padding: 20px;\n  border: 2px solid #176b55;\n  margin-bottom: 16px;\n  border-radius: 10px;\n}`,
+            quizPrompt: "Fill in the CSS property that creates space INSIDE an element's border:",
+            quizBefore: ".box {\n  ",
+            quizAfter: ": 16px;\n  border: 1px solid #ccc;\n}",
+            quizAnswer: "padding",
+            quizHint: "Margin is outside the border; padding is inside."
+          },
+          {
+            title: "Flexbox & CSS Grid Layouts",
+            intro: "Modern CSS uses Flexbox for one-dimensional rows/columns and CSS Grid for two-dimensional multi-column page layouts.",
+            points: [
+              "display: flex with justify-content and gap aligns navigation bars and card rows.",
+              "display: grid with repeat(auto-fit, minmax(240px, 1fr)) builds responsive grids without media queries."
+            ],
+            exampleTitle: "Responsive 3-Column CSS Grid:",
+            code: `.grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 1rem;\n}`,
+            quizPrompt: "Fill in the CSS display value used to create a two-dimensional grid layout:",
+            quizBefore: ".container {\n  display: ",
+            quizAfter: ";\n  gap: 16px;\n}",
+            quizAnswer: "grid",
+            quizHint: "Use display: grid."
+          }
+        ]
+      },
+
+      sql: {
+        category: "DATABASES",
+        title: "SQL Tutorial",
+        lessons: [
+          {
+            title: "SQL SELECT & WHERE Filtering",
+            intro: "SQL (Structured Query Language) is the standard language for querying and managing relational databases.",
+            points: [
+              "SELECT chooses which columns to return from a table.",
+              "FROM specifies the target database table.",
+              "WHERE filters rows matching specific conditions."
+            ],
+            exampleTitle: "Querying High-Scoring Students:",
+            code: `SELECT student_name, subject, mark\nFROM exam_results\nWHERE mark >= 85\nORDER BY mark DESC;`,
+            quizPrompt: "Fill in the SQL clause used to filter rows based on a condition:",
+            quizBefore: "SELECT * FROM courses ",
+            quizAfter: " level = 'Beginner';",
+            quizAnswer: "WHERE",
+            quizHint: "Use the 5-letter SQL keyword WHERE."
+          },
+          {
+            title: "Aggregate Functions & GROUP BY",
+            intro: "SQL aggregate functions summarize thousands of rows into averages, totals, and counts in milliseconds.",
+            points: [
+              "COUNT(*), AVG(), SUM(), MIN(), and MAX() compute summary metrics.",
+              "GROUP BY groups rows sharing the same category before aggregating."
+            ],
+            exampleTitle: "Average Score per Subject:",
+            code: `SELECT subject, COUNT(*) AS students, AVG(mark) AS avg_mark\nFROM exam_results\nGROUP BY subject;`,
+            quizPrompt: "Fill in the SQL function that calculates the average value of a numeric column:",
+            quizBefore: "SELECT ",
+            quizAfter: "(mark) FROM exam_results;",
+            quizAnswer: "AVG",
+            quizHint: "3-letter abbreviation for average: AVG."
+          },
+          {
+            title: "SQL INNER JOIN & Relationships",
+            intro: "Relational databases split data across normalized tables and reconnect them using primary and foreign keys with JOIN.",
+            points: [
+              "INNER JOIN returns rows where matching keys exist in both tables.",
+              "LEFT JOIN keeps all rows from the left table even if no match exists on the right."
+            ],
+            exampleTitle: "Joining Students with Enrollments:",
+            code: `SELECT students.name, courses.title\nFROM enrollments\nINNER JOIN students ON enrollments.student_id = students.id\nINNER JOIN courses ON enrollments.course_id = courses.id;`,
+            quizPrompt: "Fill in the SQL keyword used to combine rows from two related tables:",
+            quizBefore: "SELECT * FROM orders INNER ",
+            quizAfter: " users ON orders.user_id = users.id;",
+            quizAnswer: "JOIN",
+            quizHint: "Use INNER JOIN."
+          },
+          {
+            title: "CREATE TABLE & INSERT INTO",
+            intro: "Define structured database schemas with primary keys and insert new records safely.",
+            points: [
+              "PRIMARY KEY uniquely identifies every row in a table.",
+              "NOT NULL enforces required fields at the database level."
+            ],
+            exampleTitle: "Creating a Courses Table:",
+            code: `CREATE TABLE courses (\n  id INT PRIMARY KEY,\n  title VARCHAR(100) NOT NULL,\n  modules INT DEFAULT 5\n);\n\nINSERT INTO courses (id, title, modules)\nVALUES (1, 'Python Programming', 5);`,
+            quizPrompt: "Fill in the SQL command used to add a new row into a table:",
+            quizBefore: "",
+            quizAfter: " INTO courses (id, title) VALUES (2, 'SQL');",
+            quizAnswer: "INSERT",
+            quizHint: "Use INSERT INTO."
+          }
+        ]
+      },
+
+      "c-embedded": {
+        category: "SYSTEMS & HARDWARE",
+        title: "C & Embedded Systems",
+        lessons: [
+          {
+            title: "C Program Structure & Data Types",
+            intro: "C gives direct, predictable control over hardware memory and CPU execution, making it the standard language for operating systems and microcontrollers.",
+            points: [
+              "Every C program starts execution inside int main(void).",
+              "Explicit types (int, float, char, unsigned char) control exact byte widths.",
+              "#include <stdio.h> imports standard input/output declarations."
+            ],
+            exampleTitle: "Basic C Program:",
+            code: `#include <stdio.h>\n\nint main(void) {\n    int voltage_mv = 3300;\n    printf("Supply Voltage: %d mV\\n", voltage_mv);\n    return 0;\n}`,
+            quizPrompt: "Fill in the standard C format specifier for printing a signed decimal integer:",
+            quizBefore: 'printf("Count: ',
+            quizAfter: '\\n", count);',
+            quizAnswer: "%d",
+            quizHint: "Starts with % followed by d (for decimal integer)."
+          },
+          {
+            title: "Pointers & Memory Addresses",
+            intro: "Pointers store the memory address of another variable, enabling efficient array traversal and hardware register access.",
+            points: [
+              "& (address-of operator) retrieves a variable's RAM address.",
+              "* (dereference operator) reads or writes the value stored at a pointer address."
+            ],
+            exampleTitle: "Pointer Declaration & Dereferencing:",
+            code: `int sensor = 1024;\nint *ptr = &sensor;\n\n*ptr = 2048;  // Updates sensor directly via pointer\nprintf("Updated sensor: %d\\n", sensor);`,
+            quizPrompt: "Fill in the operator used to get the memory address of a variable in C:",
+            quizBefore: "int x = 10;\nint *p = ",
+            quizAfter: "x;",
+            quizAnswer: "&",
+            quizHint: "The ampersand (&) gets a variable's memory address."
+          },
+          {
+            title: "Bitwise Operations & Register Masks",
+            intro: "Embedded firmware configures GPIO pins, timers, and ADC peripherals by setting and clearing individual bits inside hardware registers.",
+            points: [
+              "Bitwise OR (|=) sets specific bits to 1 without altering other bits.",
+              "Bitwise AND with NOT (&= ~) clears specific bits to 0.",
+              "Left shift (1 << n) creates a bitmask for bit position n."
+            ],
+            exampleTitle: "Setting & Toggling Microcontroller Pins:",
+            code: `unsigned char PORT1 = 0x00;\n\nPORT1 |= (1 << 3);   // Set Pin 3 HIGH\nPORT1 ^= (1 << 3);   // Toggle Pin 3\nPORT1 &= ~(1 << 3);  // Clear Pin 3 LOW`,
+            quizPrompt: "Fill in the bitwise operator used to SET a specific bit without changing others:",
+            quizBefore: "PORT1 ",
+            quizAfter: " (1 << 2);",
+            quizAnswer: "|=",
+            quizHint: "Bitwise OR assignment: |=."
+          },
+          {
+            title: "Embedded Polling & Interrupts",
+            intro: "Microcontrollers monitor external events either by checking status flags in a loop (polling) or reacting automatically via Interrupt Service Routines (ISRs).",
+            points: [
+              "volatile tells the compiler a variable can change unexpectedly in hardware.",
+              "Keep ISRs short and fast so main loop timing stays deterministic."
+            ],
+            exampleTitle: "Volatile Flag Pattern:",
+            code: `volatile unsigned char timer_tick = 0;\n\nvoid Timer0_ISR(void) {\n    timer_tick = 1;\n}`,
+            quizPrompt: "Fill in the C qualifier required for variables shared with hardware interrupts:",
+            quizBefore: "",
+            quizAfter: " unsigned char rx_ready = 0;",
+            quizAnswer: "volatile",
+            quizHint: "Prevents the compiler from caching the variable in a CPU register: volatile."
+          }
+        ]
+      },
+
+      react: {
+        category: "FRONTEND",
+        title: "React Tutorial",
+        lessons: [
+          {
+            title: "React Components & JSX",
+            intro: "React lets you build user interfaces out of small, reusable JavaScript functions called components that return JSX markup.",
+            points: [
+              "Component names must start with an uppercase letter (e.g., CourseCard).",
+              "JSX lets you write HTML-like tags directly inside JavaScript.",
+              "Use className instead of class for CSS classes in JSX."
+            ],
+            exampleTitle: "Reusable CourseCard Component:",
+            code: `function CourseCard({ title, level }) {\n  return (\n    <div className="course-card">\n      <h3>{title}</h3>\n      <span>{level}</span>\n    </div>\n  );\n}`,
+            quizPrompt: "Fill in the JSX attribute used instead of HTML's 'class' attribute:",
+            quizBefore: '<div ',
+            quizAfter: '="card">Hello React</div>',
+            quizAnswer: "className",
+            quizHint: "CamelCase version used in JSX: className."
+          },
+          {
+            title: "Props & Rendering Lists",
+            intro: "Props pass read-only data from parent components down to child components, while .map() renders dynamic lists.",
+            points: [
+              "Always provide a unique key prop when rendering arrays of elements.",
+              "Destructure props in function parameters for cleaner code."
+            ],
+            exampleTitle: "Rendering a List of Modules:",
+            code: `function ModuleList({ items }) {\n  return (\n    <ul>\n      {items.map(item => (\n        <li key={item.id}>{item.title}</li>\n      ))}\n    </ul>\n  );\n}`,
+            quizPrompt: "Fill in the special prop React requires on elements rendered inside .map():",
+            quizBefore: '<li ',
+            quizAfter: '={item.id}>{item.name}</li>',
+            quizAnswer: "key",
+            quizHint: "3-letter prop name: key."
+          },
+          {
+            title: "Interactive State with useState",
+            intro: "The useState hook lets functional components remember values across renders and automatically re-render the UI when state changes.",
+            points: [
+              "const [count, setCount] = useState(0) returns current state and an updater function.",
+              "Never mutate state variables directly; always call the setter function."
+            ],
+            exampleTitle: "Lesson Progress Counter:",
+            code: `import { useState } from "react";\n\nfunction ProgressButton() {\n  const [done, setDone] = useState(0);\n  return (\n    <button onClick={() => setDone(done + 1)}>\n      Completed: {done}\n    </button>\n  );\n}`,
+            quizPrompt: "Fill in the React hook used to add local state to a functional component:",
+            quizBefore: "const [count, setCount] = ",
+            quizAfter: "(0);",
+            quizAnswer: "useState",
+            quizHint: "Starts with 'use': useState."
+          },
+          {
+            title: "Side Effects with useEffect",
+            intro: "The useEffect hook synchronizes components with external systems such as browser localStorage or REST APIs.",
+            points: [
+              "Pass an empty dependency array [] to run an effect once on mount.",
+              "Include state variables in the dependency array to re-run when they change."
+            ],
+            exampleTitle: "Saving Progress to localStorage:",
+            code: `import { useEffect } from "react";\n\nuseEffect(() => {\n  localStorage.setItem("paadasalai_track", "react");\n}, []);`,
+            quizPrompt: "Fill in the React hook used to run side effects after render:",
+            quizBefore: "",
+            quizAfter: "(() => { document.title = 'Paadasalai'; }, []);",
+            quizAnswer: "useEffect",
+            quizHint: "Starts with 'use': useEffect."
+          }
+        ]
+      },
+
+      "data-science": {
+        category: "DATA SCIENCE & AI",
+        title: "Data Science & AI",
+        lessons: [
+          {
+            title: "NumPy Arrays & Vectorized Math",
+            intro: "NumPy is the foundational Python library for numerical computing, enabling fast vectorized operations on multi-dimensional arrays.",
+            points: [
+              "ndarray executes element-wise math up to 50x faster than Python loops.",
+              "Built-in methods compute mean, standard deviation, and matrix products."
+            ],
+            exampleTitle: "Vectorized Array Computation:",
+            code: `import numpy as np\n\nscores = np.array([78, 85, 91, 96])\ncurved = scores + 4\nprint("Mean Score:", np.mean(curved))`,
+            quizPrompt: "Fill in the standard import alias used for NumPy:",
+            quizBefore: "import numpy as ",
+            quizAfter: "",
+            quizAnswer: "np",
+            quizHint: "2-letter community convention: np."
+          },
+          {
+            title: "Pandas DataFrames & Analysis",
+            intro: "Pandas organizes tabular CSV and Excel datasets into labeled DataFrames for filtering, cleaning, and grouping.",
+            points: [
+              "pd.read_csv() loads structured datasets into memory.",
+              "df.groupby() aggregates metrics across categories."
+            ],
+            exampleTitle: "Analyzing Student Data with Pandas:",
+            code: `import pandas as pd\n\ndf = pd.DataFrame({\n    "track": ["Web", "Web", "AI"],\n    "score": [88, 94, 91]\n})\nprint(df.groupby("track")["score"].mean())`,
+            quizPrompt: "Fill in the standard import alias used for Pandas:",
+            quizBefore: "import pandas as ",
+            quizAfter: "",
+            quizAnswer: "pd",
+            quizHint: "2-letter community convention: pd."
+          },
+          {
+            title: "Data Visualization with Matplotlib",
+            intro: "Visualizing distributions and trends helps uncover insights and communicate model performance clearly.",
+            points: [
+              "plt.plot() draws line trends; plt.bar() compares discrete categories.",
+              "Always label axes and add a descriptive title."
+            ],
+            exampleTitle: "Plotting Course Completion Growth:",
+            code: `import matplotlib.pyplot as plt\n\nweeks = [1, 2, 3, 4]\nmodules = [3, 7, 12, 16]\nplt.plot(weeks, modules, marker="o")\nplt.title("Paadasalai Weekly Progress")\nplt.show()`,
+            quizPrompt: "Fill in the Matplotlib function used to display the rendered chart:",
+            quizBefore: "plt.plot(x, y)\nplt.",
+            quizAfter: "()",
+            quizAnswer: "show",
+            quizHint: "4-letter function: show()."
+          },
+          {
+            title: "Supervised Machine Learning Workflow",
+            intro: "Machine learning models learn patterns from historical labeled features (X) to predict target outcomes (y) on unseen data.",
+            points: [
+              "Split datasets into training and testing subsets using train_test_split.",
+              "Fit the model with .fit(X_train, y_train) and evaluate with .predict(X_test)."
+            ],
+            exampleTitle: "Scikit-Learn Classification Pipeline:",
+            code: `from sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)`,
+            quizPrompt: "Fill in the Scikit-Learn method used to train a model on data:",
+            quizBefore: "model.",
+            quizAfter: "(X_train, y_train)",
+            quizAnswer: "fit",
+            quizHint: "3-letter method name: fit."
+          }
+        ]
+      },
+
+      git: {
+        category: "DEV TOOLS",
+        title: "Git & GitHub Workflow",
+        lessons: [
+          {
+            title: "Repositories, Staging & Commits",
+            intro: "Git tracks every change in your project history so teams can collaborate safely and revert mistakes anytime.",
+            points: [
+              "git status shows modified and untracked files.",
+              "git add stages changes; git commit records a permanent snapshot."
+            ],
+            exampleTitle: "Saving Your Changes:",
+            code: `git status\ngit add index.html course.html\ngit commit -m "Add multi-course player page"`,
+            quizPrompt: "Fill in the Git command used to record staged changes into history:",
+            quizBefore: "git ",
+            quizAfter: ' -m "Update homepage"',
+            quizAnswer: "commit",
+            quizHint: "6-letter command: commit."
+          },
+          {
+            title: "Feature Branches & Switching",
+            intro: "Branches isolate new features or teammate contributions so the main production branch stays stable.",
+            points: [
+              "git checkout -b branch-name creates and switches to a new branch.",
+              "Keep each pull request focused on a single feature or module."
+            ],
+            exampleTitle: "Creating a Feature Branch:",
+            code: `git checkout -b feature/python-track\ngit push -u origin feature/python-track`,
+            quizPrompt: "Fill in the Git flag used with 'git checkout' to create a new branch:",
+            quizBefore: "git checkout ",
+            quizAfter: " feature/navbar",
+            quizAnswer: "-b",
+            quizHint: "Dash followed by b (for branch): -b."
+          },
+          {
+            title: "Pull Requests & Code Reviews",
+            intro: "Pull Requests (PRs) let teammates inspect diffs, discuss improvements, and merge verified code into main.",
+            points: [
+              "Compare base branch (main) against your compare branch (feature).",
+              "Review file changes before clicking Merge pull request."
+            ],
+            exampleTitle: "Syncing Local Main After PR Merge:",
+            code: `git checkout main\ngit pull origin main`,
+            quizPrompt: "Fill in the Git command used to download and merge remote changes:",
+            quizBefore: "git ",
+            quizAfter: " origin main",
+            quizAnswer: "pull",
+            quizHint: "Opposite of push: pull."
+          },
+          {
+            title: "Resolving Merge Conflicts",
+            intro: "Merge conflicts happen when two branches edit the same lines of a file. Git marks both versions so you can choose the clean final code.",
+            points: [
+              "Remove <<<<<<<, =======, and >>>>>>> markers completely.",
+              "Keep the intended unified code, mark resolved, and commit the merge."
+            ],
+            exampleTitle: "Clean Resolved File:",
+            code: `/* Keep unified forest-green styles */\n:root {\n  --accent: #176b55;\n}`,
+            quizPrompt: "What must you always delete before finishing a merge conflict resolution?",
+            quizBefore: "Remove all conflict ",
+            quizAfter: " (<<<<<<<, =======, >>>>>>>)",
+            quizAnswer: "markers",
+            quizHint: "7-letter word: markers."
+          }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const trackKey = COURSES[params
