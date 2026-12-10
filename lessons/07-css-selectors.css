@@ -1,28 +1,162 @@
-/* CSS Selectors
-   Change values and selectors to experiment with this topic. */
-body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, sans-serif;
-    color: #222;
-    background: #f4f5f6;
-    line-height: 1.6;
-}
-.lesson {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
-    background: white;
+/* PAADASALAI — MODULE 07: CSS SELECTORS
+   Inherits global variables, .hero, .wrap, .lesson, .tag, .demo, .lesson-nav, and .footer from ../style.css
+*/
+
+/* 1. Lesson Meta & Selector Reference Card */
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.15rem;
 }
 
-p { color: #333; }
-.note { background: #fff3bd; padding: 10px; }
-#important { color: darkgreen; font-weight: bold; }
-.panel p { border-left: 3px solid steelblue; padding-left: 10px; }
-a:hover { color: crimson; }
-a:focus-visible { outline: 3px solid orange; }
+.meta-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #edf1f3;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
 
+.concepts {
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  background: #fbfcfc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.concepts h3 {
+  margin: 0 0 0.55rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.concepts ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.concepts li {
+  margin: 0.4rem 0;
+}
+
+/* 2. CSS Selector Demonstration Elements */
+.demo-heading {
+  margin: 0 0 0.65rem;
+  color: #163d35;
+  font-size: 1.45rem;
+}
+
+/* Element Selector Demo */
+.demo > p:first-of-type {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Class Selector (.note) */
+.note {
+  margin: 0.9rem 0;
+  padding: 0.95rem 1.15rem;
+  background: #fff8e6;
+  color: #7a5210;
+  border-left: 4px solid #e6a72d;
+  border-radius: 0 8px 8px 0;
+}
+
+/* ID Selector (#important) */
+#important {
+  margin: 0.9rem 0;
+  padding: 0.95rem 1.15rem;
+  background: var(--accent-soft);
+  color: #163d35;
+  font-weight: 700;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Descendant Selector (.panel & .panel p) */
+.panel {
+  margin: 1.1rem 0;
+  padding: 1.2rem 1.35rem;
+  background: #f6faf8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.panel h4 {
+  margin: 0 0 0.6rem;
+  color: #163d35;
+  font-size: 1.1rem;
+}
+
+.panel p {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+/* Interactive Link Pseudo-classes (:hover & :focus-visible) */
+.demo a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 650;
+  transition: color 0.25s ease;
+}
+
+.demo a:hover {
+  color: #b87408;
+  text-decoration: underline;
+}
+
+.demo a:focus-visible {
+  outline: 3px solid #e6a72d;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 3. Student Practice Box */
+.activity {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.activity h3 {
+  margin: 0 0 0.4rem;
+  color: #163d35;
+  font-size: 1.08rem;
+}
+
+.activity p {
+  margin: 0;
+}
+
+/* 4. Bottom Navigation Spacing & Footer Link Contrast */
+.lesson-nav {
+  margin: 1.5rem 0 0;
+}
+
+.footer a {
+  color: #b9e4d4;
+  font-weight: 650;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+/* 5. Responsive Design */
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .lesson { padding: 16px; }
+  .panel {
+    padding: 0.95rem;
+  }
 }

@@ -1,25 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS Selectors</title>
-    <link rel="stylesheet" href="07-css-selectors.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · CSS Selectors — Paadasalai</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="07-css-selectors.css">
 </head>
 <body>
-    <main class="lesson">
-        <!-- Read the example, change the HTML, then experiment in its CSS file. -->
-        
-<h1>Selector Practice</h1>
-<p>This is a normal paragraph.</p>
-<p class="note">This paragraph has a class.</p>
-<p id="important">This paragraph has an ID.</p>
-<div class="panel"><p>A paragraph inside a panel.</p></div>
-<a href="#">Hover or focus this link</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PAADASALAI · TRACK 2: CORE CSS &amp; FLEXBOX · MODULE 07 OF 16</p>
+      <h1>CSS Selectors &amp; Styling<br><span>Targeting Elements, Classes, IDs &amp; States</span></h1>
+      <p>Learn &bull; Practice &bull; Achieve — Target specific HTML elements and interactive states cleanly using element, class, ID, descendant, and pseudo-class selectors.</p>
+      <nav>
+        <a href="../index.html">← All 16 Lessons</a>
+        <a href="06-semantic-html.html">← Prev: Semantic HTML</a>
+        <a href="#overview">Overview</a>
+        <a href="#demo">Selector Demo</a>
+        <a href="#why">Why Paadasalai</a>
+        <a href="#practice">Practice</a>
+        <a href="08-box-model.html">Next: Box Model →</a>
+      </nav>
+    </div>
+  </header>
 
-        <hr>
-        <h2>Practice</h2>
-        <p>Change the content and styles in these files. Try to explain what each rule changes.</p>
-    </main>
+  <main class="wrap">
+    <!-- Overview & Selector Reference -->
+    <section id="overview" class="lesson">
+      <span class="tag">07 · CSS SELECTORS</span>
+      <h2>1. How CSS Selectors Target Elements</h2>
+
+      <div class="lesson-meta">
+        <span class="meta-pill">Track 2 · Core CSS &amp; Flexbox</span>
+        <span class="meta-pill">Module 07</span>
+        <span class="meta-pill">Selectors &amp; Specificity</span>
+      </div>
+
+      <p>CSS selectors determine which HTML elements receive a set of styling rules. Combining broad element rules with reusable classes, unique IDs, and descendant selectors keeps stylesheets organized and predictable.</p>
+
+      <div class="concepts">
+        <h3>Selectors Demonstrated Below</h3>
+        <ul>
+          <li><code>p</code> — Element selector that styles standard paragraph text.</li>
+          <li><code>.note</code> — Class selector that highlights callout notes with an amber border.</li>
+          <li><code>#important</code> — ID selector that styles a single high-priority announcement banner.</li>
+          <li><code>.panel p</code> — Descendant selector that targets paragraphs nested inside <code>.panel</code>.</li>
+          <li><code>a:hover</code> &amp; <code>a:focus-visible</code> — State pseudo-classes for pointer hover and keyboard focus.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Live Selector Demonstration -->
+    <section id="demo" class="lesson">
+      <span class="tag">LIVE SELECTOR DEMONSTRATION</span>
+      <h2>2. CSS Selector Demonstration</h2>
+      <p>Inspect how each selector rule styles its matching block below, and hover or press <code>Tab</code> onto the link to test its interactive states.</p>
+
+      <div class="demo">
+        <h3 class="demo-heading">Welcome to Paadasalai</h3>
+
+        <p>
+          Paadasalai is an online learning platform that makes
+          quality education accessible to every student.
+        </p>
+
+        <p class="note">
+          Explore flexible courses, educational resources
+          and skill-development opportunities at your own pace.
+        </p>
+
+        <p id="important">
+          Start learning today and build a brighter future with Paadasalai!
+        </p>
+
+        <div class="panel">
+          <h4>Our Learning Platform</h4>
+          <p>
+            Discover programming, science, engineering and
+            professional development courses designed to
+            improve your knowledge and practical skills.
+          </p>
+        </div>
+
+        <a href="https://www.coursera.org/" target="_blank" rel="noopener">
+          Explore Learning Opportunities
+        </a>
+      </div>
+    </section>
+
+    <!-- Why Choose Paadasalai & Practice -->
+    <section id="why" class="lesson final">
+      <span class="tag">OVERVIEW &amp; PRACTICE</span>
+      <h2>3. Why Choose Paadasalai?</h2>
+
+      <p>
+        Learn anytime, anywhere through self-paced learning.
+        Develop new skills, explore your interests and prepare
+        for future academic and career opportunities.
+      </p>
+
+      <div id="practice" class="activity">
+        <h3>Practice</h3>
+        <p>
+          Explore the Paadasalai website and understand how
+          CSS selectors style different learning sections,
+          important information and interactive links.
+        </p>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="06-semantic-html.html">← Lesson 06: Semantic HTML</a>
+        <a href="../index.html">All 16 Lessons</a>
+        <a href="08-box-model.html">Lesson 08: Box Model →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Your Learning Partner · Learn Today, Lead Tomorrow! · <a href="../index.html">Back to Course Directory</a>
+    </div>
+  </footer>
 </body>
 </html>
