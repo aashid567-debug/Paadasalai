@@ -1,186 +1,422 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paadasalai — HTML &amp; CSS Learning Hub</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paadasalai — Learn HTML &amp; CSS Online</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">PAADASALAI · PRACTICAL LEARNING GUIDE</p>
-    <h1>HTML &amp; CSS<br><span>Beginner to Advanced</span></h1>
-    <p>A collaborative project to learn page structure, styling, layouts, responsive design and modern CSS techniques.</p>
-    <nav>
-      <a href="#lessons">All 16 Lessons</a>
-      <a href="#html">HTML</a>
-      <a href="#css">CSS</a>
-      <a href="#layouts">Layouts</a>
-      <a href="#advanced">Advanced</a>
-      <a href="#tasks">Practice</a>
-    </nav>
+
+  <!-- W3Schools-Style Sticky Top Header + Dark Topic Bar -->
+  <header class="w3-header">
+    <div class="w3-topbar">
+      <div class="wrap w3-topbar-inner">
+        <a href="index.html" class="w3-brand">
+          <span class="w3-brand-badge">P</span>
+          Paadasalai<span class="dot">.</span>
+        </a>
+
+        <nav class="w3-main-links" aria-label="Primary sections">
+          <a href="#html-spotlight">HTML</a>
+          <a href="#css-spotlight">CSS</a>
+          <a href="#layout-spotlight">Layouts</a>
+          <a href="#try-it">Try It Editor</a>
+          <a href="#curriculum">All 16 Lessons</a>
+          <a href="#exercises">Exercises</a>
+        </nav>
+
+        <div class="w3-cta-group">
+          <a href="lessons/01-html-basics.html" class="w3-pill-btn w3-btn-green">Start Learning →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="w3-subnav" aria-label="Quick lesson jump bar">
+      <div class="wrap w3-subnav-inner">
+        <a href="lessons/01-html-basics.html">HTML</a>
+        <a href="lessons/02-text-formatting.html">TEXT</a>
+        <a href="lessons/03-links-images.html">LINKS &amp; IMAGES</a>
+        <a href="lessons/04-lists-tables.html">LISTS &amp; TABLES</a>
+        <a href="lessons/05-forms.html">FORMS</a>
+        <a href="lessons/06-semantic-html.html">SEMANTIC HTML</a>
+        <a href="lessons/07-css-selectors.html">CSS SELECTORS</a>
+        <a href="lessons/08-box-model.html">BOX MODEL</a>
+        <a href="lessons/09-typography-colors.html">COLORS</a>
+        <a href="lessons/10-flexbox.html">FLEXBOX</a>
+        <a href="lessons/11-css-grid.html">CSS GRID</a>
+        <a href="lessons/12-positioning.html">POSITIONING</a>
+        <a href="lessons/13-pseudo-classes.html">PSEUDO-CLASSES</a>
+        <a href="lessons/14-transitions-animations.html">ANIMATIONS</a>
+        <a href="lessons/15-responsive-design.html">RESPONSIVE</a>
+        <a href="lessons/16-advanced-css.html">ADVANCED CSS</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered Search Hero -->
+  <section class="w3-hero">
+    <div class="wrap">
+      <h1>Learn to Code</h1>
+      <p class="w3-hero-sub">With Paadasalai's practical HTML &amp; CSS developer tutorials.</p>
+
+      <form class="w3-search-box" id="hero-search-form">
+        <input
+          type="search"
+          id="hero-search-input"
+          placeholder="Search our 16 tutorials, e.g. Flexbox, Forms, Grid..."
+          aria-label="Search tutorials">
+        <button type="submit">Search</button>
+      </form>
+
+      <a href="lessons/01-html-basics.html" class="w3-hero-link">Not Sure Where To Begin? Start Module 01 →</a>
+    </div>
+  </section>
+
+  <!-- Band 1: HTML Spotlight -->
+  <section id="html-spotlight" class="w3-band w3-band-mint">
+    <div class="wrap w3-band-grid">
+      <div class="w3-lang-info">
+        <h2>HTML</h2>
+        <p>The language for building web pages</p>
+        <div class="w3-btn-stack">
+          <a href="lessons/01-html-basics.html" class="w3-pill-btn w3-btn-green">Learn HTML</a>
+          <a href="lessons/05-forms.html" class="w3-pill-btn w3-btn-gold">HTML Forms</a>
+          <a href="lessons/04-lists-tables.html" class="w3-pill-btn w3-btn-dark">Lists &amp; Tables</a>
+          <a href="#curriculum" class="w3-pill-btn w3-btn-light">HTML Syllabus</a>
+        </div>
+      </div>
+
+      <div class="w3-example-card">
+        <h3>HTML Example:</h3>
+        <pre class="w3-code-panel"><code><span class="tok-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tok-tag">&lt;html&gt;</span>
+<span class="tok-tag">&lt;head&gt;</span>
+  <span class="tok-tag">&lt;title&gt;</span>Paadasalai Tutorial<span class="tok-tag">&lt;/title&gt;</span>
+<span class="tok-tag">&lt;/head&gt;</span>
+<span class="tok-tag">&lt;body&gt;</span>
+
+  <span class="tok-tag">&lt;h1&gt;</span>This is a Heading<span class="tok-tag">&lt;/h1&gt;</span>
+  <span class="tok-tag">&lt;p&gt;</span>This is a paragraph.<span class="tok-tag">&lt;/p&gt;</span>
+
+<span class="tok-tag">&lt;/body&gt;</span>
+<span class="tok-tag">&lt;/html&gt;</span></code></pre>
+        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="html">Try it Yourself »</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: CSS Spotlight -->
+  <section id="css-spotlight" class="w3-band w3-band-cream">
+    <div class="wrap w3-band-grid">
+      <div class="w3-lang-info">
+        <h2>CSS</h2>
+        <p>The language for styling web pages</p>
+        <div class="w3-btn-stack">
+          <a href="lessons/07-css-selectors.html" class="w3-pill-btn w3-btn-green">Learn CSS</a>
+          <a href="lessons/08-box-model.html" class="w3-pill-btn w3-btn-dark">CSS Box Model</a>
+          <a href="lessons/09-typography-colors.html" class="w3-pill-btn w3-btn-light">Colors &amp; Fonts</a>
+        </div>
+      </div>
+
+      <div class="w3-example-card">
+        <h3>CSS Example:</h3>
+        <pre class="w3-code-panel"><code><span class="tok-sel">body</span> {
+  <span class="tok-prop">background-color</span>: <span class="tok-val">#e0f1e9</span>;
+}
+
+<span class="tok-sel">h1</span> {
+  <span class="tok-prop">color</span>: <span class="tok-val">#176b55</span>;
+  <span class="tok-prop">text-align</span>: <span class="tok-val">center</span>;
+}
+
+<span class="tok-sel">p</span> {
+  <span class="tok-prop">font-family</span>: <span class="tok-val">system-ui, sans-serif</span>;
+  <span class="tok-prop">font-size</span>: <span class="tok-val">18px</span>;
+}</code></pre>
+        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="css">Try it Yourself »</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Modern Layouts Spotlight -->
+  <section id="layout-spotlight" class="w3-band w3-band-dark">
+    <div class="wrap w3-band-grid">
+      <div class="w3-lang-info">
+        <h2>Layouts</h2>
+        <p>Build responsive pages with Flexbox &amp; CSS Grid</p>
+        <div class="w3-btn-stack">
+          <a href="lessons/10-flexbox.html" class="w3-pill-btn w3-btn-green">Learn Flexbox</a>
+          <a href="lessons/11-css-grid.html" class="w3-pill-btn w3-btn-gold">Learn CSS Grid</a>
+          <a href="lessons/15-responsive-design.html" class="w3-pill-btn w3-btn-light">Responsive Design</a>
+        </div>
+      </div>
+
+      <div class="w3-example-card">
+        <h3>Flexbox Card Example:</h3>
+        <pre class="w3-code-panel"><code><span class="tok-sel">.card-row</span> {
+  <span class="tok-prop">display</span>: <span class="tok-val">flex</span>;
+  <span class="tok-prop">gap</span>: <span class="tok-val">12px</span>;
+  <span class="tok-prop">justify-content</span>: <span class="tok-val">space-between</span>;
+}
+
+<span class="tok-sel">.card</span> {
+  <span class="tok-prop">flex</span>: <span class="tok-val">1</span>;
+  <span class="tok-prop">padding</span>: <span class="tok-val">16px</span>;
+  <span class="tok-prop">background</span>: <span class="tok-val">#176b55</span>;
+  <span class="tok-prop">color</span>: <span class="tok-val">white</span>;
+}</code></pre>
+        <button type="button" class="w3-pill-btn w3-btn-green" data-preset="flexbox">Try it Yourself »</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Code Editor ("Try It Yourself") -->
+  <section id="try-it" class="w3-sandbox-section">
+    <div class="wrap">
+      <div class="w3-sandbox-header">
+        <div>
+          <span class="tag">INTERACTIVE CODE EDITOR</span>
+          <h2>Paadasalai Try-It Sandbox</h2>
+        </div>
+
+        <div class="w3-preset-bar">
+          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="html">HTML Preset</button>
+          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="css">CSS Preset</button>
+          <button type="button" class="w3-pill-btn w3-btn-light" data-preset="flexbox">Flexbox Preset</button>
+          <button type="button" class="w3-pill-btn w3-btn-green" id="run-code-btn">Run Code »</button>
+        </div>
+      </div>
+
+      <div class="w3-sandbox-grid">
+        <div class="w3-pane">
+          <div class="w3-pane-bar">
+            <span>index.html (Editable)</span>
+            <span>Edit &amp; Click Run</span>
+          </div>
+          <textarea id="code-editor" aria-label="Live HTML and CSS editor"></textarea>
+        </div>
+
+        <div class="w3-pane">
+          <div class="w3-pane-bar">
+            <span>Result Preview</span>
+            <span>Live Output</span>
+          </div>
+          <iframe id="code-preview" title="Live code output preview"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete 16-Module Curriculum Directory -->
+  <section id="curriculum" class="w3-curriculum-section">
+    <div class="wrap">
+      <div class="w3-curriculum-top">
+        <div>
+          <span class="tag">COMPLETE CURRICULUM · 16 MODULES</span>
+          <h2>Browse All HTML &amp; CSS Tutorials</h2>
+        </div>
+        <input
+          type="search"
+          id="curriculum-filter"
+          class="w3-filter-input"
+          placeholder="Filter lessons by topic..."
+          aria-label="Filter lessons by topic">
+      </div>
+
+      <div class="track-box" data-track>
+        <h3 class="track-title">Track 1 · HTML Foundations (Modules 01–05)</h3>
+        <div class="lesson-grid">
+          <a class="lesson-card" href="lessons/01-html-basics.html"><span>01</span>HTML Basics</a>
+          <a class="lesson-card" href="lessons/02-text-formatting.html"><span>02</span>Text Formatting</a>
+          <a class="lesson-card" href="lessons/03-links-images.html"><span>03</span>Links &amp; Images</a>
+          <a class="lesson-card" href="lessons/04-lists-tables.html"><span>04</span>Lists &amp; Tables</a>
+          <a class="lesson-card" href="lessons/05-forms.html"><span>05</span>Forms</a>
+        </div>
+      </div>
+
+      <div class="track-box" data-track>
+        <h3 class="track-title">Track 2 · Core CSS &amp; Flexbox (Modules 06–10)</h3>
+        <div class="lesson-grid">
+          <a class="lesson-card" href="lessons/06-semantic-html.html"><span>06</span>Semantic HTML</a>
+          <a class="lesson-card" href="lessons/07-css-selectors.html"><span>07</span>CSS Selectors</a>
+          <a class="lesson-card" href="lessons/08-box-model.html"><span>08</span>Box Model</a>
+          <a class="lesson-card" href="lessons/09-typography-colors.html"><span>09</span>Typography &amp; Colors</a>
+          <a class="lesson-card" href="lessons/10-flexbox.html"><span>10</span>Flexbox</a>
+        </div>
+      </div>
+
+      <div class="track-box" data-track>
+        <h3 class="track-title">Track 3 · Grid &amp; Advanced CSS (Modules 11–16)</h3>
+        <div class="lesson-grid">
+          <a class="lesson-card" href="lessons/11-css-grid.html"><span>11</span>CSS Grid</a>
+          <a class="lesson-card" href="lessons/12-positioning.html"><span>12</span>Positioning</a>
+          <a class="lesson-card" href="lessons/13-pseudo-classes.html"><span>13</span>Pseudo-Classes</a>
+          <a class="lesson-card" href="lessons/14-transitions-animations.html"><span>14</span>Transitions &amp; Animations</a>
+          <a class="lesson-card" href="lessons/15-responsive-design.html"><span>15</span>Responsive Design</a>
+          <a class="lesson-card" href="lessons/16-advanced-css.html"><span>16</span>Advanced CSS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- W3Schools-Style Quick Exercise Widget -->
+  <section id="exercises" class="w3-exercise-band">
+    <div class="wrap">
+      <h2>Test Yourself With Exercises</h2>
+      <p>Complete the missing HTML tag below to create a clickable link to Lesson 01:</p>
+
+      <div class="w3-exercise-card">
+        <strong>Exercise 1:</strong> Fill in the tag name for an HTML hyperlink.
+        <div class="w3-exercise-code">
+          &lt;<input type="text" id="quiz-tag" maxlength="4" aria-label="Missing HTML tag"> href="lessons/01-html-basics.html"&gt;Start Learning&lt;/a&gt;
+        </div>
+        <button type="button" class="w3-pill-btn w3-btn-green" id="check-quiz-btn">Submit Answer »</button>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" style="margin-top:0;">
+    <div class="wrap">
+      <strong>Paadasalai</strong> · Learn HTML &amp; CSS Step by Step · &copy; 2026 Paadasalai · <a href="lessons/01-html-basics.html">Start Module 01</a>
+    </div>
+  </footer>
+
+  <script>
+    const presets = {
+      html: `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; color: #202b33; }
+    h1 { color: #176b55; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Paadasalai</h1>
+  <p>Edit this HTML code and click <strong>Run Code</strong>!</p>
+  <ul>
+    <li>HTML Structure</li>
+    <li>CSS Styling</li>
+    <li>Responsive Layouts</li>
+  </ul>
+</body>
+</html>`,
+      css: `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { background: #e0f1e9; font-family: system-ui, sans-serif; padding: 24px; }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 5px solid #176b55;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    h2 { color: #176b55; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Styled with CSS</h2>
+    <p>Change colors, padding, or borders and click Run Code.</p>
   </div>
-</header>
-
-<main class="wrap">
-<section id="lessons" class="lesson">
-  <span class="tag">PAADASALAI CURRICULUM · 16 MODULES</span>
-  <h2>Explore Individual Lesson Pages</h2>
-  <p>Select any module below to open its standalone page inside <code>lessons/</code>, organized by our three team tracks.</p>
-
-  <h3 class="track-title">Track 1 · HTML Foundations (01–05)</h3>
-  <div class="lesson-grid">
-    <a class="lesson-card" href="lessons/01-html-basics.html"><span>01</span>HTML Basics</a>
-    <a class="lesson-card" href="lessons/02-text-formatting.html"><span>02</span>Text Formatting</a>
-    <a class="lesson-card" href="lessons/03-links-images.html"><span>03</span>Links &amp; Images</a>
-    <a class="lesson-card" href="lessons/04-lists-tables.html"><span>04</span>Lists &amp; Tables</a>
-    <a class="lesson-card" href="lessons/05-forms.html"><span>05</span>Forms</a>
+</body>
+</html>`,
+      flexbox: `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; }
+    .card-row {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .card {
+      flex: 1;
+      padding: 18px;
+      border-radius: 10px;
+      background: #176b55;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h3>Flexbox 3-Column Row</h3>
+  <div class="card-row">
+    <div class="card">Box 1</div>
+    <div class="card">Box 2</div>
+    <div class="card">Box 3</div>
   </div>
+</body>
+</html>`
+    };
 
-  <h3 class="track-title">Track 2 · Core CSS &amp; Flexbox (06–10)</h3>
-  <div class="lesson-grid">
-    <a class="lesson-card" href="lessons/06-semantic-html.html"><span>06</span>Semantic HTML</a>
-    <a class="lesson-card" href="lessons/07-css-selectors.html"><span>07</span>CSS Selectors</a>
-    <a class="lesson-card" href="lessons/08-box-model.html"><span>08</span>Box Model</a>
-    <a class="lesson-card" href="lessons/09-typography-colors.html"><span>09</span>Typography &amp; Colors</a>
-    <a class="lesson-card" href="lessons/10-flexbox.html"><span>10</span>Flexbox</a>
-  </div>
+    const editor = document.getElementById("code-editor");
+    const preview = document.getElementById("code-preview");
 
-  <h3 class="track-title">Track 3 · Grid &amp; Advanced CSS (11–16)</h3>
-  <div class="lesson-grid">
-    <a class="lesson-card" href="lessons/11-css-grid.html"><span>11</span>CSS Grid</a>
-    <a class="lesson-card" href="lessons/12-positioning.html"><span>12</span>Positioning</a>
-    <a class="lesson-card" href="lessons/13-pseudo-classes.html"><span>13</span>Pseudo-Classes</a>
-    <a class="lesson-card" href="lessons/14-transitions-animations.html"><span>14</span>Transitions &amp; Animations</a>
-    <a class="lesson-card" href="lessons/15-responsive-design.html"><span>15</span>Responsive Design</a>
-    <a class="lesson-card" href="lessons/16-advanced-css.html"><span>16</span>Advanced CSS</a>
-  </div>
-</section>
+    function runCode() {
+      preview.srcdoc = editor.value;
+    }
 
-<section id="html" class="lesson">
-<span class="tag">01 · HTML</span><h2>Document structure and text</h2>
-<p>HTML gives content meaning and structure. Elements are usually written with an opening tag, content and closing tag.</p>
-<div class="demo">
-<h1 class="sample-heading">Heading level 1</h1><h2>Heading level 2</h2><h3>Heading level 3</h3>
-<p>This is a paragraph with <strong>important text</strong>, <em>emphasis</em>, <mark>highlighting</mark> and <small>small text</small>.</p>
-<p>First line<br>Second line after a line break.</p><hr><blockquote>Blockquote: use this for a quotation from another source.</blockquote>
-<pre><code>&lt;h1&gt;Page heading&lt;/h1&gt;
-&lt;p&gt;A paragraph of content.&lt;/p&gt;</code></pre>
-</div>
-<p class="challenge">Try it: add two paragraphs and change the heading levels. Keep heading order logical.</p>
-</section>
+    function loadPreset(name, scrollToSandbox) {
+      editor.value = presets[name] || presets.html;
+      runCode();
+      if (scrollToSandbox) {
+        document.getElementById("try-it").scrollIntoView({ behavior: "smooth" });
+      }
+    }
 
-<section class="lesson">
-<span class="tag">02 · HTML</span><h2>Links, images and lists</h2>
-<div class="demo">
-<p><a href="#tasks">Internal link to practice tasks</a> · <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">External learning resource</a></p>
-<figure><img src="https://placehold.co/760x260?text=Paadasalai+Web+Project" alt="Paadasalai project banner"><figcaption>A figure can include an image and caption.</figcaption></figure>
-<div class="columns"><div><h3>Unordered list</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div><div><h3>Ordered list</h3><ol><li>Plan</li><li>Build</li><li>Test</li></ol></div></div>
-<dl><dt>HTML</dt><dd>Defines structure and meaning.</dd><dt>CSS</dt><dd>Controls presentation and layout.</dd></dl>
-</div>
-</section>
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const isSpotlightBtn = btn.closest(".w3-example-card") !== null;
+        loadPreset(btn.dataset.preset, isSpotlightBtn);
+      });
+    });
 
-<section class="lesson">
-<span class="tag">03 · HTML</span><h2>Tables and semantic elements</h2>
-<p>Use tables for tabular data, not for page layout. Semantic tags help browsers, assistive technologies and developers understand page regions.</p>
-<div class="demo table-scroll"><table><caption>Sample student marks</caption><thead><tr><th scope="col">Student</th><th scope="col">HTML</th><th scope="col">CSS</th></tr></thead><tbody><tr><th scope="row">Arun</th><td>82</td><td>90</td></tr><tr><th scope="row">Meena</th><td>91</td><td>87</td></tr></tbody></table></div>
-<div class="semantic"><header><strong>Article header</strong></header><article><h3>Article title</h3><p>An article is suitable for independently meaningful content.</p><footer>Article footer</footer></article><aside>Aside: related information.</aside></div>
-<p>Common semantic elements: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code> and <code>footer</code>.</p>
-</section>
+    document.getElementById("run-code-btn").addEventListener("click", runCode);
+    loadPreset("html", false);
 
-<section class="lesson">
-<span class="tag">04 · HTML</span><h2>Forms and controls</h2>
-<p>Connect labels to inputs with matching <code>for</code> and <code>id</code> values. Built-in input types can provide useful browser validation.</p>
-<form class="demo form-grid" action="#">
-<div><label for="student">Student name</label><input id="student" name="student" type="text" placeholder="Enter name" required></div>
-<div><label for="mail">Email address</label><input id="mail" name="mail" type="email" placeholder="name@example.com" required></div>
-<div><label for="pwd">Password (8+ characters)</label><input id="pwd" name="pwd" type="password" minlength="8"></div>
-<div><label for="date">Date</label><input id="date" name="date" type="date"></div>
-<div><label for="course">Course</label><select id="course" name="course"><option>HTML &amp; CSS</option><option>JavaScript</option><option>React</option></select></div>
-<div><span class="field-label">Level</span><label class="inline"><input type="radio" name="level" value="beginner"> Beginner</label><label class="inline"><input type="radio" name="level" value="advanced"> Advanced</label></div>
-<div class="full"><label for="msg">Your message</label><textarea id="msg" name="message" rows="4"></textarea></div>
-<div class="full"><label class="inline"><input type="checkbox" name="updates"> I want course updates</label></div>
-<div class="full"><button type="submit">Submit</button> <button type="reset" class="secondary">Reset</button></div>
-</form>
-</section>
+    // Search & Curriculum Filtering
+    const heroForm = document.getElementById("hero-search-form");
+    const heroInput = document.getElementById("hero-search-input");
+    const filterInput = document.getElementById("curriculum-filter");
+    const lessonCards = Array.from(document.querySelectorAll("#curriculum .lesson-card"));
 
-<section id="css" class="lesson">
-<span class="tag">05 · CSS</span><h2>CSS syntax, selectors and cascade</h2>
-<p>A CSS rule is made of a selector and declarations: <code>selector { property: value; }</code></p>
-<div class="demo selector-demo"><p class="class-example">Class selector: .class-example</p><p id="id-example">ID selector: #id-example</p><a href="#tasks" title="Helpful link">Attribute selector: a[title]</a><ul><li>Child selector demo</li><li>Another item</li></ul></div>
-<p>Understand cascade, inheritance, specificity and source order. Prefer reusable class selectors for most styling.</p>
-</section>
+    function filterLessons(query) {
+      const term = query.trim().toLowerCase();
+      lessonCards.forEach((card) => {
+        const match = card.textContent.toLowerCase().includes(term);
+        card.style.display = match ? "flex" : "none";
+      });
+    }
 
-<section class="lesson">
-<span class="tag">06 · CSS</span><h2>Colors, typography and units</h2>
-<div class="demo"><p class="color-demo">Color examples: hex, rgb(), hsl() and named colors.</p><p class="large-type">Relative typography with rem</p><p class="muted">Smaller supporting text.</p><p class="readable">Line height and measure matter. This paragraph is intentionally constrained so it is easier to read. Experiment with line-height and max-width in the CSS file.</p></div>
-<p>Useful units include <code>px</code>, <code>%</code>, <code>rem</code>, <code>em</code>, <code>vw</code> and <code>vh</code>. Relative units can support zoom and responsive behavior.</p>
-</section>
+    filterInput.addEventListener("input", (e) => filterLessons(e.target.value));
 
-<section class="lesson">
-<span class="tag">07 · CSS</span><h2>Box model</h2>
-<p>Elements have content, padding, border and margin. The global <code>border-box</code> rule makes declared widths include padding and borders.</p>
-<div class="box-model">Content<br>Padding inside<br>Border around<br>Margin outside</div>
-</section>
+    heroForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      filterInput.value = heroInput.value;
+      filterLessons(heroInput.value);
+      document.getElementById("curriculum").scrollIntoView({ behavior: "smooth" });
+    });
 
-<section id="layouts" class="lesson">
-<span class="tag">08 · CSS LAYOUT</span><h2>Flexbox</h2>
-<p>Flexbox is ideal for arranging items in one main direction and distributing space.</p>
-<div class="flex-demo"><div>Flex item A</div><div>Flex item B</div><div>Flex item C</div></div>
-<p>Experiment with <code>display:flex</code>, <code>gap</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code> and <code>flex-direction</code>.</p>
-</section>
-
-<section class="lesson">
-<span class="tag">09 · CSS LAYOUT</span><h2>CSS Grid</h2>
-<p>Grid is a two-dimensional layout system for rows and columns.</p>
-<div class="grid-demo"><div>Grid 1</div><div>Grid 2</div><div>Grid 3</div><div>Grid 4</div><div>Grid 5</div><div>Grid 6</div></div>
-<p>Try <code>repeat()</code>, <code>minmax()</code>, <code>fr</code> units and <code>gap</code>.</p>
-</section>
-
-<section class="lesson">
-<span class="tag">10 · CSS</span><h2>Positioning and stacking</h2>
-<div class="position-demo"><div>Normal flow element</div><div class="relative">Relative element (offset from original position)</div><div>Normal flow continues</div></div>
-<p>Learn <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code> and <code>z-index</code>. Positioned elements and stacking contexts affect how things overlap.</p>
-</section>
-
-<section class="lesson">
-<span class="tag">11 · CSS</span><h2>Pseudo-classes and pseudo-elements</h2>
-<div class="demo pseudo"><a href="#tasks">Hover or keyboard-focus this link</a><ul><li>First child</li><li>Second child</li><li>Third child</li></ul><p class="dropcap">The first letter of this paragraph is styled with a pseudo-element. Pseudo-elements can also add decorative content.</p></div>
-<p>Explore <code>:hover</code>, <code>:focus-visible</code>, <code>:first-child</code>, <code>::before</code>, <code>::after</code> and <code>::first-letter</code>.</p>
-</section>
-
-<section class="lesson">
-<span class="tag">12 · CSS MOTION</span><h2>Transitions, transforms and animation</h2>
-<p>Hover the example. Motion can communicate feedback, but avoid distracting or excessive animation.</p><div class="motion">Hover me</div>
-<p>Try <code>transition</code>, <code>transform</code>, <code>@keyframes</code> and the reduced-motion preference.</p>
-</section>
-
-<section class="lesson">
-<span class="tag">13 · RESPONSIVE CSS</span><h2>Responsive design</h2>
-<p>Resize your browser window. Flexible layout and media queries help a page adapt to available space.</p>
-<div class="responsive"><div>Flexible panel</div><div>Flexible panel</div><div>Flexible panel</div></div>
-<ul><li>Include the viewport meta tag.</li><li>Use flexible widths and max-width.</li><li>Add breakpoints when the content layout needs them.</li><li>Test touch, keyboard, zoom and smaller screens.</li></ul>
-</section>
-
-<section id="advanced" class="lesson">
-<span class="tag">14 · ADVANCED CSS</span><h2>Variables, gradients, shadows and functions</h2>
-<div class="advanced"><div class="gradient">Gradient</div><div class="shadow">Shadow and radius</div><div class="variable">CSS custom property</div></div>
-<p>Explore custom properties (<code>--accent</code>), <code>var()</code>, <code>calc()</code>, <code>clamp()</code>, <code>min()</code>, <code>max()</code>, feature queries and container queries.</p>
-<details><summary>Container query idea</summary><p>Set <code>container-type: inline-size</code> on a parent, then use <code>@container (min-width: 500px)</code> to adapt a component to its container instead of only the viewport.</p></details>
-</section>
-
-<section class="lesson">
-<span class="tag">15 · ACCESSIBILITY</span><h2>Accessible, maintainable pages</h2>
-<ul class="checklist"><li>Use semantic elements and logical heading order.</li><li>Write useful alt text for meaningful images.</li><li>Keep focus indicators visible and controls keyboard-accessible.</li><li>Provide readable color contrast.</li><li>Label form controls and explain errors.</li><li>Respect reduced-motion preferences.</li><li>Organize CSS and avoid unnecessary <code>!important</code>.</li></ul>
-</section>
-
-<section id="tasks" class="lesson final">
-<span class="tag">16 · PRACTICE</span><h2>Challenges: beginner to advanced</h2>
-<ol><li><strong>Beginner:</strong> Change the page title, colors, headings and font sizes.</li><li><strong>Beginner:</strong> Add a profile image, hobbies list and a data table.</li><li><strong>Intermediate:</strong> Make a three-card section with Flexbox and wrapping.</li><li><strong>Intermediate:</strong> Create a dashboard grid using CSS Grid.</li><li><strong>Intermediate:</strong> Add form fields and meaningful labels.</li><li><strong>Advanced:</strong> Build a responsive navigation and test mobile widths.</li><li><strong>Advanced:</strong> Create a small design system using variables and clamp().</li><li><strong>Final project:</strong> Make a responsive portfolio using only HTML and CSS.</li></ol>
-</section>
-</main>
-
-<footer class="footer"><div class="wrap"><strong>Paadasalai</strong> · HTML structures the page. CSS presents it. Edit both files, save, and refresh your browser.</div></footer>
+    // Quick Exercise Check
+    document.getElementById("check-quiz-btn").addEventListener("click", () => {
+      const ans = document.getElementById("quiz-tag").value.trim().toLowerCase();
+      const feedback = document.getElementById("quiz-feedback");
+      if (ans === "a") {
+        feedback.textContent = "Correct! <a> defines an HTML anchor hyperlink.";
+        feedback.style.color = "#176b55";
+      } else {
+        feedback.textContent = "Not quite — hint: the anchor tag uses a single letter (<a>).";
+        feedback.style.color = "#9b2c2c";
+      }
+    });
+  </script>
 </body>
 </html>
