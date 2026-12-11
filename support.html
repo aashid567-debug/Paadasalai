@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Center, Contact &amp; Future Improvements — Paadasalai</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .support-hero { padding: 3rem 0; background: linear-gradient(150deg, #163d35, #102d27); color: #fff; text-align: center; }
+    .faq-item { margin-bottom: .75rem; background: var(--paper); border: 1px solid var(--border); border-radius: 11px; padding: .95rem 1.15rem; }
+    .faq-item summary { font-weight: 800; cursor: pointer; font-size: 1rem; }
+    .faq-item p { margin: .65rem 0 0; color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 2rem 0; }
+    .box { padding: 1.5rem; background: var(--paper); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+    .roadmap-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.15rem; margin-bottom: .75rem; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; }
+    @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="w3-header">
+    <div class="w3-topbar">
+      <div class="w3-topbar-full">
+        <a href="index.html" class="w3-brand"><span class="w3-brand-badge">P</span>Paadasalai<span class="dot">.</span></a>
+        <nav class="w3-main-links">
+          <a href="index.html">Home</a>
+          <a href="#faq">Help Center</a>
+          <a href="#contact">Contact</a>
+          <a href="#suggestions">Suggestions</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+        <div class="w3-cta-group" id="header-auth-controls"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="support-hero">
+    <div class="wrap">
+      <span class="tag" style="background:rgba(245,209,108,.2);color:var(--gold);">PAADASALAI SUPPORT &amp; COMMUNITY</span>
+      <h1 style="margin:.4rem 0 .45rem;">Help Center, Feedback &amp; Future Roadmap</h1>
+      <p style="margin:0 auto;max-width:620px;color:#d6ebe3;">Find quick answers, reach our support team, share suggestions, and vote on upcoming inclusive learning features.</p>
+    </div>
+  </section>
+
+  <main id="main-content" class="wrap" style="padding:2.2rem 0 3.5rem;">
+    <!-- Help Center FAQs -->
+    <section id="faq">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.1rem;">
+        <div><span class="tag">HELP CENTER</span><h2 style="margin:.25rem 0 0;">Frequently Asked Questions</h2></div>
+        <input type="search" id="faq-search" placeholder="Search help topics..." style="padding:.55rem 1rem;border:1px solid var(--border);border-radius:999px;font:inherit;width:min(300px,100%);">
+      </div>
+
+      <div id="faq-list">
+        <details class="faq-item" open>
+          <summary>How does the 80% Certification vs 100% Overall Progress Track work?</summary>
+          <p>Each of our 12 courses has 5 Modules (16% each = 80%) plus 1 Final Course Exam (20%), totaling <strong>100% Overall Mastery</strong>. Reaching <strong>80%</strong> unlocks your official Certificate application, while passing the Final Exam brings your track to 100%.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I enable Dyslexia-Friendly Mode, High Contrast, or Read Aloud?</summary>
+          <p>Click the <strong>♿ Accessibility</strong> button in the bottom-right corner of any page. You can switch on Dyslexia-Friendly fonts (Atkinson Hyperlegible &amp; Lexend), wide spacing, soft cream low-glare background, a cursor-tracking Reading Ruler, High Contrast AAA mode, Text Scaling up to 135%, and Page Read Aloud.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where can I find video transcripts and downloadable study materials?</summary>
+          <p>Inside any course classroom, look directly below the Video Class Player for the <strong>📝 Video Transcript</strong> tab (searchable and clickable) and the <strong>📚 Study Materials</strong> tab, which includes a one-click <strong>Download Study Guide (.txt)</strong> button.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are there student discounts for certificates?</summary>
+          <p>Yes! During checkout on the Certification page, apply promo code <strong>STUDENT20</strong> for 20% off or <strong>FREE100</strong> for a 100% student fee waiver.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact Us & Suggestions Side-by-Side -->
+    <section class="two-col">
+      <div class="box" id="contact">
+        <span class="tag">DIRECT SUPPORT</span>
+        <h2 style="margin:.35rem 0 .85rem;">Contact Us</h2>
+        <div id="contact-alert" class="alert-msg" role="alert"></div>
+        <form id="contact-form">
+          <div class="field"><label for="ct-name">Your Name</label><input id="ct-name" type="text" required placeholder="e.g., Aashid"></div>
+          <div class="field"><label for="ct-email">Email Address</label><input id="ct-email" type="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="ct-topic">Category</label>
+            <select id="ct-topic">
+              <option>Course Content / Video Issue</option>
+              <option>Accessibility &amp; Dyslexia Assistance</option>
+              <option>Certification &amp; Payment</option>
+              <option>Account &amp; Progress Sync</option>
+            </select>
+          </div>
+          <div class="field"><label for="ct-msg">Message</label><textarea id="ct-msg" rows="3" required placeholder="Describe how we can help..."></textarea></div>
+          <button type="submit" class="w3-pill-btn w3-btn-green" style="width:100%;">Send Support Message →</button>
+        </form>
+      </div>
+
+      <div class="box" id="suggestions">
+        <span class="tag">SHAPE PAADASALAI</span>
+        <h2 style="margin:.35rem 0 .85rem;">Suggestions &amp; Course Requests</h2>
+        <div id="suggest-alert" class="alert-msg" role="alert"></div>
+        <form id="suggest-form">
+          <div class="field"><label for="sg-title">Suggestion / Feature Title</label><input id="sg-title" type="text" required placeholder="e.g., Add Tamil audio transcripts"></div>
+          <div class="field"><label for="sg-type">Area</label>
+            <select id="sg-type">
+              <option>New Course Request</option>
+              <option>Accessibility Improvement</option>
+              <option>Video &amp; Quiz Feature</option>
+              <option>UI / Mobile Experience</option>
+            </select>
+          </div>
+          <div class="field"><label for="sg-details">Details</label><textarea id="sg-details" rows="4" required placeholder="Tell us how this would make learning better..."></textarea></div>
+          <button type="submit" class="w3-pill-btn w3-btn-dark" style="width:100%;">Submit Suggestion →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Future Improvements Public Roadmap -->
+    <section id="roadmap" style="margin-top:2.2rem;">
+      <span class="tag">PUBLIC ROADMAP</span>
+      <h2 style="margin:.3rem 0 .4rem;">Future Improvements &amp; Planned Releases</h2>
+      <p class="muted" style="margin:0 0 1.15rem;">Upvote the features you want us to prioritize next:</p>
+      <div id="roadmap-list"></div>
+
+      <div class="box" style="margin-top:1.5rem;">
+        <h3 style="margin:0 0 .6rem;">Your Recent Submissions &amp; Tickets</h3>
+        <div id="recent-submissions" class="muted">No messages or suggestions submitted yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap"><strong>Paadasalai</strong> · Support &amp; Accessibility Hub · <a href="index.html">Back to All 12 Courses</a></div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    Paadasalai.renderAuthControls("header-auth-controls");
+
+    const user = Paadasalai.getCurrentUser();
+    if (user) {
+      document.getElementById("ct-name").value = user.name;
+      document.getElementById("ct-email").value = user.email;
+    }
+
+    // FAQ Search
+    document.getElementById("faq-search").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#faq-list .faq-item").forEach((d) => {
+        d.style.display = !q || d.textContent.toLowerCase().includes(q) ? "block" : "none";
+      });
+    });
+
+    // Roadmap Upvoting
+    const ROADMAP = [
+      { id: "rm-1", status: "In Progress", title: "Bilingual Captions & Audio (English + Tamil)", desc: "Switch video narration and transcripts between English and Tamil." },
+      { id: "rm-2", status: "Planned", title: "Offline PWA Mode & Downloadable Video Packs", desc: "Learn on low-bandwidth connections with automatic progress sync." },
+      { id: "rm-3", status: "Planned", title: "Sign-Language Picture-in-Picture Overlays", desc: "Optional ISL/ASL interpreter overlay on core video lectures." },
+      { id: "rm-4", status: "Next Release", title: "In-Browser Python & C++ Code Execution (WASM)", desc: "Run real Python and C++ code directly inside the Try-It Sandbox." },
+      { id: "rm-5", status: "Exploring", title: "Peer Study Groups & Live Mentor Q&A", desc: "Collaborate with classmates on final projects and exam prep." }
+    ];
+
+    function renderRoadmap() {
+      const votes = Paadasalai.getRoadmapVotes();
+      const box = document.getElementById("roadmap-list");
+      box.innerHTML = "";
+      ROADMAP.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "roadmap-item";
+        row.innerHTML = `
+          <div>
+            <span class="tag">${item.status}</span>
+            <h3 style="margin:.3rem 0 .2rem;font-size:1.05rem;">${item.title}</h3>
+            <p class="muted" style="margin:0;font-size:.87rem;">${item.desc}</p>
+          </div>
+          <button type="button" class="w3-pill-btn w3-btn-light" data-vote="${item.id}">▲ ${votes[item.id] || 0}</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          Paadasalai.upvoteRoadmap(item.id);
+          renderRoadmap();
+        });
+        box.appendChild(row);
+      });
+    }
+
+    function renderSubmissions() {
+      const list = Paadasalai.getSupportEntries();
+      const el = document.getElementById("recent-submissions");
+      if (!list.length) { el.textContent = "No support tickets or suggestions submitted yet."; return; }
+      el.innerHTML = list.slice(0, 5).map((x) => `
+        <div style="padding:.55rem .75rem;margin-bottom:.45rem;background:var(--page);border-radius:8px;border:1px solid var(--border);">
+          <strong>${x.id} · [${Paadasalai.escapeHtml(x.kind)}]</strong> ${Paadasalai.escapeHtml(x.subject)} <span style="font-size:.78rem;">(${x.createdAt})</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tkt = Paadasalai.saveSupportEntry({
+        kind: "Support",
+        subject: document.getElementById("ct-topic").value,
+        message: document.getElementById("ct-msg").value
+      });
+      const al = document.getElementById("contact-alert");
+      al.className = "alert-msg success";
+      al.textContent = `Message received! Reference Ticket ID: ${tkt.id}. We will respond shortly.`;
+      e.target.reset();
+      renderSubmissions();
+    });
+
+    document.getElementById("suggest-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tkt = Paadasalai.saveSupportEntry({
+        kind: "Suggestion",
+        subject: document.getElementById("sg-title").value,
+        message: document.getElementById("sg-details").value
+      });
+      const al = document.getElementById("suggest-alert");
+      al.className = "alert-msg success";
+      al.textContent = `Thank you! Suggestion logged under ${tkt.id}.`;
+      e.target.reset();
+      renderSubmissions();
+    });
+
+    renderRoadmap();
+    renderSubmissions();
+  </script>
+</body>
+</html>

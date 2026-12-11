@@ -3,702 +3,385 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paadasalai — Learn Coding, Web Development &amp; Programming</title>
+  <title>Paadasalai — Inclusive Multi-Course Learning &amp; Certification Platform</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Sticky Top Header + Auth Controls + Dark Course Strip -->
   <header class="w3-header">
     <div class="w3-topbar">
       <div class="w3-topbar-full">
         <div class="w3-left-cluster">
           <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle left navigation">☰</button>
-          <a href="index.html" class="w3-brand">
-            <span class="w3-brand-badge">P</span>
-            Paadasalai<span class="dot">.</span>
-          </a>
+          <a href="index.html" class="w3-brand"><span class="w3-brand-badge" aria-hidden="true">P</span>Paadasalai<span class="dot">.</span></a>
         </div>
-
-        <nav class="w3-main-links" aria-label="Primary sections">
-          <a href="#courses">All Courses</a>
-          <a href="course.html?track=python">Python</a>
-          <a href="course.html?track=js">JavaScript</a>
-          <a href="course.html?track=sql">SQL</a>
+        <nav class="w3-main-links" aria-label="Primary navigation">
+          <a href="#courses">All 12 Courses</a>
+          <a href="#spotlight">Course Preview</a>
           <a href="#try-it">Code Sandbox</a>
-          <a href="#curriculum">HTML/CSS Modules</a>
+          <a href="certificate.html">Certification</a>
+          <a href="support.html">Help &amp; Roadmap</a>
         </nav>
-
         <div class="w3-cta-group" id="header-auth-controls"></div>
       </div>
     </div>
-
-    <div class="w3-subnav" aria-label="Course quick jump bar">
-      <div class="w3-subnav-inner">
-        <a href="course.html?track=python">PYTHON</a>
-        <a href="course.html?track=js">JAVASCRIPT</a>
-        <a href="course.html?track=html-css">HTML &amp; CSS</a>
-        <a href="course.html?track=sql">SQL</a>
-        <a href="course.html?track=c-embedded">C &amp; EMBEDDED</a>
-        <a href="course.html?track=react">REACT</a>
-        <a href="course.html?track=data-science">DATA SCIENCE &amp; AI</a>
-        <a href="course.html?track=git">GIT &amp; GITHUB</a>
-      </div>
+    <div class="w3-subnav" aria-label="All 12 courses quick strip">
+      <div class="w3-subnav-inner" id="home-subnav"></div>
     </div>
   </header>
 
   <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-  <!-- Sticky Scrollable Left Sidebar + Full Scrollable Homepage -->
   <div class="page-with-sidebar">
-
-    <!-- Independently Scrollable Left Navigation Bar -->
-    <aside class="left-sidebar" id="left-sidebar" aria-label="Quick navigation sidebar">
+    <!-- Scrollable Left Sidebar -->
+    <aside class="left-sidebar" id="left-sidebar" aria-label="Course and page navigation">
       <div class="sb-group">
         <p class="sb-heading">On This Page</p>
         <div class="sb-nav">
           <a class="sb-link is-active" href="#top" data-scrollspy="top">Home &amp; Search</a>
-          <a class="sb-link" href="#courses" data-scrollspy="courses">Course Catalog <span class="sb-badge">8</span></a>
-          <a class="sb-link" href="#python-spotlight" data-scrollspy="python-spotlight">Python Spotlight</a>
-          <a class="sb-link" href="#js-spotlight" data-scrollspy="js-spotlight">JavaScript Spotlight</a>
-          <a class="sb-link" href="#html-spotlight" data-scrollspy="html-spotlight">HTML &amp; CSS Spotlight</a>
+          <a class="sb-link" href="#courses" data-scrollspy="courses">All 12 Courses <span class="sb-badge">12</span></a>
+          <a class="sb-link" href="#spotlight" data-scrollspy="spotlight">Interactive Preview</a>
           <a class="sb-link" href="#try-it" data-scrollspy="try-it">Live Code Sandbox</a>
-          <a class="sb-link" href="#curriculum" data-scrollspy="curriculum">HTML/CSS Modules <span class="sb-badge">16</span></a>
-          <a class="sb-link" href="#exercises" data-scrollspy="exercises">Practice Exercises <span class="sb-badge">5</span></a>
-          <a class="sb-link" href="certificate.html">Certification &amp; Checkout <span class="sb-badge">🎓</span></a>
+          <a class="sb-link" href="#support-hub" data-scrollspy="support-hub">Help &amp; Suggestions</a>
         </div>
       </div>
 
       <div class="sb-group">
-        <p class="sb-heading">Full Courses (Live Progress)</p>
+        <p class="sb-heading">All 12 Courses (0–100%)</p>
         <div class="sb-nav" id="sidebar-course-links"></div>
       </div>
 
       <div class="sb-group">
-        <p class="sb-heading">HTML &amp; CSS Lessons</p>
-        <div class="sb-nav" id="sidebar-lessons-nav">
-          <a class="sb-link" href="lessons/01-html-basics.html" data-sb-lesson="01"><span><span class="sb-lesson-num">01</span>HTML Basics</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/02-text-formatting.html" data-sb-lesson="02"><span><span class="sb-lesson-num">02</span>Text Formatting</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/03-links-images.html" data-sb-lesson="03"><span><span class="sb-lesson-num">03</span>Links &amp; Images</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/04-lists-tables.html" data-sb-lesson="04"><span><span class="sb-lesson-num">04</span>Lists &amp; Tables</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/05-forms.html" data-sb-lesson="05"><span><span class="sb-lesson-num">05</span>Forms</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/06-semantic-html.html" data-sb-lesson="06"><span><span class="sb-lesson-num">06</span>Semantic HTML</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/07-css-selectors.html" data-sb-lesson="07"><span><span class="sb-lesson-num">07</span>CSS Selectors</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/08-box-model.html" data-sb-lesson="08"><span><span class="sb-lesson-num">08</span>Box Model</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/09-typography-colors.html" data-sb-lesson="09"><span><span class="sb-lesson-num">09</span>Typography &amp; Colors</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/10-flexbox.html" data-sb-lesson="10"><span><span class="sb-lesson-num">10</span>Flexbox</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/11-css-grid.html" data-sb-lesson="11"><span><span class="sb-lesson-num">11</span>CSS Grid</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/12-positioning.html" data-sb-lesson="12"><span><span class="sb-lesson-num">12</span>Positioning</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/13-pseudo-classes.html" data-sb-lesson="13"><span><span class="sb-lesson-num">13</span>Pseudo-Classes</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/14-transitions-animations.html" data-sb-lesson="14"><span><span class="sb-lesson-num">14</span>Animations</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/15-responsive-design.html" data-sb-lesson="15"><span><span class="sb-lesson-num">15</span>Responsive Design</span><span class="sb-done-tick"></span></a>
-          <a class="sb-link" href="lessons/16-advanced-css.html" data-sb-lesson="16"><span><span class="sb-lesson-num">16</span>Advanced CSS</span><span class="sb-done-tick"></span></a>
+        <p class="sb-heading">Resources &amp; Support</p>
+        <div class="sb-nav">
+          <a class="sb-link" href="certificate.html">🎓 Certification Center</a>
+          <a class="sb-link" href="support.html#faq">❓ Help Center &amp; FAQs</a>
+          <a class="sb-link" href="support.html#contact">✉️ Contact &amp; Suggestions</a>
+          <a class="sb-link" href="support.html#roadmap">🚀 Future Improvements</a>
+          <a class="sb-link" href="lessons/01-html-basics.html">📄 HTML/CSS Reference Lab</a>
         </div>
       </div>
     </aside>
 
-    <!-- Full Scrollable Homepage Content (Exact Original Format Restored) -->
-    <div class="main-scroll-content">
-
-      <!-- Hero -->
+    <!-- Full Scrollable Content -->
+    <main id="main-content" class="main-scroll-content">
+      <!-- Engaging Split Hero -->
       <section id="top" class="w3-hero" data-spy-section>
-        <div class="wrap">
-          <h1 id="hero-title">Learn to Code</h1>
-          <p class="w3-hero-sub">With Paadasalai's multi-subject developer courses, live code sandbox, progress tracking &amp; verified certificates.</p>
-
-          <form class="w3-search-box" id="hero-search-form">
-            <input
-              type="search"
-              id="hero-search-input"
-              placeholder="Search courses & lessons, e.g. Python, JavaScript, SQL, React, Grid..."
-              aria-label="Search courses and lessons">
-            <button type="submit">Search</button>
-          </form>
-
-          <div class="w3-quick-tags" aria-label="Popular courses">
-            <a href="course.html?track=python" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">Python</a>
-            <a href="course.html?track=js" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">JavaScript</a>
-            <a href="course.html?track=sql" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">SQL</a>
-            <a href="course.html?track=react" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">React</a>
-            <a href="course.html?track=data-science" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">Data Science &amp; AI</a>
-            <a href="course.html?track=c-embedded" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">C &amp; Embedded</a>
-            <a href="course.html?track=git" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">Git &amp; GitHub</a>
-            <a href="course.html?track=html-css" class="w3-pill-btn w3-btn-light" style="padding:.32rem .85rem;font-size:.84rem;">HTML &amp; CSS</a>
+        <div class="wrap hero-split">
+          <div>
+            <span class="tag" style="background:rgba(245,209,108,.18);color:var(--gold);">ACCESSIBLE FOR EVERY LEARNER · 12 FULL TRACKS</span>
+            <h1 id="hero-title">Learn Without Barriers</h1>
+            <p class="w3-hero-sub">Video classes with transcripts, downloadable study notes, quizzes, final exams, 100% progress tracking, and verified certificates—crafted with dyslexia-friendly and inclusive design.</p>
+            <form class="w3-search-box" id="hero-search-form" role="search">
+              <input type="search" id="hero-search-input" placeholder="Search 12 courses: Python, Java, C++, IoT, Cloud, React..." aria-label="Search all 12 courses">
+              <button type="submit">Search</button>
+            </form>
+            <div style="display:flex;flex-wrap:wrap;gap:.55rem;">
+              <a href="#courses" class="w3-pill-btn w3-btn-gold">Explore All 12 Courses →</a>
+              <a href="certificate.html" class="w3-pill-btn w3-btn-light">🎓 Certification Center</a>
+              <button type="button" class="w3-pill-btn w3-btn-dark" onclick="document.getElementById('paada-a11y-fab').click()">♿ Dyslexia &amp; Reading Mode</button>
+            </div>
           </div>
 
-          <a href="#courses" class="w3-hero-link">Browse All 8 Full Courses Below →</a>
+          <div class="hero-visual-card">
+            <img id="hero-showcase-img" alt="Paadasalai multi-course learning preview" style="border-radius:10px;width:100%;">
+            <div class="hero-feature-pills">
+              <div class="hero-fp">🎬 Video Classes + CC</div>
+              <div class="hero-fp">📝 Full Transcripts</div>
+              <div class="hero-fp">📚 Study Guides (.txt)</div>
+              <div class="hero-fp">🏆 80% Cert / 100% Track</div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Live Stats Bar -->
+      <!-- Live 0–100% Personal Stats Strip -->
       <div class="w3-stats-bar">
         <div class="wrap w3-stats-grid">
-          <div class="w3-stat"><strong id="stat-mods">0 / 40 Modules</strong><span>Your Completed Modules</span></div>
-          <div class="w3-stat"><strong id="stat-pct">0% Progress</strong><span>Overall Course Mastery</span></div>
-          <div class="w3-stat"><strong id="stat-elig">0 / 8 Ready</strong><span>Cert-Eligible Courses (80%+)</span></div>
+          <div class="w3-stat"><strong id="stat-mods">0 / 60</strong><span>Modules Completed</span></div>
+          <div class="w3-stat"><strong id="stat-pct">0% / 100%</strong><span>Overall Mastery Track</span></div>
+          <div class="w3-stat"><strong id="stat-elig">0 / 12</strong><span>Cert-Ready Tracks (80%+)</span></div>
           <div class="w3-stat"><strong id="stat-certs">0 Earned</strong><span>Verified Certificates</span></div>
         </div>
       </div>
 
-      <!-- Restored Pastel Course Catalog (Now With Live Progress & Certification Buttons) -->
+      <!-- All 12 Courses (Equal Weightage + Illustrated Covers + 0–100% Progress Track) -->
       <section id="courses" class="w3-catalog-section" data-spy-section>
         <div class="wrap">
           <div class="w3-section-head">
-            <span class="tag">MULTI-SUBJECT COURSE CATALOG</span>
-            <h2>Choose a Course to Start Learning</h2>
-            <p>Every course opens a dedicated 5-module classroom with code examples, quizzes, live progress tracking, and certification at 80% completion.</p>
+            <span class="tag">12 EQUAL-WEIGHT LEARNING TRACKS</span>
+            <h2>Explore All Courses</h2>
+            <p>Every course includes <strong>5 Video Modules (80%) + Final Exam (20%) = 100% Progress Track</strong>. Reach <strong>80%</strong> to unlock certification and <strong>100%</strong> for full mastery.</p>
+          </div>
+
+          <div class="cat-filter-bar" role="tablist" aria-label="Filter courses by category">
+            <button type="button" class="cat-pill is-active" data-cat="All">All 12 Courses</button>
+            <button type="button" class="cat-pill" data-cat="Programming">Programming</button>
+            <button type="button" class="cat-pill" data-cat="Web & Frontend">Web &amp; Frontend</button>
+            <button type="button" class="cat-pill" data-cat="AI & Data">AI &amp; Data</button>
+            <button type="button" class="cat-pill" data-cat="Hardware & IoT">Hardware &amp; IoT</button>
+            <button type="button" class="cat-pill" data-cat="Systems & Cloud">Systems &amp; Cloud</button>
           </div>
 
           <div class="w3-course-grid" id="course-cards-grid"></div>
         </div>
       </section>
 
-      <!-- Restored Spotlight 1: Python -->
-      <section id="python-spotlight" class="w3-band w3-band-mint" data-spy-section>
-        <div class="wrap w3-band-grid">
-          <div class="w3-lang-info">
-            <h2>Python</h2>
-            <p>A versatile, beginner-friendly programming language</p>
-            <div class="w3-btn-stack">
-              <a href="course.html?track=python" class="w3-pill-btn w3-btn-green">Learn Python</a>
-              <a href="course.html?track=data-science" class="w3-pill-btn w3-btn-gold">Data Science &amp; AI</a>
-              <a href="course.html?track=sql" class="w3-pill-btn w3-btn-dark">SQL Databases</a>
-            </div>
+      <!-- Balanced Multi-Course Interactive Spotlight (Switch Any Course Equally) -->
+      <section id="spotlight" class="w3-band" data-spy-section>
+        <div class="wrap">
+          <div class="w3-section-head" style="margin-bottom:1.1rem;">
+            <span class="tag">INTERACTIVE CODE &amp; SYLLABUS PREVIEW</span>
+            <h2>Preview Any Course Before You Start</h2>
           </div>
 
-          <div class="w3-example-card">
-            <h3>Python Example:</h3>
-            <pre class="w3-code-panel"><code><span class="tok-com"># Calculate average marks for Paadasalai students</span>
-marks = [<span class="tok-val">85</span>, <span class="tok-val">92</span>, <span class="tok-val">88</span>, <span class="tok-val">95</span>]
+          <div class="spotlight-tabs" id="spotlight-tabs"></div>
 
-<span class="tok-kw">def</span> average(scores):
-    <span class="tok-kw">return</span> sum(scores) / len(scores)
+          <div class="w3-band-grid">
+            <div>
+              <img id="spot-img" alt="Course preview banner" style="border-radius:12px;margin-bottom:1rem;width:100%;box-shadow:var(--shadow);">
+              <h3 id="spot-title" style="margin:0 0 .35rem;font-size:1.55rem;">Python Programming</h3>
+              <p id="spot-desc" class="muted" style="margin:0 0 1rem;"></p>
+              <div style="display:flex;flex-wrap:wrap;gap:.55rem;">
+                <a id="spot-open-btn" href="course.html?track=python" class="w3-pill-btn w3-btn-green">Enter Classroom →</a>
+                <a id="spot-cert-btn" href="certificate.html?track=python" class="w3-pill-btn w3-btn-gold">🎓 Certification Info</a>
+              </div>
+            </div>
 
-print(<span class="tok-str">f"Class Average: {average(marks):.1f}%"</span>)</code></pre>
-            <a href="course.html?track=python" class="w3-pill-btn w3-btn-green">Open Python Classroom »</a>
+            <div class="w3-example-card">
+              <h3 id="spot-mod-heading" style="margin:0 0 .7rem;">Module 1 Preview</h3>
+              <pre class="w3-code-panel"><code id="spot-code"></code></pre>
+              <div class="output-panel" id="spot-output"></div>
+              <a id="spot-try-btn" href="course.html?track=python" class="w3-pill-btn w3-btn-dark">Watch Video Class &amp; Take Quiz »</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Restored Spotlight 2: JavaScript -->
-      <section id="js-spotlight" class="w3-band w3-band-cream" data-spy-section>
-        <div class="wrap w3-band-grid">
-          <div class="w3-lang-info">
-            <h2>JavaScript</h2>
-            <p>The language for programming interactive web apps</p>
-            <div class="w3-btn-stack">
-              <a href="course.html?track=js" class="w3-pill-btn w3-btn-green">Learn JavaScript</a>
-              <a href="course.html?track=react" class="w3-pill-btn w3-btn-dark">React Components</a>
-              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="js" data-scroll="true">Live Counter Demo</button>
-            </div>
-          </div>
-
-          <div class="w3-example-card">
-            <h3>JavaScript Example:</h3>
-            <pre class="w3-code-panel"><code><span class="tok-tag">&lt;button</span> <span class="tok-attr">onclick</span>=<span class="tok-val">"greetStudent()"</span><span class="tok-tag">&gt;</span>Click Me!<span class="tok-tag">&lt;/button&gt;</span>
-<span class="tok-tag">&lt;p</span> <span class="tok-attr">id</span>=<span class="tok-val">"demo"</span><span class="tok-tag">&gt;&lt;/p&gt;</span>
-
-<span class="tok-tag">&lt;script&gt;</span>
-  <span class="tok-kw">function</span> greetStudent() {
-    document.getElementById(<span class="tok-str">"demo"</span>).innerHTML = <span class="tok-str">"Hello from Paadasalai!"</span>;
-  }
-<span class="tok-tag">&lt;/script&gt;</span></code></pre>
-            <a href="course.html?track=js" class="w3-pill-btn w3-btn-green">Open JavaScript Classroom »</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Restored Spotlight 3: HTML & CSS -->
-      <section id="html-spotlight" class="w3-band w3-band-dark" data-spy-section>
-        <div class="wrap w3-band-grid">
-          <div class="w3-lang-info">
-            <h2>HTML &amp; CSS</h2>
-            <p>Build and style responsive websites from scratch</p>
-            <div class="w3-btn-stack">
-              <a href="course.html?track=html-css" class="w3-pill-btn w3-btn-green">Start Web Track</a>
-              <a href="lessons/10-flexbox.html" class="w3-pill-btn w3-btn-gold">CSS Flexbox</a>
-              <a href="lessons/11-css-grid.html" class="w3-pill-btn w3-btn-light">CSS Grid</a>
-            </div>
-          </div>
-
-          <div class="w3-example-card">
-            <h3>HTML &amp; CSS Card Example:</h3>
-            <pre class="w3-code-panel"><code><span class="tok-sel">.card-row</span> {
-  <span class="tok-prop">display</span>: <span class="tok-val">flex</span>;
-  <span class="tok-prop">gap</span>: <span class="tok-val">12px</span>;
-}
-
-<span class="tok-sel">.card</span> {
-  <span class="tok-prop">flex</span>: <span class="tok-val">1</span>;
-  <span class="tok-prop">padding</span>: <span class="tok-val">16px</span>;
-  <span class="tok-prop">background</span>: <span class="tok-val">#176b55</span>;
-  <span class="tok-prop">color</span>: <span class="tok-val">white</span>;
-}</code></pre>
-            <button type="button" class="w3-pill-btn w3-btn-green" data-preset="flexbox" data-scroll="true">Try it Yourself »</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Restored Live Code Sandbox (All 4 Presets) -->
+      <!-- Live Code Sandbox -->
       <section id="try-it" class="w3-sandbox-section" data-spy-section>
         <div class="wrap">
           <div class="w3-sandbox-header">
-            <div>
-              <span class="tag">INTERACTIVE CODE EDITOR</span>
-              <h2>Paadasalai Try-It Sandbox</h2>
-            </div>
-
-            <div class="w3-preset-bar">
-              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="html">HTML5</button>
-              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="css">CSS Card</button>
-              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="flexbox">Flexbox</button>
-              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="js">JavaScript App</button>
+            <div><span class="tag">LIVE PLAYGROUND</span><h2 style="margin:.2rem 0 0;">Paadasalai Try-It Sandbox</h2></div>
+            <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="web">Web Card</button>
+              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="js">Interactive JS</button>
+              <button type="button" class="w3-pill-btn w3-btn-light" data-preset="iot">IoT Dashboard UI</button>
               <button type="button" class="w3-pill-btn w3-btn-green" id="run-code-btn">Run Code »</button>
             </div>
           </div>
-
           <div class="w3-sandbox-grid">
             <div class="w3-pane">
-              <div class="w3-pane-bar">
-                <span>Editor (HTML / CSS / JS)</span>
-                <span>Edit &amp; Click Run</span>
-              </div>
-              <textarea id="code-editor" aria-label="Live HTML, CSS, and JavaScript editor"></textarea>
+              <div class="w3-pane-bar"><span>Editor (HTML / CSS / JS)</span><span>Editable</span></div>
+              <textarea id="code-editor" aria-label="Interactive code editor"></textarea>
             </div>
-
             <div class="w3-pane">
-              <div class="w3-pane-bar">
-                <span>Result Preview</span>
-                <span>Live Output</span>
-              </div>
-              <iframe id="code-preview" title="Live code output preview"></iframe>
+              <div class="w3-pane-bar"><span>Live Output</span><span>Instant</span></div>
+              <iframe id="code-preview" title="Live sandbox preview"></iframe>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Restored 16-Module Standalone HTML & CSS Directory (Tracks 1, 2 & 3) -->
-      <section id="curriculum" class="w3-curriculum-section" data-spy-section>
+      <!-- End-of-Page Help Center, Contact, Suggestions & Future Improvements -->
+      <section id="support-hub" class="support-band" data-spy-section>
         <div class="wrap">
-          <div class="w3-curriculum-top">
-            <div>
-              <span class="tag">STANDALONE LESSON PAGES · 16 MODULES</span>
-              <h2>HTML &amp; CSS Deep-Dive Modules</h2>
-            </div>
-            <input
-              type="search"
-              id="curriculum-filter"
-              class="w3-filter-input"
-              placeholder="Filter 16 modules by topic..."
-              aria-label="Filter 16 modules by topic">
+          <div class="w3-section-head">
+            <span class="tag">COMMUNITY &amp; SUPPORT</span>
+            <h2>Help Center, Suggestions &amp; Future Roadmap</h2>
+            <p>Need assistance with courses, accessibility, or certification? Reach out or vote on upcoming Paadasalai features.</p>
           </div>
-
-          <div class="progress-card">
-            <div>
-              <strong id="progress-label">0 of 16 HTML &amp; CSS Modules Completed (0%)</strong>
-              <div class="muted">Click the ✓ button on any module card to track your learning progress.</div>
-            </div>
-            <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-          </div>
-
-          <div class="track-box">
-            <h3 class="track-title">Track 1 · HTML Foundations (Modules 01–05)</h3>
-            <div class="lesson-grid">
-              <div class="lesson-item" data-lesson-id="01"><a class="lesson-card" href="lessons/01-html-basics.html"><span>01</span>HTML Basics</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="02"><a class="lesson-card" href="lessons/02-text-formatting.html"><span>02</span>Text Formatting</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="03"><a class="lesson-card" href="lessons/03-links-images.html"><span>03</span>Links &amp; Images</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="04"><a class="lesson-card" href="lessons/04-lists-tables.html"><span>04</span>Lists &amp; Tables</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="05"><a class="lesson-card" href="lessons/05-forms.html"><span>05</span>Forms</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-            </div>
-          </div>
-
-          <div class="track-box">
-            <h3 class="track-title">Track 2 · Core CSS &amp; Flexbox (Modules 06–10)</h3>
-            <div class="lesson-grid">
-              <div class="lesson-item" data-lesson-id="06"><a class="lesson-card" href="lessons/06-semantic-html.html"><span>06</span>Semantic HTML</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="07"><a class="lesson-card" href="lessons/07-css-selectors.html"><span>07</span>CSS Selectors</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="08"><a class="lesson-card" href="lessons/08-box-model.html"><span>08</span>Box Model</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="09"><a class="lesson-card" href="lessons/09-typography-colors.html"><span>09</span>Typography &amp; Colors</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="10"><a class="lesson-card" href="lessons/10-flexbox.html"><span>10</span>Flexbox</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-            </div>
-          </div>
-
-          <div class="track-box">
-            <h3 class="track-title">Track 3 · Grid &amp; Advanced CSS (Modules 11–16)</h3>
-            <div class="lesson-grid">
-              <div class="lesson-item" data-lesson-id="11"><a class="lesson-card" href="lessons/11-css-grid.html"><span>11</span>CSS Grid</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="12"><a class="lesson-card" href="lessons/12-positioning.html"><span>12</span>Positioning</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="13"><a class="lesson-card" href="lessons/13-pseudo-classes.html"><span>13</span>Pseudo-Classes</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="14"><a class="lesson-card" href="lessons/14-transitions-animations.html"><span>14</span>Transitions &amp; Animations</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="15"><a class="lesson-card" href="lessons/15-responsive-design.html"><span>15</span>Responsive Design</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-              <div class="lesson-item" data-lesson-id="16"><a class="lesson-card" href="lessons/16-advanced-css.html"><span>16</span>Advanced CSS</a><button type="button" class="check-btn" title="Mark complete">✓</button></div>
-            </div>
+          <div class="support-grid">
+            <article class="support-card">
+              <div><span class="tag">FAQ</span><h3>Help Center</h3><p>Answers on 80% certification, 100% mastery tracking, video transcripts, and dyslexia tools.</p></div>
+              <a href="support.html#faq" class="w3-pill-btn w3-btn-light">Browse FAQs →</a>
+            </article>
+            <article class="support-card">
+              <div><span class="tag">SUPPORT</span><h3>Contact Us</h3><p>Send a direct message to the Paadasalai team and receive an instant support ticket ID.</p></div>
+              <a href="support.html#contact" class="w3-pill-btn w3-btn-light">Contact Team →</a>
+            </article>
+            <article class="support-card">
+              <div><span class="tag">FEEDBACK</span><h3>Suggestions</h3><p>Request new courses, regional Tamil/Hindi subtitles, or accessibility enhancements.</p></div>
+              <a href="support.html#suggestions" class="w3-pill-btn w3-btn-light">Share Idea →</a>
+            </article>
+            <article class="support-card">
+              <div><span class="tag">ROADMAP</span><h3>Future Improvements</h3><p>See what we're building next—offline PWA mode, AI tutor, and regional sign-language captions—and upvote!</p></div>
+              <a href="support.html#roadmap" class="w3-pill-btn w3-btn-green">View &amp; Upvote →</a>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Restored Interactive Multi-Language Exercises Band -->
-      <section id="exercises" class="w3-exercise-band" data-spy-section>
-        <div class="wrap">
-          <h2>Test Yourself With Exercises</h2>
-          <p>Practice Python, JavaScript, HTML, CSS, and SQL syntax with instant feedback:</p>
-
-          <div class="w3-exercise-card">
-            <div class="quiz-header">
-              <span class="tag" id="quiz-topic-badge">QUESTION 1 OF 5 · PYTHON</span>
-              <strong id="quiz-score">Score: 0 / 5</strong>
-            </div>
-
-            <p id="quiz-prompt"><strong>Exercise 1:</strong> Fill in the keyword used to define a function in Python.</p>
-
-            <div class="w3-exercise-code" id="quiz-code-area"></div>
-
-            <div class="quiz-actions">
-              <button type="button" class="w3-pill-btn w3-btn-green" id="check-quiz-btn">Submit Answer »</button>
-              <button type="button" class="w3-pill-btn w3-btn-light" id="next-quiz-btn">Next Question →</button>
-            </div>
-
-            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+      <footer class="footer">
+        <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center;">
+          <div><strong>Paadasalai</strong> · Inclusive Learning for Everyone · &copy; 2026 Paadasalai</div>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <a href="certificate.html">Certification</a>
+            <a href="support.html#faq">Help Center</a>
+            <a href="support.html#contact">Contact</a>
+            <a href="support.html#roadmap">Future Improvements</a>
           </div>
-        </div>
-      </section>
-
-      <footer class="footer" style="margin-top:0;">
-        <div class="wrap">
-          <strong>Paadasalai</strong> · Learn Web Development &amp; Programming Step by Step · &copy; 2026 Paadasalai · <a href="certificate.html">Certification Center</a> · <a href="auth.html?mode=signup">Sign Up</a>
         </div>
       </footer>
-
-    </div>
+    </main>
   </div>
 
   <script src="app.js"></script>
   <script>
-    /* 1. Auth Controls, Hero Personalization & Live Stats */
     Paadasalai.renderAuthControls("header-auth-controls");
 
     const activeUser = Paadasalai.getCurrentUser();
-    if (activeUser) {
-      document.getElementById("hero-title").textContent = `Welcome back, ${activeUser.name.split(" ")[0]}`;
-    }
+    if (activeUser) document.getElementById("hero-title").textContent = `Welcome back, ${activeUser.name.split(" ")[0]}`;
 
+    // Hero visual image
+    document.getElementById("hero-showcase-img").src = Paadasalai.getCourseThumbUrl("iot", "12 Inclusive Tracks");
+
+    // Live Stats
     const stats = Paadasalai.getOverallStats();
-    document.getElementById("stat-mods").textContent = `${stats.totalCompleted} / ${stats.totalModules} Modules`;
-    document.getElementById("stat-pct").textContent = `${stats.overallPct}% Progress`;
-    document.getElementById("stat-elig").textContent = `${stats.eligibleCourses} / ${stats.totalCourses} Ready`;
+    document.getElementById("stat-mods").textContent = `${stats.totalCompleted} / ${stats.totalModules}`;
+    document.getElementById("stat-pct").textContent = `${stats.overallPct}% / 100%`;
+    document.getElementById("stat-elig").textContent = `${stats.eligibleCourses} / ${stats.totalCourses}`;
     document.getElementById("stat-certs").textContent = `${stats.issuedCerts} Earned`;
 
-    /* 2. Render Pastel Course Cards & Left Sidebar Course Progress */
+    const allCourses = Object.values(Paadasalai.COURSES);
+    const subnav = document.getElementById("home-subnav");
     const sbCourses = document.getElementById("sidebar-course-links");
     const cardsGrid = document.getElementById("course-cards-grid");
 
-    Object.values(Paadasalai.COURSES).forEach((c) => {
-      const prog = Paadasalai.getCourseProgress(c.id);
+    allCourses.forEach((c) => {
+      const p = Paadasalai.getCourseProgress(c.id);
       const earned = Paadasalai.getCertificateForCourse(c.id);
 
-      const sbLink = document.createElement("a");
-      sbLink.className = "sb-link";
-      sbLink.href = `course.html?track=${c.id}`;
-      sbLink.innerHTML = `<span>${Paadasalai.escapeHtml(c.shortTitle)}</span><span class="sb-badge">${prog.pct}%</span>`;
-      sbCourses.appendChild(sbLink);
+      const navA = document.createElement("a");
+      navA.href = `course.html?track=${c.id}`;
+      navA.textContent = c.shortTitle;
+      subnav.appendChild(navA);
+
+      const sbA = document.createElement("a");
+      sbA.className = "sb-link";
+      sbA.href = `course.html?track=${c.id}`;
+      sbA.innerHTML = `<span>${Paadasalai.escapeHtml(c.shortTitle)}</span><span class="sb-badge">${p.pct}%</span>`;
+      sbCourses.appendChild(sbA);
 
       const card = document.createElement("article");
-      card.className = `w3-course-card ${c.cardTheme}`;
-      card.dataset.keywords = `${c.title} ${c.shortTitle} ${c.category} ${c.desc} ${c.modules.map((m) => m.title).join(" ")}`.toLowerCase();
+      card.className = "w3-course-card";
+      card.dataset.category = c.category;
+      card.dataset.keywords = `${c.title} ${c.shortTitle} ${c.category} ${c.desc} ${c.modules.map(m => m.title).join(" ")}`.toLowerCase();
 
-      const certLine = earned
-        ? `🎓 Certificate Issued (${earned.credentialId})`
-        : prog.eligible
-          ? `✅ 80% reached — Eligible for Certificate!`
-          : `${prog.remainingForCert} more module${prog.remainingForCert > 1 ? "s" : ""} needed for certificate (80%)`;
-
-      const startBtnClass = c.id === "html-css" ? "w3-btn-green" : "w3-btn-dark";
-      const certBtnClass = earned || prog.eligible ? "w3-btn-gold" : "w3-btn-light";
+      const statusText = earned
+        ? `🎓 Certified (${p.pct}% / 100%)`
+        : p.pct === 100
+          ? `🏆 100% Full Mastery — Apply for Cert!`
+          : p.eligible
+            ? `✅ ${p.pct}% done (Cert unlocked! ${p.pctToFull}% to 100%)`
+            : `${p.pct}% of 100% (${p.pctToCert}% more for 80% Cert)`;
 
       card.innerHTML = `
-        <div>
+        <img class="course-thumb" src="${c.thumb}" alt="${Paadasalai.escapeHtml(c.title)} visual cover">
+        <div class="course-card-body">
           <div class="w3-course-top">
             <span class="w3-course-badge">${Paadasalai.escapeHtml(c.category)}</span>
-            <span class="w3-course-meta">${c.modules.length} Full Modules</span>
+            <span class="w3-course-meta">${c.level} · ₹${c.fee} Cert</span>
           </div>
-          <h3>${Paadasalai.escapeHtml(c.shortTitle)}</h3>
+          <h3>${Paadasalai.escapeHtml(c.title)}</h3>
           <p>${Paadasalai.escapeHtml(c.desc)}</p>
-        </div>
-        <div class="card-progress-wrap">
-          <div class="card-progress-row">
-            <span>${prog.completed}/${prog.total} Modules Done</span>
-            <span>${prog.pct}%</span>
+          <div class="course-includes">
+            <span>🎬 5 Videos</span><span>📝 Transcripts</span><span>📚 Notes</span><span>🏁 Final Quiz</span>
           </div>
-          <div class="mini-bar"><div class="mini-bar-fill" style="width:${prog.pct}%"></div></div>
-          <div class="card-cert-hint ${prog.eligible || earned ? "is-ready" : ""}">${certLine}</div>
-        </div>
-        <div class="w3-course-actions">
-          <a href="course.html?track=${c.id}" class="w3-pill-btn ${startBtnClass}">${prog.completed > 0 ? "Continue →" : "Start Course →"}</a>
-          <a href="certificate.html?track=${c.id}" class="w3-pill-btn ${certBtnClass}">${earned ? "View Cert" : "Cert"}</a>
+          <div class="card-progress-wrap">
+            <div class="card-progress-row">
+              <span>${p.completed}/${p.total} Mod ${p.finalPassed ? "+ Final ✓" : ""}</span>
+              <span>${p.pct}% / 100%</span>
+            </div>
+            <div class="mini-bar" title="Orange pin marks 80% certification threshold; full bar is 100% mastery">
+              <div class="mini-bar-fill" style="width:${p.pct}%"></div>
+              <div class="cert-pin"></div>
+            </div>
+            <div class="card-cert-hint ${p.eligible || earned ? "is-ready" : ""}">${statusText}</div>
+          </div>
+          <div class="w3-course-actions">
+            <a href="course.html?track=${c.id}" class="w3-pill-btn w3-btn-green">${p.pct > 0 ? "Continue →" : "Start Class →"}</a>
+            <a href="certificate.html?track=${c.id}" class="w3-pill-btn ${p.eligible || earned ? "w3-btn-gold" : "w3-btn-light"}">${earned ? "View Cert" : "Cert"}</a>
+          </div>
         </div>
       `;
       cardsGrid.appendChild(card);
     });
 
-    /* 3. Mobile Left Sidebar Drawer */
-    const sidebar = document.getElementById("left-sidebar");
-    const backdrop = document.getElementById("sidebar-backdrop");
-    const toggleBtn = document.getElementById("sidebar-toggle-btn");
-
-    function closeSidebar() {
-      sidebar.classList.remove("is-open");
-      backdrop.classList.remove("is-open");
+    // Category Filter & Search
+    let activeCat = "All";
+    function filterCatalog(searchTerm = "") {
+      const q = searchTerm.trim().toLowerCase();
+      document.querySelectorAll("#course-cards-grid .w3-course-card").forEach((card) => {
+        const catOk = activeCat === "All" || card.dataset.category === activeCat;
+        const searchOk = !q || card.dataset.keywords.includes(q);
+        card.style.display = catOk && searchOk ? "flex" : "none";
+      });
     }
 
-    toggleBtn.addEventListener("click", () => {
-      sidebar.classList.toggle("is-open");
-      backdrop.classList.toggle("is-open");
+    document.querySelectorAll(".cat-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeCat = pill.dataset.cat;
+        document.querySelectorAll(".cat-pill").forEach((p) => p.classList.toggle("is-active", p === pill));
+        filterCatalog(document.getElementById("hero-search-input").value);
+      });
     });
 
-    backdrop.addEventListener("click", closeSidebar);
-    sidebar.querySelectorAll("a[href^='#']").forEach((link) => link.addEventListener("click", closeSidebar));
+    document.getElementById("hero-search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      activeCat = "All";
+      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.toggle("is-active", p.dataset.cat === "All"));
+      filterCatalog(document.getElementById("hero-search-input").value);
+      document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
+    });
 
-    /* 4. ScrollSpy for Left Sidebar */
-    const spySections = document.querySelectorAll("[data-spy-section]");
+    // Balanced Multi-Course Spotlight Switcher
+    const spotTabs = document.getElementById("spotlight-tabs");
+    const spotIds = ["python", "java", "cpp-dsa", "iot", "cloud-sec", "data-science", "js", "html-css"];
+    function renderSpotlight(cid) {
+      const c = Paadasalai.COURSES[cid];
+      const m = c.modules[0];
+      spotTabs.querySelectorAll("button").forEach((b) => b.classList.toggle("is-active", b.dataset.spot === cid));
+      document.getElementById("spot-img").src = c.thumb;
+      document.getElementById("spot-img").alt = `${c.title} banner`;
+      document.getElementById("spot-title").textContent = c.title;
+      document.getElementById("spot-desc").textContent = c.desc;
+      document.getElementById("spot-mod-heading").textContent = `Module 1: ${m.title}`;
+      document.getElementById("spot-code").textContent = m.code;
+      document.getElementById("spot-output").textContent = `Output: ${m.output}`;
+      document.getElementById("spot-open-btn").href = `course.html?track=${cid}`;
+      document.getElementById("spot-try-btn").href = `course.html?track=${cid}`;
+      document.getElementById("spot-cert-btn").href = `certificate.html?track=${cid}`;
+    }
+    spotIds.forEach((id) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "cat-pill"; b.dataset.spot = id;
+      b.textContent = Paadasalai.COURSES[id].shortTitle;
+      b.addEventListener("click", () => renderSpotlight(id));
+      spotTabs.appendChild(b);
+    });
+    renderSpotlight("python");
+
+    // Mobile Sidebar & ScrollSpy
+    const sb = document.getElementById("left-sidebar"), bd = document.getElementById("sidebar-backdrop");
+    document.getElementById("sidebar-toggle-btn").addEventListener("click", () => { sb.classList.toggle("is-open"); bd.classList.toggle("is-open"); });
+    bd.addEventListener("click", () => { sb.classList.remove("is-open"); bd.classList.remove("is-open"); });
     const spyLinks = document.querySelectorAll("[data-scrollspy]");
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) spyLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.scrollspy === e.target.id)); });
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 });
+    document.querySelectorAll("[data-spy-section]").forEach((s) => obs.observe(s));
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            spyLinks.forEach((link) => {
-              link.classList.toggle("is-active", link.dataset.scrollspy === id);
-            });
-          }
-        });
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
-    );
-    spySections.forEach((sec) => observer.observe(sec));
-
-    /* 5. Live Sandbox Presets */
+    // Sandbox
     const presets = {
-      html: `<!DOCTYPE html>
-<html>
-<head>
-  <style>
-    body { font-family: system-ui, sans-serif; padding: 20px; color: #202b33; }
-    h1 { color: #176b55; }
-  </style>
-</head>
-<body>
-  <h1>Welcome to Paadasalai</h1>
-  <p>Edit this HTML code and click <strong>Run Code</strong>!</p>
-  <ul>
-    <li>Python &amp; Data Science</li>
-    <li>JavaScript &amp; React</li>
-    <li>HTML5 &amp; CSS3</li>
-  </ul>
-</body>
-</html>`,
-      css: `<!DOCTYPE html>
-<html>
-<head>
-  <style>
-    body { background: #e0f1e9; font-family: system-ui, sans-serif; padding: 24px; }
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      border-left: 5px solid #176b55;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    }
-    h2 { color: #176b55; margin-top: 0; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h2>Styled with CSS</h2>
-    <p>Change colors, padding, or borders and click Run Code.</p>
-  </div>
-</body>
-</html>`,
-      flexbox: `<!DOCTYPE html>
-<html>
-<head>
-  <style>
-    body { font-family: system-ui, sans-serif; padding: 20px; }
-    .card-row { display: flex; gap: 12px; justify-content: space-between; }
-    .card {
-      flex: 1; padding: 18px; border-radius: 10px;
-      background: #176b55; color: white; text-align: center; font-weight: bold;
-    }
-  </style>
-</head>
-<body>
-  <h3>Flexbox 3-Column Row</h3>
-  <div class="card-row">
-    <div class="card">Python</div>
-    <div class="card">JavaScript</div>
-    <div class="card">SQL</div>
-  </div>
-</body>
-</html>`,
-      js: `<!DOCTYPE html>
-<html>
-<head>
-  <style>
-    body { font-family: system-ui, sans-serif; padding: 24px; text-align: center; }
-    button {
-      padding: 10px 18px; border: none; border-radius: 8px;
-      background: #176b55; color: white; font-weight: bold; cursor: pointer;
-    }
-    #count { font-size: 2rem; color: #176b55; margin: 12px 0; }
-  </style>
-</head>
-<body>
-  <h3>Interactive JS Click Counter</h3>
-  <div id="count">0</div>
-  <button onclick="increment()">+ Complete Lesson</button>
-  <script>
-    let score = 0;
-    function increment() {
-      score += 1;
-      document.getElementById("count").textContent = score;
-    }
-  <\/script>
-</body>
-</html>`
+      web: `<!doctype html><html><body style="font-family:sans-serif;padding:20px;"><h2 style="color:#176b55;">Inclusive Web Card</h2><p>Edit code and click <strong>Run Code</strong>.</p></body></html>`,
+      js: `<!doctype html><html><body style="font-family:sans-serif;padding:20px;text-align:center;"><h2 id="n" style="color:#176b55;">0%</h2><button onclick="p=Math.min(100,p+20);document.getElementById('n').textContent=p+'%'" style="padding:10px 18px;background:#176b55;color:#fff;border:0;border-radius:8px;cursor:pointer;">+20% Progress</button><script>let p=0;<\/script></body></html>`,
+      iot: `<!doctype html><html><body style="font-family:sans-serif;padding:20px;background:#f1f5f4;"><div style="background:#fff;padding:18px;border-radius:12px;border-left:5px solid #047857;"><h3>ESP32 Feeder Monitor</h3><p>Bus Voltage: <strong>1.01 pu</strong> · Temp: <strong>28.4°C</strong></p></div></body></html>`
     };
-
-    const editor = document.getElementById("code-editor");
-    const preview = document.getElementById("code-preview");
-
-    function runCode() { preview.srcdoc = editor.value; }
-
-    function loadPreset(name, shouldScroll) {
-      editor.value = presets[name] || presets.html;
-      runCode();
-      if (shouldScroll) document.getElementById("try-it").scrollIntoView({ behavior: "smooth" });
-    }
-
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => loadPreset(btn.dataset.preset, btn.dataset.scroll === "true"));
-    });
-
-    document.getElementById("run-code-btn").addEventListener("click", runCode);
-    loadPreset("html", false);
-
-    /* 6. Search & 16-Lesson Filter */
-    const heroForm = document.getElementById("hero-search-form");
-    const heroInput = document.getElementById("hero-search-input");
-    const filterInput = document.getElementById("curriculum-filter");
-    const courseCards = Array.from(document.querySelectorAll("#course-cards-grid .w3-course-card"));
-    const lessonItems = Array.from(document.querySelectorAll("#curriculum .lesson-item"));
-
-    function applySearch(query) {
-      const term = query.trim().toLowerCase();
-      filterInput.value = query;
-
-      let matchedCourse = 0;
-      courseCards.forEach((card) => {
-        const show = !term || (card.dataset.keywords || "").includes(term);
-        card.style.display = show ? "flex" : "none";
-        if (show) matchedCourse++;
-      });
-
-      lessonItems.forEach((item) => {
-        const show = !term || item.textContent.toLowerCase().includes(term);
-        item.style.display = show ? "flex" : "none";
-      });
-
-      if (matchedCourse > 0) document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
-      else document.getElementById("curriculum").scrollIntoView({ behavior: "smooth" });
-    }
-
-    heroForm.addEventListener("submit", (e) => { e.preventDefault(); applySearch(heroInput.value); });
-
-    filterInput.addEventListener("input", (e) => {
-      const term = e.target.value.trim().toLowerCase();
-      lessonItems.forEach((item) => {
-        item.style.display = !term || item.textContent.toLowerCase().includes(term) ? "flex" : "none";
-      });
-    });
-
-    /* 7. 16-Module Progress Synced to Cards & Left Sidebar */
-    const STORAGE_KEY = "paadasalai_completed_modules";
-    let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-
-    function renderProgress() {
-      lessonItems.forEach((item) => {
-        const id = item.dataset.lessonId;
-        const done = completed.has(id);
-        item.classList.toggle("is-done", done);
-        const sbTick = document.querySelector(`[data-sb-lesson="${id}"] .sb-done-tick`);
-        if (sbTick) sbTick.textContent = done ? "✓" : "";
-      });
-      const count = completed.size;
-      const pct = Math.round((count / 16) * 100);
-      document.getElementById("progress-label").textContent = `${count} of 16 HTML & CSS Modules Completed (${pct}%)`;
-      document.getElementById("progress-fill").style.width = `${pct}%`;
-    }
-
-    lessonItems.forEach((item) => {
-      item.querySelector(".check-btn").addEventListener("click", () => {
-        const id = item.dataset.lessonId;
-        if (completed.has(id)) completed.delete(id);
-        else completed.add(id);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
-        renderProgress();
-      });
-    });
-    renderProgress();
-
-    /* 8. Multi-Subject 5-Question Exercise Widget */
-    const quizQuestions = [
-      { badge: "QUESTION 1 OF 5 · PYTHON", prompt: "Exercise 1: Fill in the keyword used to define a function in Python.", before: "", after: " greet(name):\n    return f'Hello, {name}'", answer: "def", hint: "Python functions start with the 3-letter keyword def." },
-      { badge: "QUESTION 2 OF 5 · JAVASCRIPT", prompt: "Exercise 2: Fill in the keyword used to declare a block-scoped constant in JS.", before: "", after: ' platform = "Paadasalai";', answer: "const", hint: "Use const for variables that should not be reassigned." },
-      { badge: "QUESTION 3 OF 5 · SQL", prompt: "Exercise 3: Complete the SQL keyword used to retrieve columns from a table.", before: "", after: " name, mark FROM student_marks;", answer: "select", hint: "Use SELECT to query columns from a database table." },
-      { badge: "QUESTION 4 OF 5 · HTML", prompt: "Exercise 4: Fill in the missing tag name to create an HTML hyperlink.", before: "<", after: ' href="course.html?track=python">Start Python</a>', answer: "a", hint: "HTML anchor links use a single-letter tag: <a>." },
-      { badge: "QUESTION 5 OF 5 · CSS", prompt: "Exercise 5: Complete the CSS property used to activate a Flexbox container.", before: ".row {\n  ", after: ": flex;\n  gap: 12px;\n}", answer: "display", hint: "Use the display property (display: flex)." }
-    ];
-
-    let currentQ = 0;
-    const solvedSet = new Set();
-
-    function renderQuiz() {
-      const q = quizQuestions[currentQ];
-      document.getElementById("quiz-topic-badge").textContent = q.badge;
-      document.getElementById("quiz-prompt").innerHTML = `<strong>${q.prompt.split(":")[0]}:</strong>${q.prompt.slice(q.prompt.indexOf(":") + 1)}`;
-      const area = document.getElementById("quiz-code-area");
-      area.innerHTML = "";
-      area.appendChild(document.createTextNode(q.before));
-      const inp = document.createElement("input");
-      inp.type = "text"; inp.id = "quiz-answer-input"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Missing keyword");
-      area.appendChild(inp);
-      area.appendChild(document.createTextNode(q.after));
-      document.getElementById("quiz-feedback").textContent = "";
-    }
-
-    document.getElementById("check-quiz-btn").addEventListener("click", () => {
-      const q = quizQuestions[currentQ];
-      const val = document.getElementById("quiz-answer-input").value.trim().toLowerCase();
-      const fb = document.getElementById("quiz-feedback");
-      if (val === q.answer) {
-        solvedSet.add(currentQ);
-        document.getElementById("quiz-score").textContent = `Score: ${solvedSet.size} / ${quizQuestions.length}`;
-        fb.textContent = `Correct! "${q.answer}" is right.`;
-        fb.style.color = "#176b55";
-      } else {
-        fb.textContent = `Not quite — Hint: ${q.hint}`;
-        fb.style.color = "#9b2c2c";
-      }
-    });
-
-    document.getElementById("next-quiz-btn").addEventListener("click", () => {
-      currentQ = (currentQ + 1) % quizQuestions.length;
-      renderQuiz();
-    });
-
-    renderQuiz();
+    const ed = document.getElementById("code-editor"), pr = document.getElementById("code-preview");
+    const loadP = (k) => { ed.value = presets[k]; pr.srcdoc = ed.value; };
+    document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => loadP(b.dataset.preset)));
+    document.getElementById("run-code-btn").addEventListener("click", () => { pr.srcdoc = ed.value; });
+    loadP("web");
   </script>
 </body>
 </html>

@@ -3,28 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Course Classroom — Paadasalai</title>
+  <title>Classroom — Paadasalai</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .cert-progress-banner {
-      display: grid; grid-template-columns: 1.4fr auto; align-items: center; gap: 1.25rem;
-      padding: 1.2rem 1.35rem; margin-bottom: 1.5rem; border-radius: 14px;
-      background: linear-gradient(135deg, #163d35 0%, #102d27 100%); color: #fff; box-shadow: var(--shadow);
-    }
-    .cert-metrics { display: flex; flex-wrap: wrap; gap: 1rem; margin: .45rem 0 .65rem; font-size: .86rem; color: #d5ebe3; }
+    .cert-banner { display: grid; grid-template-columns: 1.4fr auto; align-items: center; gap: 1.2rem; padding: 1.2rem 1.35rem; margin-bottom: 1.35rem; border-radius: 14px; background: linear-gradient(135deg, #163d35 0%, #102d27 100%); color: #fff; box-shadow: var(--shadow); }
+    .cert-metrics { display: flex; flex-wrap: wrap; gap: .9rem; margin: .45rem 0 .65rem; font-size: .85rem; color: #d5ebe3; }
     .cert-metrics strong { color: var(--gold); }
-    .cert-track-bar { height: 10px; background: rgba(255,255,255,.18); border-radius: 999px; overflow: hidden; position: relative; }
-    .cert-track-fill { height: 100%; background: linear-gradient(90deg, #34d399, var(--gold)); border-radius: 999px; transition: width 260ms ease; }
-    .cert-threshold-mark { position: absolute; top: 0; bottom: 0; left: 80%; width: 2px; background: #fff; opacity: .7; }
-    .classroom-card { padding: clamp(1.25rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
-    .lesson-bullets { margin: 1rem 0 1.4rem; padding: 1rem 1.25rem 1rem 2rem; background: #f6faf8; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; }
-    .lesson-bullets li { margin: .4rem 0; }
-    .quiz-panel { margin-top: 1.75rem; padding: 1.35rem; background: #102d27; color: #fff; border-radius: 12px; }
-    .quiz-inner { margin-top: .85rem; padding: 1.05rem; background: #fff; color: var(--ink); border-radius: 9px; }
-    .quiz-snippet { padding: .95rem; margin: .75rem 0; background: #f1f5f4; border-left: 4px solid var(--accent); font-family: ui-monospace, Consolas, monospace; border-radius: 0 6px 6px 0; }
-    .quiz-snippet input { width: 115px; padding: .2rem .4rem; border: 2px solid var(--accent); border-radius: 5px; font: inherit; font-weight: 750; text-align: center; }
-    .pager-row { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.5rem; }
-    @media (max-width: 760px) { .cert-progress-banner { grid-template-columns: 1fr; } }
+    .cert-track-bar { height: 11px; background: rgba(255,255,255,.2); border-radius: 999px; overflow: hidden; position: relative; }
+    .cert-track-fill { height: 100%; background: linear-gradient(90deg, #34d399, var(--gold)); transition: width 260ms ease; }
+    .cert-threshold-mark { position: absolute; left: 80%; top: 0; bottom: 0; width: 3px; background: #fff; }
+    .classroom-card { padding: clamp(1.2rem, 3vw, 1.9rem); background: var(--paper); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+
+    /* Interactive Video Class Player */
+    .video-stage { position: relative; border-radius: 13px; overflow: hidden; background: #0c221d; color: #fff; border: 1px solid var(--border); margin: 1rem 0 1.25rem; }
+    .video-screen { min-height: 250px; padding: 1.6rem; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at top right, #1d5a4b, #0c221d 72%); }
+    .video-slide-tag { font-size: .74rem; font-weight: 800; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; }
+    .video-slide-title { font-size: clamp(1.25rem, 2.8vw, 1.75rem); font-weight: 900; margin: .35rem 0 .5rem; }
+    .video-slide-body { font-size: 1rem; color: #e6f4ef; max-width: 680px; }
+    .video-captions { margin-top: 1rem; padding: .6rem .9rem; background: rgba(0,0,0,.78); color: #fff; border-left: 3px solid var(--gold); border-radius: 6px; font-size: .92rem; }
+    .video-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .75rem 1rem; background: #081714; border-top: 1px solid rgba(255,255,255,.12); }
+    .video-progress { flex: 1 1 160px; accent-color: var(--gold); cursor: pointer; }
+
+    /* Classroom Tabs */
+    .mod-tabs { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 2px solid var(--border); margin: 1.25rem 0 1.2rem; padding-bottom: .5rem; }
+    .mod-tab { padding: .48rem .95rem; border: 1px solid var(--border); border-radius: 9px; background: var(--page); color: var(--ink); font: inherit; font-size: .87rem; font-weight: 750; cursor: pointer; }
+    .mod-tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-pane { display: none; }
+    .tab-pane.is-active { display: block; }
+
+    .transcript-line { display: flex; gap: .8rem; padding: .6rem .75rem; border-radius: 8px; cursor: pointer; border-bottom: 1px solid var(--border); }
+    .transcript-line:hover, .transcript-line.is-active { background: var(--accent-soft); }
+    .ts-badge { font-family: ui-monospace, monospace; font-size: .8rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+    .study-card { padding: 1rem 1.2rem; background: var(--page); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; margin-bottom: .8rem; }
+
+    .quiz-snippet { padding: .95rem; margin: .75rem 0; background: var(--page); border-left: 4px solid var(--accent); font-family: ui-monospace, Consolas, monospace; border-radius: 0 6px 6px 0; }
+    .quiz-snippet input { width: 120px; padding: .2rem .4rem; border: 2px solid var(--accent); border-radius: 5px; font: inherit; font-weight: 750; text-align: center; }
+
+    .exam-q-card { padding: 1.1rem; margin-bottom: 1rem; background: var(--page); border: 1px solid var(--border); border-radius: 10px; }
+    .exam-opt { display: flex; align-items: center; gap: .6rem; padding: .45rem .6rem; margin-top: .35rem; border-radius: 7px; cursor: pointer; }
+    .exam-opt:hover { background: var(--accent-soft); }
+    @media (max-width: 760px) { .cert-banner { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -37,116 +55,168 @@
         </div>
         <nav class="w3-main-links">
           <a href="index.html">Home</a>
-          <a href="index.html#courses">All Courses</a>
-          <a href="index.html#try-it">Code Sandbox</a>
+          <a href="index.html#courses">All 12 Courses</a>
           <a href="certificate.html">Certification</a>
+          <a href="support.html">Help Center</a>
         </nav>
         <div class="w3-cta-group" id="header-auth-controls"></div>
       </div>
     </div>
-    <div class="w3-subnav">
-      <div class="w3-subnav-inner" id="course-subnav"></div>
-    </div>
+    <div class="w3-subnav"><div class="w3-subnav-inner" id="course-subnav"></div></div>
   </header>
 
   <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <div class="page-with-sidebar">
-    <!-- Scrollable Module Sidebar -->
-    <aside class="left-sidebar" id="left-sidebar">
+    <aside class="left-sidebar" id="left-sidebar" aria-label="Course syllabus">
       <div class="sb-group">
-        <p class="sb-heading" id="sb-cat">COURSE SYLLABUS</p>
-        <h3 id="sb-title" style="margin:.2rem .6rem .4rem;color:var(--accent-deep);font-size:1.1rem;">Course</h3>
+        <p class="sb-heading" id="sb-cat">SYLLABUS</p>
+        <h3 id="sb-title" style="margin:.2rem .6rem .5rem;font-size:1.05rem;">Course</h3>
         <div style="padding:0 .6rem .75rem;">
-          <div class="card-progress-row">
-            <span id="sb-prog-count">0/5 modules</span>
-            <span id="sb-prog-pct">0%</span>
-          </div>
-          <div class="mini-bar"><div class="mini-bar-fill" id="sb-prog-fill" style="width:0%"></div></div>
+          <div class="card-progress-row"><span id="sb-prog-label">0/5 Mod</span><span id="sb-prog-pct">0% / 100%</span></div>
+          <div class="mini-bar"><div class="mini-bar-fill" id="sb-prog-fill" style="width:0%"></div><div class="cert-pin"></div></div>
         </div>
         <div class="sb-nav" id="sb-module-list"></div>
       </div>
 
-      <div class="sb-group" style="padding:0 .4rem;">
-        <p class="sb-heading">Certification</p>
-        <a id="sb-cert-link" href="certificate.html" class="w3-pill-btn w3-btn-gold" style="width:100%;">🎓 Apply for Certificate</a>
+      <div class="sb-group">
+        <p class="sb-heading">Final Assessment (+20%)</p>
+        <div class="sb-nav">
+          <button type="button" class="sb-link" id="sb-final-exam-btn"><span>🏁 Final Course Quiz</span><span class="sb-done-tick" id="sb-exam-tick"></span></button>
+        </div>
       </div>
 
-      <div class="sb-group" id="sb-standalone-wrap" style="display:none;">
-        <p class="sb-heading">16 Standalone Pages</p>
-        <div class="sb-nav">
-          <a href="index.html#curriculum" class="sb-link">Open All 16 HTML/CSS Pages →</a>
-        </div>
+      <div class="sb-group" style="padding:0 .4rem;">
+        <a id="sb-cert-link" href="certificate.html" class="w3-pill-btn w3-btn-gold" style="width:100%;">🎓 Apply for Certificate</a>
       </div>
     </aside>
 
-    <!-- Main Classroom Area -->
-    <main class="main-scroll-content" style="padding:1.5rem 0 3rem;">
+    <main id="main-content" class="main-scroll-content" style="padding:1.4rem 0 3.2rem;">
       <div class="wrap">
-        <!-- Live Progress-to-Certification Banner -->
-        <section class="cert-progress-banner">
+        <!-- 0%–100% Progress Track Banner (80% Cert Marker) -->
+        <section class="cert-banner" aria-label="Course progress toward certification">
           <div>
-            <span class="tag" style="background:rgba(245,209,108,.18);color:var(--gold);">PROGRESS TOWARDS CERTIFICATION</span>
+            <span class="tag" style="background:rgba(245,209,108,.18);color:var(--gold);">0%–100% PROGRESS TRACK · 80% FOR CERTIFICATION</span>
             <div class="cert-metrics">
-              <span>Modules Completed: <strong id="banner-completed">0 / 5</strong></span>
-              <span>Progress Made: <strong id="banner-pct">0%</strong></span>
-              <span>Required for Certificate: <strong id="banner-req">80% (4 modules)</strong></span>
+              <span>Modules: <strong id="bn-mods">0/5 (0%)</strong></span>
+              <span>Final Quiz: <strong id="bn-exam">Pending (0%)</strong></span>
+              <span>Overall Progress: <strong id="bn-total">0% / 100%</strong></span>
             </div>
-            <div class="cert-track-bar" title="80% marker indicates certification threshold">
-              <div class="cert-track-fill" id="banner-fill" style="width:0%"></div>
+            <div class="cert-track-bar" title="White line = 80% Certification Threshold; Full bar = 100% Mastery">
+              <div class="cert-track-fill" id="bn-fill" style="width:0%"></div>
               <div class="cert-threshold-mark"></div>
             </div>
-            <p id="banner-status-msg" style="margin:.55rem 0 0;font-size:.86rem;color:#c9e5dc;"></p>
+            <p id="bn-msg" style="margin:.5rem 0 0;font-size:.85rem;color:#c9e5dc;"></p>
           </div>
-          <div>
-            <a id="apply-cert-btn" href="certificate.html" class="w3-pill-btn w3-btn-gold" style="padding:.72rem 1.3rem;">Apply for Certificate →</a>
-          </div>
+          <a id="apply-cert-btn" href="certificate.html" class="w3-pill-btn w3-btn-gold" style="padding:.72rem 1.25rem;">Apply for Certificate →</a>
         </section>
 
-        <!-- Active Module Content -->
-        <article class="classroom-card">
+        <!-- MODULE CLASSROOM VIEW -->
+        <article class="classroom-card" id="module-view">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;">
-            <span class="tag" id="mod-badge">MODULE 1 OF 5 · 15 MIN</span>
+            <span class="tag" id="mod-badge">MODULE 1 OF 5</span>
             <button type="button" class="w3-pill-btn w3-btn-light" id="toggle-done-btn">Mark Module Complete ✓</button>
           </div>
+          <h1 id="mod-title" style="margin:.4rem 0 .25rem;font-size:clamp(1.5rem,3.2vw,2.15rem);">Module Title</h1>
 
-          <h1 id="mod-title" style="margin:.45rem 0 .75rem;font-size:clamp(1.6rem,3.5vw,2.25rem);color:var(--accent-deep);">Module Title</h1>
-          <p id="mod-summary" style="font-size:1.03rem;color:#334155;"></p>
-          <ul class="lesson-bullets" id="mod-points"></ul>
-
-          <div class="w3-example-card">
-            <h3>Hands-On Code Example</h3>
-            <pre class="w3-code-panel"><code id="mod-code"></code></pre>
-            <div style="font-size:.78rem;font-weight:800;color:var(--accent-deep);margin-bottom:.3rem;">EXPECTED OUTPUT:</div>
-            <div class="output-panel" id="mod-output"></div>
-            <div style="display:flex;flex-wrap:wrap;gap:.55rem;">
-              <button type="button" class="w3-pill-btn w3-btn-green" id="open-sandbox-btn">Try in Sandbox »</button>
-              <button type="button" class="w3-pill-btn w3-btn-light" id="copy-code-btn">Copy Code</button>
+          <!-- Interactive Video Lecture Player with Narrated Audio + Closed Captions -->
+          <section class="video-stage" aria-label="Video class player">
+            <div class="video-screen">
+              <div class="video-slide-tag" id="vid-tag">VIDEO CLASS · SLIDE 1 OF 5</div>
+              <div class="video-slide-title" id="vid-slide-title">Lesson Lecture</div>
+              <div class="video-slide-body" id="vid-slide-body"></div>
+              <div class="video-captions" id="vid-captions" aria-live="polite"></div>
             </div>
-          </div>
-
-          <!-- Module Checkpoint Quiz -->
-          <section class="quiz-panel">
-            <h3 style="margin:0 0 .25rem;color:var(--gold);">Module Checkpoint Quiz</h3>
-            <p style="margin:0;font-size:.9rem;color:#d6ebe3;">Pass this quick syntax check to automatically mark this module complete.</p>
-            <div class="quiz-inner">
-              <strong id="quiz-prompt"></strong>
-              <div class="quiz-snippet" id="quiz-snippet"></div>
-              <button type="button" class="w3-pill-btn w3-btn-green" id="quiz-submit-btn">Verify Answer »</button>
-              <p id="quiz-feedback" style="margin:.65rem 0 0;font-weight:750;" aria-live="polite"></p>
+            <div class="video-controls">
+              <button type="button" class="w3-pill-btn w3-btn-gold" id="vid-play-btn" style="padding:.38rem .9rem;">▶ Play Class</button>
+              <input type="range" id="vid-scrub" class="video-progress" min="0" max="4" value="0" aria-label="Lecture progress">
+              <span id="vid-time" style="font-size:.8rem;font-family:monospace;">00:00 / 02:30</span>
+              <select id="vid-speed" aria-label="Playback speed" style="padding:.32rem .5rem;border-radius:6px;background:#163d35;color:#fff;border:1px solid #487366;">
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+              </select>
+              <button type="button" class="w3-pill-btn w3-btn-light" id="vid-cc-btn" style="padding:.32rem .75rem;font-size:.8rem;">CC: ON</button>
             </div>
           </section>
 
-          <div class="pager-row">
-            <button type="button" class="w3-pill-btn w3-btn-light" id="prev-mod-btn">❮ Previous Module</button>
+          <!-- 4 Learning Tabs: Overview & Code | Transcript | Study Materials | Module Quiz -->
+          <div class="mod-tabs" role="tablist">
+            <button type="button" class="mod-tab is-active" data-tab="overview">💻 Overview &amp; Code</button>
+            <button type="button" class="mod-tab" data-tab="transcript">📝 Video Transcript</button>
+            <button type="button" class="mod-tab" data-tab="materials">📚 Study Materials</button>
+            <button type="button" class="mod-tab" data-tab="quiz">✅ Module Quiz</button>
+          </div>
+
+          <!-- Tab 1: Overview & Code -->
+          <div class="tab-pane is-active" id="pane-overview">
+            <p id="mod-summary"></p>
+            <ul id="mod-points" style="padding-left:1.3rem;"></ul>
+            <div class="w3-example-card" style="margin-top:1rem;">
+              <h3 style="margin:0 0 .6rem;">Code Example</h3>
+              <pre class="w3-code-panel"><code id="mod-code"></code></pre>
+              <div class="output-panel" id="mod-output"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+                <button type="button" class="w3-pill-btn w3-btn-green" id="open-sandbox-btn">Try in Sandbox »</button>
+                <button type="button" class="w3-pill-btn w3-btn-light" id="copy-code-btn">Copy Code</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Video Transcript -->
+          <div class="tab-pane" id="pane-transcript">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.85rem;">
+              <input type="search" id="transcript-search" placeholder="Search transcript lines..." style="padding:.48rem .9rem;border:1px solid var(--border);border-radius:999px;font:inherit;width:min(280px,100%);">
+              <button type="button" class="w3-pill-btn w3-btn-green" id="read-transcript-btn">🔊 Read Full Transcript Aloud</button>
+            </div>
+            <div id="transcript-list"></div>
+          </div>
+
+          <!-- Tab 3: Study Materials -->
+          <div class="tab-pane" id="pane-materials">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1rem;">
+              <h3 style="margin:0;">Structured Study Notes &amp; Cheat Sheet</h3>
+              <button type="button" class="w3-pill-btn w3-btn-green" id="download-notes-btn">⬇ Download Study Guide (.txt)</button>
+            </div>
+            <div id="study-notes-list"></div>
+            <div id="standalone-ref-box" style="display:none;margin-top:1rem;padding:1rem;background:var(--accent-soft);border-radius:10px;">
+              <strong>Bonus Lab Pages:</strong> Explore all 16 standalone HTML &amp; CSS practice pages starting at <a href="lessons/01-html-basics.html">Lesson 01: HTML Basics →</a>
+            </div>
+          </div>
+
+          <!-- Tab 4: Module Quiz -->
+          <div class="tab-pane" id="pane-quiz">
+            <h3 style="margin:0 0 .35rem;">Module Checkpoint Quiz</h3>
+            <p class="muted" style="margin:0 0 .75rem;">Pass this quick syntax check to automatically mark this module complete (+16%).</p>
+            <strong id="quiz-prompt"></strong>
+            <div class="quiz-snippet" id="quiz-snippet"></div>
+            <button type="button" class="w3-pill-btn w3-btn-green" id="quiz-submit-btn">Verify Answer »</button>
+            <p id="quiz-feedback" style="margin:.7rem 0 0;font-weight:750;" aria-live="polite"></p>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:.75rem;margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--border);">
+            <button type="button" class="w3-pill-btn w3-btn-light" id="prev-mod-btn">❮ Previous</button>
             <button type="button" class="w3-pill-btn w3-btn-green" id="next-mod-btn">Next Module ❯</button>
           </div>
+        </article>
+
+        <!-- FINAL COURSE EXAM VIEW (+20% toward 100% Overall Progress) -->
+        <article class="classroom-card" id="exam-view" style="display:none;">
+          <span class="tag">FINAL COURSE ASSESSMENT · +20% TOWARD 100% MASTERY</span>
+          <h1 id="exam-title" style="margin:.4rem 0 .35rem;">Final Quiz</h1>
+          <p class="muted" style="margin:0 0 1.25rem;">Score at least <strong>60% (3 of 4)</strong> to pass the Final Assessment and earn the remaining 20% toward 100% overall course mastery.</p>
+          <form id="final-exam-form">
+            <div id="exam-questions-slot"></div>
+            <button type="submit" class="w3-pill-btn w3-btn-green" style="padding:.72rem 1.4rem;">Submit Final Quiz »</button>
+          </form>
+          <div id="exam-result-box" class="alert-msg" style="margin-top:1rem;" aria-live="polite"></div>
         </article>
       </div>
     </main>
   </div>
 
-  <!-- Try-It Modal -->
+  <!-- Sandbox Modal -->
   <div class="w3-modal-backdrop" id="sandbox-modal">
     <div class="w3-modal">
       <div class="w3-modal-head">
@@ -155,18 +225,15 @@
       </div>
       <div class="w3-sandbox-grid" style="margin-top:1rem;">
         <div class="w3-pane">
-          <div class="w3-pane-bar"><span>Code Editor</span><button type="button" class="w3-pill-btn w3-btn-green" style="padding:.22rem .75rem;font-size:.78rem;" id="modal-run-btn">Run »</button></div>
+          <div class="w3-pane-bar"><span>Editor</span><button type="button" class="w3-pill-btn w3-btn-green" style="padding:.22rem .75rem;font-size:.78rem;" id="modal-run-btn">Run »</button></div>
           <textarea id="modal-editor"></textarea>
         </div>
-        <div class="w3-pane">
-          <div class="w3-pane-bar"><span>Preview</span><span>Live</span></div>
-          <iframe id="modal-preview" title="Live preview"></iframe>
-        </div>
+        <div class="w3-pane"><div class="w3-pane-bar"><span>Preview</span><span>Live</span></div><iframe id="modal-preview" title="Preview"></iframe></div>
       </div>
     </div>
   </div>
 
-  <footer class="footer" style="margin-top:0;"><div class="wrap"><strong>Paadasalai</strong> · Multi-Course Classroom · <a href="index.html">Back to Catalog</a></div></footer>
+  <footer class="footer"><div class="wrap"><strong>Paadasalai</strong> · Inclusive Video Classroom · <a href="index.html">All 12 Courses</a> · <a href="support.html">Help Center</a></div></footer>
 
   <script src="app.js"></script>
   <script>
@@ -175,110 +242,236 @@
     const params = new URLSearchParams(window.location.search);
     const trackId = Paadasalai.COURSES[params.get("track")] ? params.get("track") : "python";
     const course = Paadasalai.COURSES[trackId];
+    let mode = params.get("exam") === "1" ? "exam" : "module";
     let modIdx = Math.min(Math.max(parseInt(params.get("m") || "0", 10) || 0, 0), course.modules.length - 1);
 
-    // Populate Top Subnav
+    // Video Player State
+    let slideIdx = 0, isPlaying = false, ccOn = true, vidTimer = null;
+
+    // Populate Subnav
     const subnav = document.getElementById("course-subnav");
     Object.values(Paadasalai.COURSES).forEach((c) => {
       const a = document.createElement("a");
-      a.href = `course.html?track=${c.id}`;
-      a.textContent = c.shortTitle;
+      a.href = `course.html?track=${c.id}`; a.textContent = c.shortTitle;
       if (c.id === trackId) a.classList.add("is-current");
       subnav.appendChild(a);
     });
 
     // Mobile Sidebar
-    const sb = document.getElementById("left-sidebar");
-    const bd = document.getElementById("sidebar-backdrop");
+    const sb = document.getElementById("left-sidebar"), bd = document.getElementById("sidebar-backdrop");
     document.getElementById("sidebar-toggle-btn").addEventListener("click", () => { sb.classList.toggle("is-open"); bd.classList.toggle("is-open"); });
     bd.addEventListener("click", () => { sb.classList.remove("is-open"); bd.classList.remove("is-open"); });
 
     document.title = `${course.title} — Paadasalai`;
     document.getElementById("sb-cat").textContent = course.category;
     document.getElementById("sb-title").textContent = course.title;
-    if (course.hasStandaloneLessons) document.getElementById("sb-standalone-wrap").style.display = "block";
+
+    function stopVideo() {
+      isPlaying = false;
+      clearTimeout(vidTimer);
+      Paadasalai.stopSpeech();
+      document.getElementById("vid-play-btn").textContent = "▶ Play Class";
+    }
+
+    function renderVideoSlide() {
+      const mod = course.modules[modIdx];
+      const seg = mod.transcript[slideIdx] || mod.transcript[0];
+      document.getElementById("vid-tag").textContent = `VIDEO CLASS · CHAPTER ${slideIdx + 1} OF ${mod.transcript.length}`;
+      document.getElementById("vid-slide-title").textContent = mod.title;
+      document.getElementById("vid-slide-body").textContent = seg.text;
+      const ccEl = document.getElementById("vid-captions");
+      ccEl.style.display = ccOn ? "block" : "none";
+      ccEl.textContent = `[CC ${seg.time}] ${seg.text}`;
+      document.getElementById("vid-scrub").value = slideIdx;
+      document.getElementById("vid-time").textContent = `${seg.time} / 02:30`;
+
+      document.querySelectorAll(".transcript-line").forEach((el, i) => el.classList.toggle("is-active", i === slideIdx));
+    }
+
+    function playCurrentSlide() {
+      const mod = course.modules[modIdx];
+      const rate = parseFloat(document.getElementById("vid-speed").value) || 1;
+      renderVideoSlide();
+      const seg = mod.transcript[slideIdx];
+      const advance = () => {
+        if (!isPlaying) return;
+        if (slideIdx < mod.transcript.length - 1) {
+          slideIdx++;
+          playCurrentSlide();
+        } else {
+          stopVideo();
+        }
+      };
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(seg.text);
+        utt.rate = rate;
+        utt.onend = () => { vidTimer = setTimeout(advance, 500); };
+        window.speechSynthesis.speak(utt);
+      } else {
+        vidTimer = setTimeout(advance, Math.round(5000 / rate));
+      }
+    }
+
+    document.getElementById("vid-play-btn").addEventListener("click", () => {
+      if (isPlaying) { stopVideo(); }
+      else { isPlaying = true; document.getElementById("vid-play-btn").textContent = "⏸ Pause"; playCurrentSlide(); }
+    });
+    document.getElementById("vid-scrub").addEventListener("input", (e) => {
+      slideIdx = parseInt(e.target.value, 10);
+      if (isPlaying) playCurrentSlide(); else renderVideoSlide();
+    });
+    document.getElementById("vid-cc-btn").addEventListener("click", (e) => {
+      ccOn = !ccOn; e.target.textContent = ccOn ? "CC: ON" : "CC: OFF"; renderVideoSlide();
+    });
+
+    // Module Tabs
+    document.querySelectorAll(".mod-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".mod-tab").forEach((x) => x.classList.toggle("is-active", x === t));
+        ["overview", "transcript", "materials", "quiz"].forEach((k) => {
+          document.getElementById("pane-" + k).classList.toggle("is-active", k === t.dataset.tab);
+        });
+      });
+    });
 
     function renderAll() {
-      const prog = Paadasalai.getCourseProgress(trackId);
-      const existingCert = Paadasalai.getCertificateForCourse(trackId);
-      const mod = course.modules[modIdx];
+      stopVideo();
+      const p = Paadasalai.getCourseProgress(trackId);
+      const earned = Paadasalai.getCertificateForCourse(trackId);
 
-      // Progress Banner & Sidebar Stats
-      document.getElementById("sb-prog-count").textContent = `${prog.completed}/${prog.total} modules`;
-      document.getElementById("sb-prog-pct").textContent = `${prog.pct}%`;
-      document.getElementById("sb-prog-fill").style.width = `${prog.pct}%`;
+      // Update Progress Track Banner & Sidebar
+      document.getElementById("sb-prog-label").textContent = `${p.completed}/${p.total} Mod ${p.finalPassed ? "+ Final" : ""}`;
+      document.getElementById("sb-prog-pct").textContent = `${p.pct}% / 100%`;
+      document.getElementById("sb-prog-fill").style.width = `${p.pct}%`;
+      document.getElementById("sb-exam-tick").textContent = p.finalPassed ? "✓" : "";
+      document.getElementById("sb-final-exam-btn").classList.toggle("is-active", mode === "exam");
 
-      document.getElementById("banner-completed").textContent = `${prog.completed} / ${prog.total}`;
-      document.getElementById("banner-pct").textContent = `${prog.pct}%`;
-      document.getElementById("banner-req").textContent = `${prog.thresholdPct}% (${prog.requiredModules} of ${prog.total} modules)`;
-      document.getElementById("banner-fill").style.width = `${prog.pct}%`;
+      document.getElementById("bn-mods").textContent = `${p.completed}/${p.total} (${p.modulePct}%)`;
+      document.getElementById("bn-exam").textContent = p.finalPassed ? `Passed (${p.examRec.score}/${p.examRec.total} · +20%)` : "Pending (+20%)";
+      document.getElementById("bn-total").textContent = `${p.pct}% / 100%`;
+      document.getElementById("bn-fill").style.width = `${p.pct}%`;
 
       const certUrl = `certificate.html?track=${trackId}`;
       const applyBtn = document.getElementById("apply-cert-btn");
-      const sbCert = document.getElementById("sb-cert-link");
       applyBtn.href = certUrl;
-      sbCert.href = certUrl;
+      document.getElementById("sb-cert-link").href = certUrl;
 
-      if (existingCert) {
-        document.getElementById("banner-status-msg").textContent = `Certificate Issued! Credential ID: ${existingCert.credentialId}`;
-        applyBtn.textContent = "View My Certificate 🎓";
-        sbCert.textContent = "🎓 View My Certificate";
-      } else if (prog.eligible) {
-        document.getElementById("banner-status-msg").textContent = "Congratulations! You met the 80% requirement and are eligible to apply for your certificate.";
+      if (earned) {
+        document.getElementById("bn-msg").textContent = `Certified! Credential ID: ${earned.credentialId} · Overall Progress: ${p.pct}% / 100%.`;
+        applyBtn.textContent = "View Certificate 🎓";
+      } else if (p.pct === 100) {
+        document.getElementById("bn-msg").textContent = "100% Full Course Mastery achieved! Apply for your verified certificate now.";
         applyBtn.textContent = "Apply for Certificate →";
-        sbCert.textContent = "🎓 Apply for Certificate";
+      } else if (p.eligible) {
+        document.getElementById("bn-msg").textContent = `You reached ${p.pct}% (80% certification unlocked!). Complete the Final Exam to reach 100% overall mastery.`;
+        applyBtn.textContent = "Apply for Certificate →";
       } else {
-        const neededPct = Math.max(0, prog.thresholdPct - prog.pct);
-        document.getElementById("banner-status-msg").textContent = `Complete ${prog.remainingForCert} more module${prog.remainingForCert > 1 ? "s" : ""} (+${neededPct}%) to unlock your verified certificate.`;
-        applyBtn.textContent = `Certificate (${prog.pct}% / ${prog.thresholdPct}%)`;
-        sbCert.textContent = `🔒 Cert (${prog.remainingForCert} left)`;
+        document.getElementById("bn-msg").textContent = `Progress: ${p.pct}% of 100%. Earn ${p.pctToCert}% more to unlock your certificate at 80%.`;
+        applyBtn.textContent = `Cert (${p.pct}% / 80%)`;
       }
 
       // Sidebar Module List
       const list = document.getElementById("sb-module-list");
       list.innerHTML = "";
       course.modules.forEach((m, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "sb-link" + (i === modIdx ? " is-active" : "");
-        const done = prog.doneIds.has(m.id);
-        btn.innerHTML = `<span><span class="sb-lesson-num">${String(i + 1).padStart(2, "0")}</span>${Paadasalai.escapeHtml(m.title)}</span><span class="sb-done-tick">${done ? "✓" : ""}</span>`;
-        btn.addEventListener("click", () => { modIdx = i; sb.classList.remove("is-open"); bd.classList.remove("is-open"); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-        list.appendChild(btn);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sb-link" + (mode === "module" && i === modIdx ? " is-active" : "");
+        b.innerHTML = `<span><span class="sb-lesson-num">0${i + 1}</span>${Paadasalai.escapeHtml(m.title)}</span><span class="sb-done-tick">${p.doneIds.has(m.id) ? "✓" : ""}</span>`;
+        b.addEventListener("click", () => { mode = "module"; modIdx = i; slideIdx = 0; sb.classList.remove("is-open"); bd.classList.remove("is-open"); renderAll(); window.scrollTo({ top: 0 }); });
+        list.appendChild(b);
       });
 
-      // Module Content
-      document.getElementById("mod-badge").textContent = `MODULE ${modIdx + 1} OF ${course.modules.length} · ${mod.duration}`;
+      const modView = document.getElementById("module-view");
+      const examView = document.getElementById("exam-view");
+
+      if (mode === "exam") {
+        modView.style.display = "none";
+        examView.style.display = "block";
+        document.getElementById("exam-title").textContent = `${course.title} — Final Exam`;
+        const slot = document.getElementById("exam-questions-slot");
+        slot.innerHTML = course.finalExam.map((q, qi) => `
+          <div class="exam-q-card">
+            <strong>Q${qi + 1}. ${Paadasalai.escapeHtml(q.q)}</strong>
+            ${q.options.map((opt, oi) => `
+              <label class="exam-opt"><input type="radio" name="eq-${qi}" value="${oi}" required> <span>${Paadasalai.escapeHtml(opt)}</span></label>
+            `).join("")}
+          </div>
+        `).join("");
+        return;
+      }
+
+      modView.style.display = "block";
+      examView.style.display = "none";
+
+      const mod = course.modules[modIdx];
+      document.getElementById("mod-badge").textContent = `MODULE ${modIdx + 1} OF ${course.modules.length} · ${mod.duration} · +16%`;
       document.getElementById("mod-title").textContent = mod.title;
       document.getElementById("mod-summary").textContent = mod.summary;
-      document.getElementById("mod-points").innerHTML = mod.points.map((p) => `<li>${Paadasalai.escapeHtml(p)}</li>`).join("");
+      document.getElementById("mod-points").innerHTML = mod.points.map((pt) => `<li>${Paadasalai.escapeHtml(pt)}</li>`).join("");
       document.getElementById("mod-code").textContent = mod.code;
-      document.getElementById("mod-output").textContent = mod.output;
+      document.getElementById("mod-output").textContent = `Output: ${mod.output}`;
 
-      const isDone = prog.doneIds.has(mod.id);
+      const done = p.doneIds.has(mod.id);
       const doneBtn = document.getElementById("toggle-done-btn");
-      doneBtn.textContent = isDone ? "Completed ✓" : "Mark Module Complete ✓";
-      doneBtn.className = "w3-pill-btn " + (isDone ? "w3-btn-green" : "w3-btn-light");
+      doneBtn.textContent = done ? "Completed ✓" : "Mark Module Complete ✓";
+      doneBtn.className = "w3-pill-btn " + (done ? "w3-btn-green" : "w3-btn-light");
 
-      // Quiz
+      // Transcript list
+      const tList = document.getElementById("transcript-list");
+      tList.innerHTML = "";
+      mod.transcript.forEach((seg, si) => {
+        const row = document.createElement("div");
+        row.className = "transcript-line";
+        row.dataset.text = seg.text.toLowerCase();
+        row.innerHTML = `<span class="ts-badge">${seg.time}</span><span>${Paadasalai.escapeHtml(seg.text)}</span>`;
+        row.addEventListener("click", () => { slideIdx = si; renderVideoSlide(); });
+        tList.appendChild(row);
+      });
+
+      // Study Notes
+      document.getElementById("study-notes-list").innerHTML = mod.studyNotes.map((n) => `<div class="study-card">${Paadasalai.escapeHtml(n)}</div>`).join("");
+      document.getElementById("standalone-ref-box").style.display = course.hasStandaloneLessons ? "block" : "none";
+
+      // Module Quiz
       document.getElementById("quiz-prompt").textContent = mod.quiz.prompt;
       const snip = document.getElementById("quiz-snippet");
       snip.innerHTML = "";
       snip.appendChild(document.createTextNode(mod.quiz.before));
       const inp = document.createElement("input");
-      inp.type = "text"; inp.id = "quiz-inp"; inp.autocomplete = "off";
+      inp.type = "text"; inp.id = "quiz-inp"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Quiz answer");
       snip.appendChild(inp);
       snip.appendChild(document.createTextNode(mod.quiz.after));
       document.getElementById("quiz-feedback").textContent = "";
 
-      // Pager
       document.getElementById("prev-mod-btn").disabled = modIdx === 0;
-      document.getElementById("next-mod-btn").textContent = modIdx === course.modules.length - 1 ? "Go to Certification →" : "Next Module ❯";
+      document.getElementById("next-mod-btn").textContent = modIdx === course.modules.length - 1 ? "Take Final Exam (+20%) ❯" : "Next Module ❯";
+      renderVideoSlide();
     }
 
-    document.getElementById("toggle-done-btn").addEventListener("click", () => {
-      Paadasalai.toggleModuleDone(trackId, course.modules[modIdx].id);
-      renderAll();
+    document.getElementById("sb-final-exam-btn").addEventListener("click", () => { mode = "exam"; renderAll(); window.scrollTo({ top: 0 }); });
+    document.getElementById("toggle-done-btn").addEventListener("click", () => { Paadasalai.toggleModuleDone(trackId, course.modules[modIdx].id); renderAll(); });
+
+    document.getElementById("transcript-search").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".transcript-line").forEach((r) => { r.style.display = !q || r.dataset.text.includes(q) ? "flex" : "none"; });
+    });
+    document.getElementById("read-transcript-btn").addEventListener("click", () => {
+      const full = course.modules[modIdx].transcript.map((s) => s.text).join(" ");
+      Paadasalai.speakText(full, 0.95);
+    });
+
+    // Real Downloadable Study Guide (.txt)
+    document.getElementById("download-notes-btn").addEventListener("click", () => {
+      const mod = course.modules[modIdx];
+      const txt = `PAADASALAI STUDY GUIDE\nCourse: ${course.title}\nModule ${modIdx + 1}: ${mod.title}\n\nSUMMARY\n${mod.summary}\n\nSTUDY NOTES\n- ${mod.studyNotes.join("\n- ")}\n\nCODE EXAMPLE\n${mod.code}\n\nEXPECTED OUTPUT\n${mod.output}\n\nVIDEO TRANSCRIPT\n${mod.transcript.map(s => `[${s.time}] ${s.text}`).join("\n")}\n`;
+      const blob = new Blob([txt], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${course.id}-module-${modIdx + 1}-study-guide.txt`;
+      a.click();
     });
 
     document.getElementById("quiz-submit-btn").addEventListener("click", () => {
@@ -288,18 +481,38 @@
       if (val.toLowerCase() === mod.quiz.answer.toLowerCase()) {
         Paadasalai.setModuleDone(trackId, mod.id, true);
         renderAll();
-        document.getElementById("quiz-feedback").textContent = `Correct! Module ${modIdx + 1} marked complete ✓`;
-        document.getElementById("quiz-feedback").style.color = "#176b55";
+        document.getElementById("quiz-feedback").textContent = "Correct! Module marked complete (+16%) ✓";
+        document.getElementById("quiz-feedback").style.color = "var(--accent)";
       } else {
         fb.textContent = `Not quite — Hint: ${mod.quiz.hint}`;
-        fb.style.color = "#991b1b";
+        fb.style.color = "#b91c1c";
       }
     });
 
-    document.getElementById("prev-mod-btn").addEventListener("click", () => { if (modIdx > 0) { modIdx--; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    document.getElementById("final-exam-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+      course.finalExam.forEach((q, qi) => {
+        const picked = document.querySelector(`input[name="eq-${qi}"]:checked`);
+        if (picked && parseInt(picked.value, 10) === q.ans) score++;
+      });
+      const res = Paadasalai.saveFinalExamResult(trackId, score, course.finalExam.length);
+      renderAll();
+      const box = document.getElementById("exam-result-box");
+      if (res.passed) {
+        box.className = "alert-msg success";
+        box.textContent = `Congratulations! You scored ${res.score}/${res.total} (${res.pct}%) — Final Exam Passed (+20% added to your 100% Progress Track)!`;
+      } else {
+        box.className = "alert-msg error";
+        box.textContent = `You scored ${res.score}/${res.total} (${res.pct}%). Score at least 60% (3/4) to pass and earn the +20% mastery credit.`;
+      }
+    });
+
+    document.getElementById("prev-mod-btn").addEventListener("click", () => { if (modIdx > 0) { modIdx--; slideIdx = 0; renderAll(); window.scrollTo({ top: 0 }); } });
     document.getElementById("next-mod-btn").addEventListener("click", () => {
-      if (modIdx < course.modules.length - 1) { modIdx++; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-      else window.location.href = `certificate.html?track=${trackId}`;
+      if (modIdx < course.modules.length - 1) { modIdx++; slideIdx = 0; renderAll(); }
+      else { mode = "exam"; renderAll(); }
+      window.scrollTo({ top: 0 });
     });
 
     document.getElementById("copy-code-btn").addEventListener("click", () => {
@@ -308,14 +521,11 @@
       setTimeout(() => (b.textContent = "Copy Code"), 1400);
     });
 
-    // Sandbox Modal
-    const modal = document.getElementById("sandbox-modal");
-    const mEd = document.getElementById("modal-editor");
-    const mPr = document.getElementById("modal-preview");
+    const modal = document.getElementById("sandbox-modal"), mEd = document.getElementById("modal-editor"), mPr = document.getElementById("modal-preview");
     document.getElementById("open-sandbox-btn").addEventListener("click", () => {
       const mod = course.modules[modIdx];
       document.getElementById("sandbox-title").textContent = mod.title;
-      mEd.value = mod.sandboxHtml || `<!doctype html><html><body style="font-family:system-ui,sans-serif;padding:20px;"><h3 style="color:#176b55;">${mod.title}</h3><pre style="background:#f1f5f4;padding:12px;border-radius:8px;">${Paadasalai.escapeHtml(mod.code)}</pre><p><strong>Output:</strong></p><pre style="background:#102d27;color:#c7f0e2;padding:12px;border-radius:8px;">${Paadasalai.escapeHtml(mod.output)}</pre></body></html>`;
+      mEd.value = mod.sandboxHtml || `<!doctype html><html><body style="font-family:sans-serif;padding:20px;"><h3 style="color:#176b55;">${mod.title}</h3><pre style="background:#f1f5f4;padding:12px;border-radius:8px;">${Paadasalai.escapeHtml(mod.code)}</pre><pre style="background:#102d27;color:#c7f0e2;padding:12px;border-radius:8px;">${Paadasalai.escapeHtml(mod.output)}</pre></body></html>`;
       mPr.srcdoc = mEd.value;
       modal.classList.add("is-open");
     });
